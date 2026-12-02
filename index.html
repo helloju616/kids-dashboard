@@ -123,8 +123,9 @@ body[data-view="week"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0
 .kid-hero.second{background:linear-gradient(140deg,#F0FFE4 0%,#FDFFF7 45%,#FFEFE7 100%)}
 .kid-hero::before{content:"";position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.55)}
 .kh-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.kh-avatar{width:64px;height:64px;flex:0 0 auto;animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.kh-avatar{width:64px;height:64px;flex:0 0 auto;animation:bob 7s ease-in-out infinite;will-change:transform}
+/* 아이패드 Safari에서 흔들림 없이 아주 잔잔하게 숨 쉬는 느낌 (회전 없음) */
+@keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
 .kh-name{font-size:24px;font-weight:900;letter-spacing:-.6px;display:flex;align-items:center;gap:8px}
 .kh-school{font-size:13.5px;font-weight:700;color:#8B7B67;margin-top:2px}
 .kh-depart{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid #F0E2CB;font-size:12.5px;font-weight:900;color:#8B7B67;letter-spacing:-.2px;white-space:nowrap;box-shadow:0 3px 8px rgba(168,141,104,.08)}
@@ -180,7 +181,7 @@ body[data-view="week"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0
 /* ---------- kid page ---------- */
 .kid-page-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#FFF9E8,#F0FCF5);border:2px solid #fff;border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px}
 .kid-page-head.second{background:linear-gradient(135deg,#F2FFE7,#FFF1EA)}
-.kph-avatar{width:84px;height:84px;flex:0 0 auto;animation:bob 3.4s ease-in-out infinite}
+.kph-avatar{width:84px;height:84px;flex:0 0 auto;animation:bob 7.4s ease-in-out infinite;will-change:transform}
 .kph-main{flex:1;min-width:170px}
 .kph-name{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kph-sub{font-size:14px;font-weight:700;color:#8B7B67;margin-top:4px}
@@ -335,7 +336,8 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 .gc-art{position:relative;flex:0 0 auto;width:126px;height:126px;display:grid;place-items:center;z-index:1}
 .gc-halo{position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,#FFF0BC 0%,rgba(255,240,188,0) 72%)}
 .growth-card.second .gc-halo{background:radial-gradient(circle,#E4FFC7 0%,rgba(228,255,199,0) 72%)}
-.gc-svg{position:relative;width:114px;height:114px;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.10))}
+.gc-svg{position:relative;width:114px;height:114px;animation:bob 7.6s ease-in-out infinite;will-change:transform}
+.gc-svg svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.10))}
 .gc-badge{position:absolute;bottom:0;right:-2px;background:#FFCE4A;color:#5A4405;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;border:2px solid #fff;box-shadow:0 4px 10px rgba(255,198,60,.4);white-space:nowrap}
 .growth-card.second .gc-badge{background:#A8E07A;color:#2F4915;box-shadow:0 4px 10px rgba(150,210,110,.4)}
 .gc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;z-index:1}
@@ -555,38 +557,44 @@ body.vv-open{overflow:hidden}
 @keyframes vvIn{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
 .vv-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#7FD0F5 0%,#B3E7FA 26%,#DEF6E9 48%,#BCE897 70%,#9FD877 100%)}
 .vv.dino .vv-stage{background:linear-gradient(180deg,#FFC88C 0%,#FFDCB2 22%,#FBE8C0 42%,#E7EFA6 64%,#C9E386 100%)}
-.vv-sun{position:absolute;left:7%;top:8%;width:11vmin;height:11vmin;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFFDF0,#FFE28A 58%,#FFC93C 100%);box-shadow:0 0 0 2.4vmin rgba(255,244,190,.32),0 0 10vmin rgba(255,224,120,.45);animation:vvSun 7s ease-in-out infinite}
-@keyframes vvSun{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.vv-sun{position:absolute;left:7%;top:8%;width:11vmin;height:11vmin;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFFDF0,#FFE28A 58%,#FFC93C 100%);box-shadow:0 0 0 2.4vmin rgba(255,244,190,.32),0 0 10vmin rgba(255,224,120,.45);animation:vvSun 12s ease-in-out infinite}
+@keyframes vvSun{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 .vv.dino .vv-sun{background:radial-gradient(circle at 38% 34%,#FFF7DE,#FFCB84 58%,#FFA857 100%);box-shadow:0 0 0 2.4vmin rgba(255,226,175,.3),0 0 11vmin rgba(255,180,110,.45)}
-.vv-cloud{position:absolute;left:0;width:19vmin;opacity:.9;filter:drop-shadow(0 1vmin 2vmin rgba(120,170,200,.16));animation:vvDrift linear infinite}
-.vv-cloud svg{display:block;width:100%;height:auto}
+.vv-cloud{position:absolute;left:0;width:19vmin;opacity:.9;animation:vvDrift linear infinite}
+.vv-cloud svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1vmin 2vmin rgba(120,170,200,.16))}
 @keyframes vvDrift{from{transform:translateX(-28vw)}to{transform:translateX(118vw)}}
 .vv-hills{position:absolute;left:0;bottom:23%;width:100%;height:46%;display:block}
-.vv-birds{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 9s ease-in-out infinite}
-.vv-balloon{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 13s ease-in-out infinite;filter:drop-shadow(0 1vmin 1.6vmin rgba(90,80,60,.16))}
+.vv-birds{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 15s ease-in-out infinite}
+.vv-balloon{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 18s ease-in-out infinite}
+.vv-balloon svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1vmin 1.6vmin rgba(90,80,60,.16))}
 .vv-ground{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,#A7E082 0%,#8FD46D 42%,#77C159 100%)}
 .vv.dino .vv-ground{background:linear-gradient(180deg,#C9E58C 0%,#B6DC77 44%,#A3CE63 100%)}
 .vv-ground-edge{position:absolute;left:0;right:0;top:-5.4vmin;width:100%;height:6.4vmin;display:block}
 .vv-prop{position:absolute;z-index:3;pointer-events:none}
-.vv-prop svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1vmin 1.4vmin rgba(60,90,40,.14))}
-.vv-prop.sway svg{transform-origin:50% 100%;animation:vvSway 5.5s ease-in-out infinite}@keyframes vvSway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
-.vv-smoke{position:absolute;z-index:2;border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.5vmin);pointer-events:none;animation:vvSmoke 5.5s ease-out infinite}
-@keyframes vvSmoke{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translateY(-13vmin) scale(1.7)}}
-.vv-fly{position:absolute;z-index:5;font-size:2.6vmin;pointer-events:none;animation:vvFly 22s ease-in-out infinite}
-@keyframes vvFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(6vmin,-2.4vmin)}}
+.vv-prop:not(.sway){filter:drop-shadow(0 1vmin 1.4vmin rgba(60,90,40,.14))}
+.vv-prop svg{display:block;width:100%;height:auto}
+.vv-prop.sway svg{transform-origin:50% 100%;animation:vvSway 9.5s ease-in-out infinite;will-change:transform}@keyframes vvSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.vv-smoke{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.92),rgba(255,255,255,0) 72%);pointer-events:none;animation:vvSmoke 8s ease-out infinite}
+@keyframes vvSmoke{0%{opacity:0;transform:translate3d(0,0,0) scale(.6)}20%{opacity:.85}100%{opacity:0;transform:translate3d(0,-12vmin,0) scale(1.6)}}
+.vv-fly{position:absolute;z-index:5;font-size:2.6vmin;pointer-events:none;animation:vvFly 16s ease-in-out infinite}
+@keyframes vvFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(2.6vmin,-1.2vmin,0)}}
 .vv-plaza{position:absolute;left:50%;bottom:5.5%;width:46vmin;height:12vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(226,255,186,.55),rgba(226,255,186,0) 70%);z-index:4;pointer-events:none}
-@keyframes vvFly{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(16vw,-6vmin) rotate(6deg)}50%{transform:translate(34vw,2vmin) rotate(-4deg)}75%{transform:translate(12vw,7vmin) rotate(5deg)}100%{transform:translate(0,0) rotate(-6deg)}}
+@keyframes vvFly{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(2.4vmin,-2vmin,0)}}
 
 /* 마을 캐릭터 */
 .vv-char{position:absolute;transform:translateX(-50%);width:calc(var(--w,14) * 1vmin);z-index:6;transform-origin:50% 100%}
 .vv-char.lead{z-index:10}
 .vv-body{position:relative;display:block;width:100%;padding:0;border:none;background:none;cursor:pointer}
 .vv-shadow{position:absolute;left:50%;bottom:1vmin;width:72%;height:2.6vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(58,86,42,.30),rgba(58,86,42,0) 72%);z-index:0}
-.vv-svg{position:relative;display:block;width:100%;aspect-ratio:1/1;z-index:1;filter:drop-shadow(0 .8vmin 1.2vmin rgba(60,80,40,.22));animation:vvBob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.vv-svg{position:relative;display:block;width:100%;aspect-ratio:1/1;z-index:1;animation:vvBob 7s ease-in-out infinite;animation-delay:var(--d,0s);will-change:transform;transform:translateZ(0);backface-visibility:hidden}
 .vv-svg svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes vvBob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-1.2vmin) rotate(1.6deg)}}
+/* 캐릭터는 회전·큰 점프 없이 아주 미세하게만 숨 쉬어요 (iPad Safari 떨림 방지) */
+@keyframes vvBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-0.5vmin,0)}}
+/* 잔잔 모드 : 배경·대기 애니메이션을 완전히 멈춤 (콕 눌렀을 때 반응은 그대로) */
+.vv.calm .vv-sun,.vv.calm .vv-cloud,.vv.calm .vv-birds,.vv.calm .vv-balloon,.vv.calm .vv-prop,.vv.calm .vv-prop svg,.vv.calm .vv-fly,.vv.calm .vv-smoke,.vv.calm .vv-svg{animation:none}
+.vv.calm .vv-char.hop .vv-svg{animation:vvHop .66s cubic-bezier(.3,1.5,.5,1)}
 .vv-char.hop .vv-svg{animation:vvHop .66s cubic-bezier(.3,1.5,.5,1)}
-@keyframes vvHop{0%{transform:translateY(0) scale(1,1)}22%{transform:translateY(-4.4vmin) scale(.93,1.09)}52%{transform:translateY(0) scale(1.1,.9)}74%{transform:translateY(-1.4vmin) scale(.98,1.02)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes vvHop{0%{transform:translate3d(0,0,0) scale(1,1)}22%{transform:translate3d(0,-4.4vmin,0) scale(.93,1.09)}52%{transform:translate3d(0,0,0) scale(1.1,.9)}74%{transform:translate3d(0,-1.4vmin,0) scale(.98,1.02)}100%{transform:translate3d(0,0,0) scale(1,1)}}
 .vv-plate{position:relative;display:flex;width:max-content;margin:-.7vmin auto 0;padding:.35vmin 1.1vmin;border-radius:999px;background:rgba(255,255,255,.95);border:2px solid #fff;box-shadow:0 .4vmin 1vmin rgba(70,95,45,.18);font-size:clamp(10.5px,1.6vmin,14.5px);font-weight:900;color:#5A4A34;white-space:nowrap;z-index:2}
 .vv-plate b{font-size:.92em;color:#C98A0E;background:#FFF2CF;border-radius:999px;padding:0 .45em;line-height:1.5}
 .vv.dino .vv-plate b{color:#4C7A22;background:#EAF9D8}
@@ -619,6 +627,10 @@ body.vv-open{overflow:hidden}
 .vv.dino .vv-switch button.on{background:#A8E07A;color:#2F4915;box-shadow:0 .5vmin 1.2vmin rgba(150,210,110,.42)}
 .vv-close{pointer-events:auto;display:inline-flex;align-items:center;gap:.8vmin;padding:1.4vmin 2.2vmin;border-radius:999px;background:#fff;border:2.5px solid #FFD9D6;color:#B4413B;font-weight:900;font-size:clamp(13px,1.95vmin,17px);box-shadow:0 .9vmin 2.2vmin rgba(160,90,80,.22);white-space:nowrap;transition:transform .14s}
 .vv-close:active{transform:scale(.96)}
+.vv-topbtns{display:flex;align-items:center;gap:1.1vmin;margin-left:auto;flex:0 0 auto}
+.vv-calm{pointer-events:auto;display:inline-flex;align-items:center;gap:.6vmin;padding:1.3vmin 1.9vmin;border-radius:999px;background:rgba(255,255,255,.92);border:2.5px solid #fff;color:#5C7A46;font-weight:900;font-size:clamp(12px,1.7vmin,15px);box-shadow:0 .8vmin 2vmin rgba(90,110,70,.16);white-space:nowrap;transition:transform .14s,background .2s,color .2s}
+.vv-calm:active{transform:scale(.96)}
+.vv.calm .vv-calm{background:linear-gradient(135deg,#D7F6B7,#A8E07A);color:#2F4915;border-color:#F4FFE8}
 .vv-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2vmin;padding:1.8vmin 2.2vmin}
 .vv-hint{display:inline-flex;align-items:center;gap:.8vmin;background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:999px;padding:1vmin 1.8vmin;font-weight:900;font-size:clamp(11.5px,1.65vmin,14.5px);color:#7A6852;box-shadow:0 .7vmin 1.8vmin rgba(90,110,70,.16)}
 .vv-note{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:999px;padding:1vmin 1.8vmin;font-weight:800;font-size:clamp(11px,1.6vmin,14px);color:#8B7B67;box-shadow:0 .7vmin 1.8vmin rgba(90,110,70,.16);white-space:nowrap}
@@ -649,7 +661,9 @@ body.vv-open{overflow:hidden}
   .vv-title .ic{width:4.6vmin;height:4.6vmin;font-size:2.6vmin}
   .vv-switch{margin-left:0;order:3;flex-basis:100%;background:transparent;border:none;box-shadow:none;padding:0;gap:.7vmin}
   .vv-switch button{font-size:11.5px;padding:.7vmin 1.2vmin}
-  .vv-close{font-size:12px;padding:1vmin 1.4vmin;margin-left:auto}
+  .vv-close{font-size:12px;padding:1vmin 1.4vmin;margin-left:0}
+  .vv-topbtns{gap:.7vmin}
+  .vv-calm{font-size:11.5px;padding:.9vmin 1.3vmin}
   .vv-hint{font-size:11px;padding:.8vmin 1.2vmin}
   .vv-note{display:none}
   .village-cta{font-size:12.5px;padding:7px 12px}
@@ -1509,7 +1523,7 @@ function mkWeek(list){ return list.map(l => mkItem(l)); }
 function defaultState(){
   return {
     version: 2,
-    settings: { sound: true, keepHistory: true },
+    settings: { sound: true, keepHistory: true, vvCalm: false },
     kids: {
       first: {
         name: '다여니', theme: 'pokemon', school: '초등학교',
@@ -1556,7 +1570,7 @@ function normalize(s){
   const d = defaultState();
   if (!s || typeof s !== 'object') return d;
   s.version = 2;
-  s.settings = Object.assign({ sound: true, keepHistory: true }, s.settings || {});
+  s.settings = Object.assign({ sound: true, keepHistory: true, vvCalm: false }, s.settings || {});
   s.kids = s.kids || {};
   KIDS.forEach(kid => {
     const dk = d.kids[kid];
@@ -2077,7 +2091,10 @@ function villageHTML(kid){
         '<div class="s">마을 친구 ' + total + '마리 · 스티커 ' + stickerTotal(kid) + '개</div>' +
       '</div></div>' +
       sw +
-      '<button class="vv-close" data-act="villageClose" aria-label="대시보드로 돌아가기">대시보드로 돌아가기 ✖</button>' +
+      '<div class="vv-topbtns">' +
+        '<button class="vv-calm' + (S.settings.vvCalm ? ' on' : '') + '" data-act="villageCalm" aria-pressed="' + (S.settings.vvCalm ? 'true' : 'false') + '" title="배경 움직임을 멈춰요">' + (S.settings.vvCalm ? '🌿 잔잔 모드 ✓' : '🌿 잔잔 모드') + '</button>' +
+        '<button class="vv-close" data-act="villageClose" aria-label="대시보드로 돌아가기">대시보드로 돌아가기 ✖</button>' +
+      '</div>' +
     '</div>' +
     '<div class="vv-bottom">' +
       '<div class="vv-hint">👆 친구를 콕 눌러 보세요 · 통통 뛰어요!</div>' +
@@ -2092,7 +2109,7 @@ function openVillage(kid){
   const el = $('#villageScreen');
   if (!el) return;
   vvKid = kid === 'second' ? 'second' : 'first';
-  el.className = 'vv ' + (themeOf(vvKid) === 'dino' ? 'dino' : 'pk');
+  el.className = 'vv ' + (themeOf(vvKid) === 'dino' ? 'dino' : 'pk') + (S.settings.vvCalm ? ' calm' : '');
   el.innerHTML = villageHTML(vvKid);
   el.setAttribute('aria-hidden', 'false');
   document.body.classList.add('vv-open');
@@ -2112,6 +2129,20 @@ function closeVillage(){
   el.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('vv-open');
   document.documentElement.style.overflow = '';
+}
+function vvToggleCalm(){
+  S.settings.vvCalm = !S.settings.vvCalm;
+  save();
+  const el = $('#villageScreen');
+  if (!el) return;
+  el.classList.toggle('calm', !!S.settings.vvCalm);
+  const b = el.querySelector('.vv-calm');
+  if (b) {
+    b.classList.toggle('on', !!S.settings.vvCalm);
+    b.setAttribute('aria-pressed', S.settings.vvCalm ? 'true' : 'false');
+    b.textContent = S.settings.vvCalm ? '🌿 잔잔 모드 ✓' : '🌿 잔잔 모드';
+  }
+  showToast(S.settings.vvCalm ? '잔잔 모드 — 배경 움직임을 멈췄어요 🌿' : '다시 잔잔하게 움직여요 ✨');
 }
 function vvSpark(char){
   const r = char.getBoundingClientRect();
@@ -2869,6 +2900,7 @@ document.addEventListener('click', function(e){
   if (act === 'village') { openVillage(kid); return; }
   if (act === 'villageSwitch') { openVillage(el.getAttribute('data-kid')); return; }
   if (act === 'villageClose') { closeVillage(); return; }
+  if (act === 'villageCalm') { vvToggleCalm(); return; }
   if (act === 'vvpoke') { vvPoke(el); return; }
   if (act === 'mode') { activeMode[kid] = mode; renderKid(kid); return; }
   if (act === 'toggle') { toggleTask(kid, mode, id); return; }

@@ -1,0 +1,3123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리집 대시보드">
+<title>우리집 배움 대시보드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='40' fill='white' stroke='%233B322C' stroke-width='6'/%3E%3Cpath d='M10 52a40 40 0 0 1 80 0z' fill='%23FF5D6C' stroke='%233B322C' stroke-width='6'/%3E%3Cpath d='M10 52h80' stroke='%233B322C' stroke-width='6'/%3E%3Ccircle cx='50' cy='52' r='12' fill='white' stroke='%233B322C' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FFF9EF;
+  --paper:#FFFFFF;
+  --ink:#3E352C;
+  --ink-soft:#8D7C68;
+  --line:#F2E6D4;
+  --line-strong:#E8D8C0;
+  --shadow:0 10px 26px rgba(168,141,104,.13);
+  --shadow-lg:0 18px 40px rgba(168,141,104,.18);
+  --radius:26px;
+  --accent:#FFCE4A;
+  --accent-soft:#FFF4CC;
+  --mint:#7FD8C8;
+  --coral:#FF9B85;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;padding-bottom:56px;
+  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic','Segoe UI',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 8% -6%, #FFF2D3 0%, rgba(255,242,211,0) 62%),
+    radial-gradient(760px 480px at 96% 0%, #E6FBF2 0%, rgba(230,251,242,0) 60%),
+    radial-gradient(820px 620px at 78% 104%, #FFEDE6 0%, rgba(255,237,230,0) 60%),
+    var(--cream);
+  background-attachment:fixed;
+  -webkit-text-size-adjust:100%;
+  touch-action:manipulation;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(214,190,155,.30) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+svg.ch{display:block;width:100%;height:100%;overflow:visible}
+.mini{display:inline-block;width:22px;height:22px;flex:0 0 auto;vertical-align:middle}
+.tk-head .mini{width:30px;height:30px}
+.dc-kid-name .mini{width:18px;height:18px}
+.set-block h3 .mini{width:26px;height:26px}
+.ws-mini{display:inline-block;width:18px;height:18px}
+.ci-svg{display:block;width:56px;height:56px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,249,239,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.4px;white-space:nowrap}
+.brand-badge{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(150deg,#FFE9A6,#FFD05E);box-shadow:0 6px 14px rgba(255,198,60,.35)}
+.brand-badge svg{width:30px;height:30px}
+.tabs{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:11px 18px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:16px;color:var(--ink-soft);box-shadow:0 4px 10px rgba(168,141,104,.07);transition:transform .14s, background .2s, color .2s, box-shadow .2s}
+.tab:active{transform:scale(.96)}
+.tab.active{background:var(--accent);border-color:#fff;color:#5A4405;box-shadow:0 10px 22px rgba(255,198,60,.42)}
+body[data-view="second"] .tab.active{background:#A8E07A;color:#2F4915;box-shadow:0 10px 22px rgba(150,210,110,.42)}
+body[data-view="week"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0 10px 22px rgba(140,200,235,.42)}
+.controls{display:flex;gap:8px}
+.icon-btn{width:46px;height:46px;border-radius:15px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 4px 10px rgba(168,141,104,.07);transition:transform .14s,background .2s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.off{background:#F6F1E8;opacity:.65}
+.fs-ic{width:20px;height:20px;display:block;transition:transform .2s}
+.icon-btn.fs-on .fs-ic{transform:rotate(180deg);color:#C98A0E}
+
+/* ---------- layout ---------- */
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:22px 18px 10px}
+.view{display:none;animation:fadeUp .32s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.94);border:2px solid #F7EDDD;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;min-width:0}
+.home-top>*,.hero-grid>*,.two-col>*{min-width:0}
+.wx-hours{min-width:0;max-width:100%}
+.wx-now{min-width:0}
+.week-strip>*{min-width:0}
+.section-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.4px;margin-bottom:14px}
+.section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.home-top{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:18px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+
+/* ---------- clock ---------- */
+.clock-card{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#FFFDF6 0%,#FFFAEC 60%,#F4FCF7 100%);position:relative;overflow:hidden}
+.clock-card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#FFE9A6 0%,rgba(255,233,166,0) 70%)}
+.clock-label{font-size:15px;font-weight:800;color:var(--ink-soft);letter-spacing:-.2px}
+.clock-time{font-size:clamp(58px,9.4vw,112px);font-weight:900;line-height:.95;letter-spacing:-5px;font-variant-numeric:tabular-nums;color:#3B3226;margin:4px 0 6px;text-shadow:0 4px 0 rgba(255,255,255,.9)}
+.clock-date{font-size:clamp(17px,2vw,22px);font-weight:800;color:#7A6852}
+.clock-greet{margin-top:12px;font-size:15px;font-weight:700;color:#9A8975}
+
+/* ---------- weather ---------- */
+.wx-card{padding:18px 20px}
+.wx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wx-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:var(--ink-soft)}
+.wx-now{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wx-icon{font-size:52px;line-height:1;filter:drop-shadow(0 5px 10px rgba(0,0,0,.10))}
+.wx-temp{font-size:44px;font-weight:900;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.wx-sub{font-size:14px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.wx-hole{font-size:12.5px;color:#B0A08C;margin-top:8px;font-weight:600}
+.wx-hours{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}
+.wx-hours::-webkit-scrollbar{display:none}
+.wx-hour{flex:0 0 auto;min-width:62px;text-align:center;background:#FBF7EF;border:1.5px solid var(--line);border-radius:16px;padding:8px 6px;font-weight:800;font-size:13px;color:#6D5F4D}
+.wx-hour b{display:block;font-size:16px;color:#3E352C;margin-top:2px}
+.wx-hour .pop{font-size:11.5px;color:#3B8BC8;font-weight:800;margin-top:2px}
+.wx-retry{font-size:13px;font-weight:800;color:#C9433F;background:#FFF2F1;border:1.5px solid #FFD9D6;border-radius:999px;padding:7px 12px}
+.wx-empty{font-size:15px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+
+/* ---------- kid hero ---------- */
+.kid-hero{position:relative;overflow:hidden;border-radius:var(--radius);border:2px solid #FFF;box-shadow:var(--shadow);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-height:214px}
+.kid-hero.first{background:linear-gradient(140deg,#FFF8DE 0%,#FFFDF4 45%,#E9FCF4 100%)}
+.kid-hero.second{background:linear-gradient(140deg,#F0FFE4 0%,#FDFFF7 45%,#FFEFE7 100%)}
+.kid-hero::before{content:"";position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.55)}
+.kh-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.kh-avatar{width:64px;height:64px;flex:0 0 auto;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.kh-name{font-size:24px;font-weight:900;letter-spacing:-.6px;display:flex;align-items:center;gap:8px}
+.kh-school{font-size:13.5px;font-weight:700;color:#8B7B67;margin-top:2px}
+.kh-depart{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid #F0E2CB;font-size:12.5px;font-weight:900;color:#8B7B67;letter-spacing:-.2px;white-space:nowrap;box-shadow:0 3px 8px rgba(168,141,104,.08)}
+.kh-depart b{font-size:15px;color:#C98A0E;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.kh-depart-ic{font-size:13px;line-height:1}
+.kh-time{margin-left:auto;text-align:right}
+.kh-count{font-size:clamp(26px,3.2vw,34px);font-weight:900;letter-spacing:-1.4px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kh-count small{font-size:15px;font-weight:900;margin-left:3px;letter-spacing:0}
+.kh-countsub{font-size:12.5px;font-weight:800;color:#9A8975;margin-top:6px;white-space:nowrap}
+.kh-bar{position:relative;z-index:1;margin-top:4px}
+.kh-bar .track-label{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#A4927C;margin-bottom:6px}
+.kh-actions{display:flex;gap:8px;margin-top:auto;position:relative;z-index:1;flex-wrap:wrap}
+.pill-btn{padding:10px 16px;border-radius:999px;background:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 14px rgba(168,141,104,.16);font-weight:900;font-size:14px;color:#5A4A34;transition:transform .14s}
+.pill-btn:active{transform:scale(.96)}
+.pill-btn.solid{background:var(--accent);color:#5A4405;border-color:#fff}
+
+/* ---------- progress track ---------- */
+.track{position:relative;height:16px;border-radius:999px;background:#F3EADA;overflow:visible;border:1.5px solid #EFE3D0}
+.track-fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#FFE08A,#FFC93C);transition:width .6s ease}
+.track-fill.green{background:linear-gradient(90deg,#C7F0A6,#8FD45F)}
+.walker{position:absolute;top:50%;width:34px;height:34px;transform:translate(-50%,-58%);transition:left .6s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.bar-row{display:flex;align-items:center;gap:9px}
+.bar-row .track{flex:1;min-width:0}
+.track-school{font-size:26px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.12))}
+.depart-msg{font-size:14.5px;font-weight:900;color:#7A6852;margin-top:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.depart-msg b{color:#C98A0E;font-size:17px}
+
+/* ---------- progress rings / today panel ---------- */
+.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.today-kid{border-radius:22px;padding:14px 16px;border:2px solid var(--line);background:#FFFCF6}
+.today-kid.second{background:#FBFFF5}
+.tk-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;margin-bottom:10px}
+.tk-head .mini{width:30px;height:30px}
+.tk-rows{display:flex;gap:10px}
+.tk-row{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border-radius:16px;padding:9px 10px;border:1.5px solid #F4EADB}
+.tk-row .lbl{font-size:12px;font-weight:800;color:#9A8975;display:block;line-height:1.2}
+.tk-row .val{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.ring{--p:0;width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:conic-gradient(#FFC93C calc(var(--p)*1%), #F2E8D8 0);display:grid;place-items:center}
+.ring::before{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:#fff}
+.ring span{grid-area:1/1;font-size:11px;font-weight:900;color:#7A6852}
+.ring.green{background:conic-gradient(#8FD45F calc(var(--p)*1%), #E9F2DF 0)}
+
+/* ---------- weekly mini ---------- */
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ws-day{text-align:center;border-radius:16px;padding:8px 2px 6px;border:1.5px dashed #EBDCC6;background:#FFFCF6}
+.ws-day.today{border-style:solid;border-color:#FFCE4A;background:#FFF8E2;box-shadow:0 6px 14px rgba(255,206,74,.24)}
+.ws-dow{font-size:12px;font-weight:900;color:#9A8975}
+.ws-day.today .ws-dow{color:#B8860B}
+.ws-icons{display:flex;justify-content:center;gap:3px;margin-top:5px;font-size:15px;line-height:1}
+.ws-icons .off{opacity:.28;filter:grayscale(1)}
+.ws-count{font-size:10px;font-weight:800;color:#B0A08C;margin-top:3px}
+
+/* ---------- kid page ---------- */
+.kid-page-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#FFF9E8,#F0FCF5);border:2px solid #fff;border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.kid-page-head.second{background:linear-gradient(135deg,#F2FFE7,#FFF1EA)}
+.kph-avatar{width:84px;height:84px;flex:0 0 auto;animation:bob 3.4s ease-in-out infinite}
+.kph-main{flex:1;min-width:170px}
+.kph-name{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kph-sub{font-size:14px;font-weight:700;color:#8B7B67;margin-top:4px}
+.kph-right{text-align:right}
+.kph-count{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kph-count small{font-size:16px;letter-spacing:0;margin-left:2px}
+.kph-countsub{font-size:12.5px;font-weight:800;color:#9A8975;margin-top:6px}
+.mini-edit{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.85);border:1.5px solid #EFE3D0;display:grid;place-items:center;font-size:16px}
+
+.mode-switch{display:-webkit-inline-flex;display:inline-flex;gap:6px;background:#F7F0E4;padding:6px;border-radius:999px;margin:0 0 14px}
+.mode-btn{padding:10px 18px;border-radius:999px;font-weight:900;font-size:15px;color:#9A8975;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.mb-count{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.9);color:#A4927C;border-radius:999px;padding:2px 8px;line-height:1.3}
+.mode-btn.active .mb-count{background:#FFF2CF;color:#B8860B}
+body[data-view="second"] .mode-btn.active .mb-count{background:#E9F8D8;color:#4C7A22}
+.next-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FFF8E2;border:2px solid #FFE3A1;border-radius:18px;padding:10px 14px;margin:0 0 14px;font-weight:900;font-size:14px;color:#8A6A12;box-shadow:0 6px 14px rgba(255,206,74,.18)}
+.next-step .pill-btn{margin-left:auto;background:#FFCE4A;color:#5A4405;border-color:#fff}
+.kid-lower{display:block}
+.mode-btn.active{background:#fff;color:#3E352C;box-shadow:0 6px 14px rgba(168,141,104,.18)}
+body[data-view="first"] .mode-btn.active{color:#B8860B}
+body[data-view="second"] .mode-btn.active{color:#4C7A22}
+
+.mini-progress{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.mini-progress .mp-label{font-size:16px;font-weight:900;min-width:120px}
+.mini-progress .track{flex:1;min-width:160px}
+.mp-count{font-size:17px;font-weight:900;color:#9A8975;font-variant-numeric:tabular-nums}
+
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:14px;margin-bottom:20px}
+.task{position:relative;background:#fff;border:2.5px solid #F1E4D0;border-radius:26px;padding:18px 14px 16px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(168,141,104,.10);transition:transform .14s, box-shadow .2s, background .25s, border-color .25s;user-select:none;overflow:hidden}
+.task:active{transform:scale(.965)}
+.task .num{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#FFF2CF;color:#C28F0D;font-weight:900;font-size:14px;display:grid;place-items:center}
+body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;color:#5F8F2B}
+.task .emoji{font-size:58px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.10));transition:transform .2s}
+.task .label{font-size:21px;font-weight:900;text-align:center;line-height:1.25;letter-spacing:-.5px;word-break:keep-all}
+.task .tick{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:3px solid #F0E3CF;background:#fff;display:grid;place-items:center;color:transparent;font-size:17px;font-weight:900;transition:all .2s}
+.task .tick svg{width:18px;height:18px;display:block;transition:color .2s}
+.task:hover{box-shadow:0 12px 26px rgba(168,141,104,.16)}
+.task.done{border-color:#FFDC8A;background:linear-gradient(160deg,#FFFDF3,#FFF7DE)}
+.task.done .tick{background:#FFC93C;border-color:#FFC93C;color:#fff}
+.task.done .emoji{transform:scale(.94)}
+.task.done .label{color:#A9946B}
+.task.done::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.24);pointer-events:none}
+#view-second .task.done{border-color:#B9E896;background:linear-gradient(160deg,#FBFFF4,#F0FBDF)}
+#view-second .task.done .tick{background:#8FD45F;border-color:#8FD45F}
+.task.pop{animation:pop .42s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.06)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+
+/* ---------- collection ---------- */
+.collection{margin-bottom:18px}
+.col-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.col-title{font-size:18px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:8px;word-break:keep-all}
+.col-hint{font-size:12.5px;font-weight:700;color:#A99A87}
+.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.col-item{position:relative;background:#FFFCF5;border:2px solid var(--line);border-radius:20px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.col-item .ci-svg{width:56px;height:56px}
+.col-item .ci-name{font-size:12px;font-weight:900;color:#7A6A55}
+.col-item .ci-count{position:absolute;top:6px;right:8px;font-size:11px;font-weight:900;color:#B8860B;background:#FFF2CF;border-radius:999px;padding:1px 6px}
+.col-item.locked{opacity:.45;filter:grayscale(.9)}
+.col-item.locked .ci-count{display:none}
+.col-item.ball{background:linear-gradient(160deg,#FFF3D9,#FFFDF7);border-color:#FFE3A3}
+.col-item.egg{background:linear-gradient(160deg,#F3FFE6,#FDFFF7);border-color:#CDEBB2}
+
+/* ---------- week table ---------- */
+.week-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.week-range{font-size:15px;font-weight:800;color:#8B7B67;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.day-col{background:rgba(255,255,255,.94);border:2px solid #F5EAD9;border-radius:22px;padding:12px 10px;min-height:210px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 16px rgba(168,141,104,.08)}
+.day-col.today{border-color:#FFCE4A;background:linear-gradient(180deg,#FFFDF3,#FFF9E6);box-shadow:0 12px 26px rgba(255,206,74,.26)}
+.dc-head{text-align:center;padding-bottom:6px;border-bottom:1.5px dashed #F0E4D2}
+.dc-dow{font-size:16px;font-weight:900;letter-spacing:-.3px}
+.dc-date{font-size:11.5px;font-weight:800;color:#A99A87;margin-top:2px}
+.day-col.today .dc-dow{color:#B8860B}
+.dc-kid{display:flex;flex-direction:column;gap:5px}
+.dc-kid-name{font-size:11.5px;font-weight:900;color:#8B7B67;display:flex;align-items:center;gap:4px}
+.dc-kid-name .mini{width:18px;height:18px}
+.dc-chip{display:inline-block;background:#FBF6EC;border:1.5px solid #F2E6D4;border-radius:10px;padding:4px 7px;font-size:12.5px;font-weight:800;color:#6D5F4D;line-height:1.3;word-break:keep-all}
+.dc-kid.second .dc-chip{background:#F6FDEE;border-color:#E2F3CE;color:#4F6B34}
+.dc-empty{font-size:12px;font-weight:700;color:#C4B6A2}
+.week-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#9A8975;margin-top:14px}
+
+/* ---------- settings drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(62,53,44,.34);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--cream);z-index:71;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(120,95,60,.2)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:2px solid var(--line);background:#fff}
+.drawer-title{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.drawer-head .icon-btn{margin-left:auto}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:2px solid var(--line);scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{white-space:nowrap;padding:9px 14px;border-radius:999px;font-weight:900;font-size:14px;color:#9A8975;background:#F8F2E7;border:2px solid transparent}
+.seg button.active{background:#fff;border-color:var(--accent);color:#7A5A00;box-shadow:0 4px 10px rgba(255,206,74,.25)}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 16px 40px;-webkit-overflow-scrolling:touch}
+.set-block{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.set-block h3{font-size:17px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.set-block h3 .mini{width:26px;height:26px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{font-size:12.5px;font-weight:900;color:#9A8975}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid #EFE3D0;background:#FFFCF6;font-weight:800;font-size:16px;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--accent);background:#fff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.le-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.le-emoji{width:46px;height:46px;flex:0 0 auto;border-radius:14px;border:2px solid #EFE3D0;background:#FFFCF6;font-size:22px;display:grid;place-items:center}
+.le-input{flex:1;min-width:0;padding:11px 12px;border-radius:14px;border:2px solid #EFE3D0;background:#FFFCF6;font-weight:800;outline:none}
+.le-input:focus{border-color:var(--accent);background:#fff}
+.le-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:2px solid #EFE3D0;background:#fff;font-weight:900;color:#8B7B67;display:grid;place-items:center;font-size:15px}
+.le-btn.del{color:#D06A62;border-color:#FBD9D5;background:#FFF7F6}
+.le-btn:active{transform:scale(.94)}
+.add-btn{width:100%;padding:13px;border-radius:16px;border:2px dashed #E4D3B8;background:#FFFCF6;font-weight:900;color:#B8860B;font-size:15px}
+.add-btn:active{background:#FFF4D9}
+.set-note{font-size:12.5px;font-weight:700;color:#A99A87;line-height:1.6;margin-top:8px}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:12px 16px;border-radius:14px;font-weight:900;font-size:14.5px;background:#fff;border:2px solid #EFE3D0;color:#5A4A34}
+.btn.solid{background:var(--accent);border-color:#FFDE8A;color:#5A4405}
+.btn.danger{background:#FFF6F5;border-color:#FBD3CE;color:#C05048}
+.btn:active{transform:scale(.97)}
+.week-edit{display:flex;flex-direction:column;gap:10px}
+.we-day{border:2px solid #F2E6D4;border-radius:18px;padding:12px;background:#FFFCF6}
+.we-day.today{border-color:var(--accent);background:#FFF9E8}
+.we-head{font-weight:900;font-size:14.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.we-head .today-tag{font-size:11px;background:var(--accent);color:#5A4405;border-radius:999px;padding:2px 8px}
+
+/* ---------- reward toast & modal ---------- */
+.reward-toast{position:fixed;left:50%;top:16%;transform:translate(-50%,10px) scale(.8);opacity:0;pointer-events:none;z-index:90;background:rgba(255,255,255,.97);border:3px solid #FFE3A1;border-radius:28px;padding:16px 22px;box-shadow:0 20px 40px rgba(120,95,60,.28);display:flex;align-items:center;gap:12px;transition:opacity .28s, transform .28s}
+.reward-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.reward-toast .rt-svg{width:58px;height:58px}
+.reward-toast .rt-title{font-size:15px;font-weight:900;color:#B8860B}
+.reward-toast .rt-name{font-size:19px;font-weight:900;margin-top:2px}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:20px;background:rgba(62,53,44,.42);backdrop-filter:blur(3px)}
+.modal.show{display:grid}
+.modal-card{position:relative;background:linear-gradient(160deg,#FFFDF7,#FFF7E4);border:3px solid #FFE3A1;border-radius:32px;padding:28px 26px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(90,70,40,.32);animation:popIn .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card .mc-svg{width:140px;height:140px;margin:0 auto 6px;animation:bob 2.6s ease-in-out infinite}
+.modal-card h2{font-size:26px;font-weight:900;letter-spacing:-.8px;margin-bottom:6px}
+.modal-card p{font-size:15px;font-weight:700;color:#8B7B67;line-height:1.6}
+.modal-card .btn{margin-top:18px;min-width:140px}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;z-index:96;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+
+.toast-note{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:rgba(62,53,44,.92);color:#fff;font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;z-index:97;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast-note.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 성장 · 진화 · 마을 ---------- */
+.kid-top{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;margin-bottom:14px;align-items:stretch}
+.kid-top .growth-card{margin-bottom:0}
+.kid-depart{margin-bottom:0;background:linear-gradient(150deg,#FFFDF8,#FFF9EC);display:flex;flex-direction:column;justify-content:center}
+.kid-depart .depart-msg{margin-top:12px}
+@media (max-width:999px){ .kid-top{grid-template-columns:1fr} }
+.growth-card{display:flex;align-items:center;gap:18px;background:linear-gradient(140deg,#FFFDF2 0%,#FFF5DA 55%,#EAFBF3 100%);border:2px solid #FFF;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 20px;margin-bottom:14px;position:relative;overflow:hidden;min-width:0}
+.growth-card.second{background:linear-gradient(140deg,#FBFFF3 0%,#EEFBDE 55%,#FFF3EA 100%)}
+.growth-card::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none}
+.gc-art{position:relative;flex:0 0 auto;width:126px;height:126px;display:grid;place-items:center;z-index:1}
+.gc-halo{position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,#FFF0BC 0%,rgba(255,240,188,0) 72%)}
+.growth-card.second .gc-halo{background:radial-gradient(circle,#E4FFC7 0%,rgba(228,255,199,0) 72%)}
+.gc-svg{position:relative;width:114px;height:114px;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.10))}
+.gc-badge{position:absolute;bottom:0;right:-2px;background:#FFCE4A;color:#5A4405;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;border:2px solid #fff;box-shadow:0 4px 10px rgba(255,198,60,.4);white-space:nowrap}
+.growth-card.second .gc-badge{background:#A8E07A;color:#2F4915;box-shadow:0 4px 10px rgba(150,210,110,.4)}
+.gc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;z-index:1}
+.gc-title{font-size:16px;font-weight:900;color:#8B7B67;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gc-title b{font-size:22px;color:#B8860B;letter-spacing:-.6px}
+.growth-card.second .gc-title b{color:#4C7A22}
+.gc-pills{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:900;color:#B3A493}
+.gc-pill{background:rgba(255,255,255,.8);border:1.5px solid #F2E6D4;border-radius:999px;padding:3px 9px;color:#B0A08C;white-space:nowrap}
+.gc-pill.past{background:#FFF6DE;color:#C9A859;border-color:#FFE9B8}
+.gc-pill.on{background:#FFCE4A;border-color:#fff;color:#5A4405;box-shadow:0 4px 10px rgba(255,198,60,.35)}
+.growth-card.second .gc-pill.on{background:#A8E07A;color:#2F4915;box-shadow:0 4px 10px rgba(150,210,110,.35)}
+.gc-arrow{color:#D8C9B4;font-weight:900}
+.gc-bar{display:flex;align-items:center;gap:10px}
+.gc-bar .track{flex:1;min-width:0;height:20px}
+.gc-exp{font-size:15px;font-weight:900;color:#B8860B;font-variant-numeric:tabular-nums;min-width:46px;text-align:right;white-space:nowrap}
+.growth-card.second .gc-exp{color:#4C7A22}
+.gc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gc-village{font-size:12.5px;font-weight:900;color:#8B7B67;background:rgba(255,255,255,.9);border:1.5px solid #F0E2CB;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.gc-village b{color:#C98A0E;font-size:15px}
+.praise-btn{margin-left:auto;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#FFD86B,#FFC02E);color:#5A4405;font-weight:900;font-size:14.5px;border:2px solid #fff;box-shadow:0 8px 18px rgba(255,198,60,.42);transition:transform .14s;white-space:nowrap}
+.praise-btn:active{transform:scale(.96)}
+.praise-btn:hover{box-shadow:0 10px 22px rgba(255,198,60,.55)}
+.col-item.locked .ci-svg{filter:grayscale(1);opacity:.5}
+.evo-line{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:15px;color:#8B7B67;margin-top:6px}
+.evo-line .to{color:#C98A0E;font-size:17px}
+.mc-next{display:flex;align-items:center;gap:10px;justify-content:center;background:#FFF6DE;border:2px dashed #FFD980;border-radius:18px;padding:8px 14px;margin-top:14px;font-weight:900;font-size:13.5px;color:#8A6A12}
+.mc-next-svg{width:54px;height:54px;flex:0 0 auto;animation:bob 2.8s ease-in-out infinite}
+.mc-next b{color:#B8860B;font-size:15.5px}
+.mc-btns{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.mc-btns .btn{margin-top:0;min-width:100px}
+.modal-card .mc-svg.evo{animation:evoIn .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes evoIn{0%{transform:scale(.5) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:999px){
+  .home-top{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .task-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .topbar-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+  .brand{grid-column:1;grid-row:1;min-width:0}
+  .controls{grid-column:2;grid-row:1;justify-self:end}
+  .tabs{grid-column:1 / -1;grid-row:2;width:100%;flex:none}
+}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 6px}
+  .topbar-inner{padding:8px 12px}
+  .tab{padding:9px 11px;font-size:13.5px}
+  .tabs{gap:6px}
+  .kh-count{font-size:25px}
+  .kh-name{font-size:21px}
+  .kph-count{font-size:28px}
+  .brand{font-size:16px}
+  .brand-badge{width:34px;height:34px;border-radius:12px}
+  .tab{padding:9px 11px;font-size:13px}
+  .icon-btn{width:42px;height:42px;border-radius:13px;font-size:18px}
+  .card{padding:16px;border-radius:22px}
+  .clock-time{letter-spacing:-3px}
+  .today-grid{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:1fr;gap:8px}
+  .day-col{min-height:0}
+  .dc-kid{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .dc-kid-name{min-width:64px}
+  .task-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .task{min-height:164px;padding:14px 8px 12px;border-radius:22px}
+  .task .emoji{font-size:44px}
+  .task .label{font-size:17px}
+  .kh-count{font-size:26px}
+  .mph-avatar,.kph-avatar{width:64px;height:64px}
+  .field-row{grid-template-columns:1fr}
+}
+@media (max-width:430px){
+  .tabs{gap:5px}
+  .tab{padding:8px 10px;font-size:12.5px}
+}
+@media (max-width:400px){
+  .task-grid{grid-template-columns:1fr 1fr}
+  .task .label{font-size:15.5px}
+}
+/* ---------- iPad 가로 (1000 ~ 1200px) : 한 화면에 시원하게 ---------- */
+@media (min-width:1000px) and (max-width:1200px){
+  body{padding-bottom:10px}
+  .topbar-inner{padding:8px 16px;gap:10px;flex-wrap:nowrap}
+  .brand{font-size:17px;gap:8px;letter-spacing:-.3px}
+  .brand-badge{width:36px;height:36px;border-radius:12px}
+  .brand-badge svg{width:27px;height:27px}
+  .tabs{gap:6px;padding:0;flex:1 1 auto}
+  .tab{padding:10px 14px;font-size:15px}
+  .controls{gap:6px;margin-left:auto;flex:0 0 auto}
+  .icon-btn{width:42px;height:42px;border-radius:13px;font-size:18px}
+
+  .wrap{padding:14px 16px 8px}
+  .card{padding:16px 18px;border-radius:22px}
+  .home-top{grid-template-columns:1.22fr .78fr;gap:14px;margin-bottom:14px}
+  .hero-grid{gap:14px;margin-bottom:14px}
+  .two-col{gap:14px}
+  .clock-card{justify-content:center}
+  .clock-label{font-size:13.5px}
+  .clock-time{font-size:clamp(54px,7.4vw,78px);letter-spacing:-4px;margin:2px 0 4px}
+  .clock-date{font-size:17px}
+  .clock-greet{margin-top:8px;font-size:13.5px}
+  .wx-card{padding:14px 16px}
+  .wx-head{margin-bottom:6px}
+  .wx-title{font-size:14px}
+  .wx-icon{font-size:42px}
+  .wx-temp{font-size:36px;letter-spacing:-1.5px}
+  .wx-sub{font-size:13px;line-height:1.45}
+  .wx-hours{margin-top:10px;gap:7px}
+  .wx-hour{min-width:56px;padding:6px 5px;border-radius:14px}
+  .wx-hour b{font-size:15px}
+
+  .kid-hero{min-height:190px;padding:16px 18px;gap:8px}
+  .kh-avatar{width:56px;height:56px}
+  .kh-name{font-size:22px}
+  .kh-depart{margin-top:6px;padding:3px 10px;font-size:12px}
+  .kh-depart b{font-size:14.5px}
+  .kh-count{font-size:28px}
+  .kh-countsub{font-size:11.5px;margin-top:4px}
+  .kh-actions{gap:7px}
+  .kh-actions .pill-btn{padding:9px 13px;font-size:13.5px}
+  .track-label{font-size:11.5px}
+  .section-title{font-size:17.5px;margin-bottom:10px}
+  .today-grid{gap:12px}
+  .today-kid{padding:12px 14px}
+  .tk-head{font-size:15px;margin-bottom:8px}
+  .tk-rows{gap:8px}
+  .tk-row{padding:7px 9px;gap:7px}
+  .week-strip{gap:5px}
+  .ws-day{padding:6px 2px 5px;border-radius:14px}
+
+  /* 아이 페이지 : 위쪽은 한 화면에, 아래 도감·주간은 나란히 */
+  .kid-page-head{padding:14px 18px;margin-bottom:12px;gap:12px}
+  .kph-avatar{width:66px;height:66px}
+  .kph-name{font-size:28px}
+  .kph-sub{font-size:13px}
+  .kph-count{font-size:34px}
+  .kph-countsub{font-size:11.5px}
+  .mode-switch{display:flex;width:100%;margin:0 0 12px;gap:6px}
+  .mode-btn{flex:1;justify-content:center;font-size:16px;padding:12px 14px;background:#FCF8F0}
+  .mode-btn.active{background:#fff}
+  .next-step{margin:0 0 12px;padding:9px 14px;font-size:13.5px}
+  .mini-progress{margin-bottom:12px}
+  .mini-progress .mp-label{font-size:15px;min-width:104px}
+  .today-grid{gap:10px}
+  .tk-row{padding:6px 8px;gap:6px}
+  .tk-row .lbl{white-space:nowrap;font-size:11px}
+  .today-kid .ring{width:36px;height:36px}
+  .today-kid .ring::before{width:27px;height:27px}
+  .today-kid .ring span{font-size:9.5px}
+  .task-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-bottom:14px}
+  .task{min-height:168px;padding:14px 10px 12px;border-radius:22px;gap:7px}
+  .task .emoji{font-size:46px}
+  .task .label{font-size:18px}
+  .kid-lower{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:start}
+  .kid-lower .collection{margin-bottom:0}
+  .kid-lower .kid-week{margin-bottom:0}
+  .col-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}
+  .col-item{padding:7px 3px 5px;border-radius:15px}
+  .col-item .ci-svg{width:42px;height:42px}
+  .col-item .ci-name{font-size:11px}
+
+  /* 주간 시간표 */
+  .week-head{margin-bottom:12px}
+  .week-grid{gap:8px}
+  .day-col{min-height:clamp(240px, calc(100vh - 360px), 460px);padding:12px 9px;border-radius:18px;gap:8px}
+  .dc-dow{font-size:15px}
+  .dc-chip{font-size:13px;padding:4px 7px;border-radius:10px}
+  .week-legend{margin-top:10px}
+}
+@media (min-width:1000px) and (max-width:1200px) and (max-height:840px){
+  .hero-grid{margin-bottom:12px}
+  .kid-hero{min-height:180px}
+  .clock-time{font-size:clamp(52px,6.6vw,68px)}
+  .kh-count{font-size:26px}
+  .kid-page-head{padding:12px 18px;margin-bottom:10px}
+  .kph-avatar{width:60px;height:60px}
+  .task{min-height:154px;padding:12px 10px 10px}
+  .task .emoji{font-size:44px}
+}
+
+@media (min-width:1000px) and (max-width:1200px){
+  .growth-card{padding:12px 16px;gap:14px;margin-bottom:12px}
+  .gc-art{width:108px;height:108px}
+  .gc-svg{width:98px;height:98px}
+  .gc-badge{font-size:11px;padding:2px 8px}
+  .gc-title{font-size:14.5px;gap:6px}
+  .gc-title b{font-size:19px}
+  .gc-pills{font-size:11px;gap:4px}
+  .gc-pill{padding:2px 8px}
+  .gc-bar .track{height:17px}
+  .gc-exp{font-size:14px;min-width:42px}
+  .gc-village{font-size:11.5px;padding:4px 10px}
+  .praise-btn{padding:9px 15px;font-size:13.5px}
+  .col-item .ci-svg{width:38px;height:38px}
+}
+@media (max-width:640px){
+  .growth-card{flex-direction:column;align-items:stretch;gap:8px;padding:14px}
+  .gc-art{width:96px;height:96px;margin:0 auto}
+  .gc-svg{width:88px;height:88px}
+  .gc-title{font-size:15px;justify-content:center}
+  .gc-title b{font-size:20px}
+  .gc-pills{justify-content:center}
+  .gc-foot{flex-direction:column;align-items:stretch}
+  .praise-btn{margin-left:0;width:100%}
+  .gc-village{text-align:center}
+}
+
+/* ================= 마을 구경 화면 ================= */
+body.vv-open{overflow:hidden}
+.vv{position:fixed;inset:0;z-index:88;display:none;overflow:hidden;background:#BFEAF9;-webkit-user-select:none;user-select:none}
+.vv.show{display:block;animation:vvIn .38s ease both}
+@keyframes vvIn{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
+.vv-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#7FD0F5 0%,#B3E7FA 26%,#DEF6E9 48%,#BCE897 70%,#9FD877 100%)}
+.vv.dino .vv-stage{background:linear-gradient(180deg,#FFC88C 0%,#FFDCB2 22%,#FBE8C0 42%,#E7EFA6 64%,#C9E386 100%)}
+.vv-sun{position:absolute;left:7%;top:8%;width:11vmin;height:11vmin;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFFDF0,#FFE28A 58%,#FFC93C 100%);box-shadow:0 0 0 2.4vmin rgba(255,244,190,.32),0 0 10vmin rgba(255,224,120,.45);animation:vvSun 7s ease-in-out infinite}
+@keyframes vvSun{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.vv.dino .vv-sun{background:radial-gradient(circle at 38% 34%,#FFF7DE,#FFCB84 58%,#FFA857 100%);box-shadow:0 0 0 2.4vmin rgba(255,226,175,.3),0 0 11vmin rgba(255,180,110,.45)}
+.vv-cloud{position:absolute;left:0;width:19vmin;opacity:.9;filter:drop-shadow(0 1vmin 2vmin rgba(120,170,200,.16));animation:vvDrift linear infinite}
+.vv-cloud svg{display:block;width:100%;height:auto}
+@keyframes vvDrift{from{transform:translateX(-28vw)}to{transform:translateX(118vw)}}
+.vv-hills{position:absolute;left:0;bottom:23%;width:100%;height:46%;display:block}
+.vv-birds{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 9s ease-in-out infinite}
+.vv-balloon{position:absolute;z-index:2;pointer-events:none;animation:vvFloat 13s ease-in-out infinite;filter:drop-shadow(0 1vmin 1.6vmin rgba(90,80,60,.16))}
+.vv-ground{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,#A7E082 0%,#8FD46D 42%,#77C159 100%)}
+.vv.dino .vv-ground{background:linear-gradient(180deg,#C9E58C 0%,#B6DC77 44%,#A3CE63 100%)}
+.vv-ground-edge{position:absolute;left:0;right:0;top:-5.4vmin;width:100%;height:6.4vmin;display:block}
+.vv-prop{position:absolute;z-index:3;pointer-events:none}
+.vv-prop svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1vmin 1.4vmin rgba(60,90,40,.14))}
+.vv-prop.sway svg{transform-origin:50% 100%;animation:vvSway 5.5s ease-in-out infinite}@keyframes vvSway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+.vv-smoke{position:absolute;z-index:2;border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.5vmin);pointer-events:none;animation:vvSmoke 5.5s ease-out infinite}
+@keyframes vvSmoke{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translateY(-13vmin) scale(1.7)}}
+.vv-fly{position:absolute;z-index:5;font-size:2.6vmin;pointer-events:none;animation:vvFly 22s ease-in-out infinite}
+@keyframes vvFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(6vmin,-2.4vmin)}}
+.vv-plaza{position:absolute;left:50%;bottom:5.5%;width:46vmin;height:12vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(226,255,186,.55),rgba(226,255,186,0) 70%);z-index:4;pointer-events:none}
+@keyframes vvFly{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(16vw,-6vmin) rotate(6deg)}50%{transform:translate(34vw,2vmin) rotate(-4deg)}75%{transform:translate(12vw,7vmin) rotate(5deg)}100%{transform:translate(0,0) rotate(-6deg)}}
+
+/* 마을 캐릭터 */
+.vv-char{position:absolute;transform:translateX(-50%);width:calc(var(--w,14) * 1vmin);z-index:6;transform-origin:50% 100%}
+.vv-char.lead{z-index:10}
+.vv-body{position:relative;display:block;width:100%;padding:0;border:none;background:none;cursor:pointer}
+.vv-shadow{position:absolute;left:50%;bottom:1vmin;width:72%;height:2.6vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(58,86,42,.30),rgba(58,86,42,0) 72%);z-index:0}
+.vv-svg{position:relative;display:block;width:100%;aspect-ratio:1/1;z-index:1;filter:drop-shadow(0 .8vmin 1.2vmin rgba(60,80,40,.22));animation:vvBob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.vv-svg svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes vvBob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-1.2vmin) rotate(1.6deg)}}
+.vv-char.hop .vv-svg{animation:vvHop .66s cubic-bezier(.3,1.5,.5,1)}
+@keyframes vvHop{0%{transform:translateY(0) scale(1,1)}22%{transform:translateY(-4.4vmin) scale(.93,1.09)}52%{transform:translateY(0) scale(1.1,.9)}74%{transform:translateY(-1.4vmin) scale(.98,1.02)}100%{transform:translateY(0) scale(1,1)}}
+.vv-plate{position:relative;display:flex;width:max-content;margin:-.7vmin auto 0;padding:.35vmin 1.1vmin;border-radius:999px;background:rgba(255,255,255,.95);border:2px solid #fff;box-shadow:0 .4vmin 1vmin rgba(70,95,45,.18);font-size:clamp(10.5px,1.6vmin,14.5px);font-weight:900;color:#5A4A34;white-space:nowrap;z-index:2}
+.vv-plate b{font-size:.92em;color:#C98A0E;background:#FFF2CF;border-radius:999px;padding:0 .45em;line-height:1.5}
+.vv.dino .vv-plate b{color:#4C7A22;background:#EAF9D8}
+.vv-glow{position:absolute;left:50%;bottom:-1vmin;width:170%;height:5vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,240,170,.8),rgba(255,240,170,0) 70%);z-index:0}
+.vv.dino .vv-glow{background:radial-gradient(ellipse at center,rgba(214,255,170,.75),rgba(214,255,170,0) 70%)}
+.vv-bubble{position:absolute;left:50%;bottom:calc(100% + 1.5vmin);transform:translateX(-50%) scale(.65);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#fff;border:2.5px solid #FFE3A1;border-radius:1.8vmin;padding:.9vmin 1.6vmin;font-size:clamp(12px,1.9vmin,17px);font-weight:900;color:#6B5638;white-space:nowrap;box-shadow:0 .8vmin 2vmin rgba(120,95,60,.22);z-index:20;transition:opacity .2s,transform .28s cubic-bezier(.2,1.4,.4,1)}
+.vv.dino .vv-bubble{border-color:#CDEBB2}
+.vv-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+.vv-bubble::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);width:0;height:0;border:1vmin solid transparent;border-top-color:#fff}
+
+/* 팻말 */
+.vv-sign{position:absolute;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.vv-sign .board{background:linear-gradient(180deg,#FFF8E6,#FFEAC2);border:3px solid #D9B385;border-radius:1.4vmin;padding:.9vmin 1.6vmin;text-align:center;font-size:clamp(11px,1.75vmin,15px);font-weight:900;color:#8A6A3E;line-height:1.4;word-break:keep-all;box-shadow:0 .8vmin 1.8vmin rgba(120,90,50,.18);max-width:40vmin}
+.vv-sign .post{width:1.2vmin;height:3vmin;background:linear-gradient(180deg,#D9B385,#C39B6B);border-radius:0 0 .3vmin .3vmin}
+.vv-sign.mint .board{background:linear-gradient(180deg,#F4FFF0,#DFF7D8);border-color:#A8D998;color:#4F7A3A}
+.vv-sign.pink .board{background:linear-gradient(180deg,#FFF5F7,#FFE3EA);border-color:#F3B9C6;color:#A6566A}
+.vv-sign.sun .board{background:linear-gradient(180deg,#FFFBEC,#FFF0C2);border-color:#E9C979;color:#8A6A12}
+
+/* 화면 위 버튼들 */
+.vv-hud{position:absolute;inset:0;z-index:40;pointer-events:none}
+.vv-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:1.8vmin;padding:2vmin 2.2vmin}
+.vv-title{display:flex;align-items:center;gap:1.2vmin;background:rgba(255,255,255,.94);border:2.5px solid #fff;border-radius:2.2vmin;padding:1vmin 1.8vmin;box-shadow:0 .8vmin 2.2vmin rgba(90,110,70,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);min-width:0}
+.vv-title .ic{width:5.6vmin;height:5.6vmin;flex:0 0 auto;border-radius:1.6vmin;background:linear-gradient(150deg,#FFF0BC,#FFD05E);display:grid;place-items:center;font-size:3.1vmin;box-shadow:0 .5vmin 1.2vmin rgba(255,198,60,.3)}
+.vv.dino .vv-title .ic{background:linear-gradient(150deg,#E7FBD3,#A8E07A);box-shadow:0 .5vmin 1.2vmin rgba(150,210,110,.3)}
+.vv-title .t{font-size:clamp(17px,2.5vmin,25px);font-weight:900;letter-spacing:-.6px;line-height:1.2}
+.vv-title .s{font-size:clamp(11px,1.6vmin,14px);font-weight:800;color:#8B7B67;margin-top:.25vmin;white-space:nowrap}
+.vv-switch{display:flex;gap:.7vmin;background:rgba(255,255,255,.8);border:2px solid #fff;border-radius:999px;padding:.6vmin;box-shadow:0 .6vmin 1.6vmin rgba(90,110,70,.14);margin-left:auto;pointer-events:auto}
+.vv-switch button{padding:.9vmin 1.7vmin;border-radius:999px;font-weight:900;font-size:clamp(12px,1.75vmin,15px);color:#8B7B67;white-space:nowrap;transition:background .2s,color .2s}
+.vv-switch button.on{background:#FFCE4A;color:#5A4405;box-shadow:0 .5vmin 1.2vmin rgba(255,198,60,.42)}
+.vv.dino .vv-switch button.on{background:#A8E07A;color:#2F4915;box-shadow:0 .5vmin 1.2vmin rgba(150,210,110,.42)}
+.vv-close{pointer-events:auto;display:inline-flex;align-items:center;gap:.8vmin;padding:1.4vmin 2.2vmin;border-radius:999px;background:#fff;border:2.5px solid #FFD9D6;color:#B4413B;font-weight:900;font-size:clamp(13px,1.95vmin,17px);box-shadow:0 .9vmin 2.2vmin rgba(160,90,80,.22);white-space:nowrap;transition:transform .14s}
+.vv-close:active{transform:scale(.96)}
+.vv-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2vmin;padding:1.8vmin 2.2vmin}
+.vv-hint{display:inline-flex;align-items:center;gap:.8vmin;background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:999px;padding:1vmin 1.8vmin;font-weight:900;font-size:clamp(11.5px,1.65vmin,14.5px);color:#7A6852;box-shadow:0 .7vmin 1.8vmin rgba(90,110,70,.16)}
+.vv-note{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:999px;padding:1vmin 1.8vmin;font-weight:800;font-size:clamp(11px,1.6vmin,14px);color:#8B7B67;box-shadow:0 .7vmin 1.8vmin rgba(90,110,70,.16);white-space:nowrap}
+.vv-note b{color:#C98A0E;font-weight:900}
+.vv.dino .vv-note b{color:#4C7A22}
+.vv-spark{position:fixed;z-index:96;font-size:2.7vmin;pointer-events:none;animation:vvRise 1.35s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes vvRise{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% - 10vmin)) scale(1.2) rotate(var(--rot,18deg))}}
+
+/* 대시보드 안의 마을 입장 버튼 */
+.village-cta{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:linear-gradient(135deg,#A8E07A,#7FCC55);color:#2F4915;font-weight:900;font-size:14px;border:2px solid #fff;box-shadow:0 6px 14px rgba(120,190,80,.32);white-space:nowrap;transition:transform .14s}
+.village-cta:active{transform:scale(.96)}
+#view-first .village-cta{background:linear-gradient(135deg,#FFD86B,#FFC02E);color:#5A4405;box-shadow:0 6px 14px rgba(255,198,60,.36)}
+.gc-village{cursor:pointer;transition:transform .14s,box-shadow .2s}
+.gc-village:hover{box-shadow:0 6px 14px rgba(200,160,90,.22)}
+.gc-village:active{transform:scale(.97)}
+.gc-village .go{color:#C98A0E;font-weight:900}
+.growth-card.second .gc-village .go{color:#4C7A22}
+.col-head .pill-btn{background:linear-gradient(135deg,#FFE7A3,#FFD160);border-color:#fff;color:#5A4405;box-shadow:0 6px 14px rgba(255,198,60,.3)}
+#view-second .col-head .pill-btn{background:linear-gradient(135deg,#D7F6B7,#A8E07A);color:#2F4915;box-shadow:0 6px 14px rgba(150,210,110,.3)}
+
+@media (max-width:820px){
+  .vv-char{width:calc(var(--w,14) * .95vmin)}
+  .vv-ground{height:50%}
+  .vv-hills{bottom:32%}
+  .vv-top{flex-wrap:wrap;padding:1.4vmin;gap:1vmin}
+  .vv-title{padding:.8vmin 1.2vmin}
+  .vv-title .t{font-size:15px;letter-spacing:-.3px}
+  .vv-title .ic{width:4.6vmin;height:4.6vmin;font-size:2.6vmin}
+  .vv-switch{margin-left:0;order:3;flex-basis:100%;background:transparent;border:none;box-shadow:none;padding:0;gap:.7vmin}
+  .vv-switch button{font-size:11.5px;padding:.7vmin 1.2vmin}
+  .vv-close{font-size:12px;padding:1vmin 1.4vmin;margin-left:auto}
+  .vv-hint{font-size:11px;padding:.8vmin 1.2vmin}
+  .vv-note{display:none}
+  .village-cta{font-size:12.5px;padding:7px 12px}
+}
+@media (min-width:821px) and (max-width:1100px){
+  .vv-char{width:calc(var(--w,14) * .9vmin)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.05s !important}
+}
+</style>
+</head>
+<body data-view="home">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge" id="brandBadge"></span>
+      <span>우리집 배움 대시보드</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="home">🏠 대시보드</button>
+      <button class="tab" data-view="first" id="tabFirst">🐣 첫째</button>
+      <button class="tab" data-view="second" id="tabSecond">🦕 둘째</button>
+      <button class="tab" data-view="week">📅 주간 시간표</button>
+    </nav>
+    <div class="controls">
+      <button class="icon-btn" id="soundBtn" aria-label="효과음 켜기/끄기" title="효과음">🔔</button>
+      <button class="icon-btn" id="fsBtn" aria-label="전체화면" title="전체화면"><svg class="fs-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn" id="settingsBtn" aria-label="설정" title="설정">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view active" id="view-home">
+    <div class="home-top">
+      <section class="card clock-card">
+        <div class="clock-label">오늘은</div>
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">날짜를 불러오는 중</div>
+        <div class="clock-greet" id="clockGreet">오늘도 신나는 하루 보내자!</div>
+      </section>
+      <section class="card wx-card">
+        <div class="wx-head">
+          <div class="wx-title">🌤️ 잠실 날씨 <span style="font-weight:700;color:#B9A996">송파구 · 실시간</span></div>
+          <button class="wx-retry" id="wxRefresh" style="background:#F7F1E6;color:#8B7B67;border-color:#EFE3D0">새로고침</button>
+        </div>
+        <div id="wxBody"><div class="wx-empty">날씨를 불러오는 중이에요…</div></div>
+      </section>
+    </div>
+
+    <div class="hero-grid" id="heroGrid"></div>
+
+    <div class="two-col">
+      <section class="card" id="progressPanel"></section>
+      <section class="card" id="weeklyMiniPanel"></section>
+    </div>
+  </section>
+
+  <section class="view" id="view-first"><div id="kidFirstRoot"></div></section>
+  <section class="view" id="view-second"><div id="kidSecondRoot"></div></section>
+  <section class="view" id="view-week"><div id="weekRoot"></div></section>
+</main>
+
+<div class="vv" id="villageScreen" role="dialog" aria-modal="true" aria-label="마을 구경" aria-hidden="true"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="설정">
+  <div class="drawer-head">
+    <div class="drawer-title">⚙️ 설정</div>
+    <button class="icon-btn" id="closeDrawer" aria-label="설정 닫기">×</button>
+  </div>
+  <div class="seg" id="setSeg">
+    <button class="active" data-tab="info">아이 정보</button>
+    <button data-tab="morning">등원 루틴</button>
+    <button data-tab="afternoon">하원 후 할 일</button>
+    <button data-tab="week">주간 시간표</button>
+    <button data-tab="backup">저장·백업</button>
+  </div>
+  <div class="drawer-body" id="setBody"></div>
+</aside>
+
+<div class="reward-toast" id="rewardToast">
+  <div class="rt-svg" id="rtSvg"></div>
+  <div>
+    <div class="rt-title" id="rtTitle">스티커 획득!</div>
+    <div class="rt-name" id="rtName">피카츄</div>
+  </div>
+</div>
+
+<div class="modal" id="bigModal">
+  <div class="modal-card" id="bigModalCard"></div>
+</div>
+
+<div class="toast-note" id="toastNote"></div>
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0. 작은 도우미들
+   ========================================================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = (n) => (n < 10 ? '0' + n : '' + n);
+const KIDS = ['first', 'second'];
+const DOW = ['월', '화', '수', '목', '금', '토', '일'];
+const LS_KEY = 'kidsDashboard.v2';
+const LEGACY_KEYS = ['kidsDashboard.v1'];
+
+function uid(){ return 'i' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
+function dateKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function monIdx(d){ d = d || new Date(); return (d.getDay() + 6) % 7; }          // 0 = 월요일
+function weekDates(ref){
+  ref = ref || new Date();
+  const monday = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - monIdx(ref));
+  const out = [];
+  for (let i = 0; i < 7; i++) out.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+  return out;
+}
+function timeOn(base, hhmm){
+  const p = String(hhmm || '08:00').split(':');
+  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), parseInt(p[0], 10) || 0, parseInt(p[1], 10) || 0, 0, 0);
+  return d;
+}
+function hhmm12(v){ return v; }
+function fmtClock(d){ return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fmtDate(d){
+  const days = ['일','월','화','수','목','금','토'];
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+}
+
+/* =========================================================
+   1. 캐릭터 (100% 인라인 SVG)
+   ========================================================= */
+function svgPikachu(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M36 92 L16 97 L24 86 L10 80 L26 74 L32 84 Z" fill="#FFD84D" stroke="#E0A92A" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="98" rx="26" ry="14" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
+    <ellipse cx="60" cy="99" rx="14" ry="8" fill="#FFE9A6"/>
+    <ellipse cx="47" cy="110" rx="9" ry="5" fill="#F7C948" stroke="#E0A92A" stroke-width="2.4"/>
+    <ellipse cx="73" cy="110" rx="9" ry="5" fill="#F7C948" stroke="#E0A92A" stroke-width="2.4"/>
+    <ellipse cx="38" cy="30" rx="9" ry="24" transform="rotate(-18 38 30)" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
+    <ellipse cx="34" cy="12" rx="6.5" ry="9" transform="rotate(-18 34 12)" fill="#4A3B2A"/>
+    <ellipse cx="82" cy="30" rx="9" ry="24" transform="rotate(18 82 30)" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
+    <ellipse cx="86" cy="12" rx="6.5" ry="9" transform="rotate(18 86 12)" fill="#4A3B2A"/>
+    <circle cx="60" cy="62" r="34" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
+    <circle cx="41" cy="73" r="7.5" fill="#FF9A9A" opacity=".85"/>
+    <circle cx="79" cy="73" r="7.5" fill="#FF9A9A" opacity=".85"/>
+    <circle cx="49" cy="58" r="5.2" fill="#3B322C"/><circle cx="50.8" cy="56.2" r="1.9" fill="#fff"/>
+    <circle cx="71" cy="58" r="5.2" fill="#3B322C"/><circle cx="72.8" cy="56.2" r="1.9" fill="#fff"/>
+    <path d="M57.6 66.5 h4.8 l-2.4 3.2 z" fill="#3B322C"/>
+    <path d="M52 74 q4 5.6 8 0 q4 5.6 8 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function svgBulbasaur(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="60" cy="90" rx="36" ry="24" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="60" cy="98" rx="20" ry="12" fill="#D8F7E9"/>
+    <ellipse cx="32" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <ellipse cx="88" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <circle cx="82" cy="30" r="19" fill="#8FD9B6" stroke="#54B48C" stroke-width="3"/>
+    <path d="M82 14 v30 M70 22 q12 9 24 0" stroke="#54B48C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M36 42 L26 20 L52 32 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M84 42 L94 20 L68 32 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="60" r="30" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="43" cy="44" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
+    <ellipse cx="78" cy="47" rx="4.4" ry="3" fill="#7FCFAF" opacity=".9"/>
+    <ellipse cx="48" cy="60" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="49.7" cy="57.6" r="2" fill="#fff"/>
+    <ellipse cx="72" cy="60" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="73.7" cy="57.6" r="2" fill="#fff"/>
+    <ellipse cx="37" cy="71" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
+    <ellipse cx="83" cy="71" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
+    <path d="M53 74 q7 6 14 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function svgSquirtle(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M26 96 q-16 -6 -11 8 q4 9 14 2" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="88" rx="37" ry="26" fill="#C98A54" stroke="#9A6437" stroke-width="3"/>
+    <ellipse cx="60" cy="90" rx="23" ry="15" fill="#F4D7A9" stroke="#C88E52" stroke-width="2.2"/>
+    <ellipse cx="26" cy="84" rx="10" ry="7" transform="rotate(-22 26 84)" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.4"/>
+    <ellipse cx="94" cy="84" rx="10" ry="7" transform="rotate(22 94 84)" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.4"/>
+    <circle cx="60" cy="52" r="31" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="3"/>
+    <ellipse cx="60" cy="38" rx="16" ry="10" fill="#CBEBFA" opacity=".7"/>
+    <ellipse cx="48" cy="52" rx="5.6" ry="7" fill="#3B322C"/><circle cx="49.7" cy="49.4" r="2.1" fill="#fff"/>
+    <ellipse cx="72" cy="52" rx="5.6" ry="7" fill="#3B322C"/><circle cx="73.7" cy="49.4" r="2.1" fill="#fff"/>
+    <ellipse cx="36" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
+    <ellipse cx="84" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
+    <path d="M51 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function svgJigglypuff(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M30 42 L18 12 L48 27 Z" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M90 42 L102 12 L72 27 Z" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="66" r="38" fill="#FFC2D6" stroke="#F094B4" stroke-width="3"/>
+    <path d="M50 30 q3 -19 15 -13 q-7 3 -5 14" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="47" cy="64" rx="7.4" ry="9.6" fill="#2E8E8A"/><circle cx="49.6" cy="60.2" r="2.7" fill="#fff"/>
+    <ellipse cx="73" cy="64" rx="7.4" ry="9.6" fill="#2E8E8A"/><circle cx="75.6" cy="60.2" r="2.7" fill="#fff"/>
+    <ellipse cx="35" cy="80" rx="7" ry="4.5" fill="#FF97B7" opacity=".85"/>
+    <ellipse cx="85" cy="80" rx="7" ry="4.5" fill="#FF97B7" opacity=".85"/>
+    <path d="M52 80 q8 11 16 0 q-8 4 -16 0 z" fill="#B23A5A" stroke="#B23A5A" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function svgCharmander(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M30 96 q-14 -2 -10 -16 q7 6 6 11 q6 -10 14 -2 z" fill="#FFB347" stroke="#E08A2A" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M26 82 q-6 -10 4 -16 q-1 8 6 10 q-6 2 -10 6 z" fill="#FF7B39"/>
+    <ellipse cx="60" cy="92" rx="32" ry="23" fill="#FFB86B" stroke="#E08A2A" stroke-width="3"/>
+    <ellipse cx="60" cy="98" rx="17" ry="12" fill="#FFE6BF"/>
+    <ellipse cx="40" cy="110" rx="10" ry="6" fill="#FFB86B" stroke="#E08A2A" stroke-width="2.4"/>
+    <ellipse cx="80" cy="110" rx="10" ry="6" fill="#FFB86B" stroke="#E08A2A" stroke-width="2.4"/>
+    <circle cx="60" cy="52" r="30" fill="#FFB86B" stroke="#E08A2A" stroke-width="3"/>
+    <ellipse cx="48" cy="50" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="49.7" cy="47.4" r="2" fill="#fff"/>
+    <ellipse cx="72" cy="50" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="73.7" cy="47.4" r="2" fill="#fff"/>
+    <ellipse cx="36" cy="62" rx="6" ry="4" fill="#FF9A8A" opacity=".7"/>
+    <ellipse cx="84" cy="62" rx="6" ry="4" fill="#FF9A8A" opacity=".7"/>
+    <path d="M52 66 q8 7 16 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function svgBall(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <circle cx="60" cy="62" r="40" fill="#FFFFFF" stroke="#3B322C" stroke-width="4"/>
+    <path d="M20 62 a40 40 0 0 1 80 0 z" fill="#FF5D6C" stroke="#3B322C" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M20 62 h80" stroke="#3B322C" stroke-width="4"/>
+    <circle cx="60" cy="62" r="13" fill="#FFFFFF" stroke="#3B322C" stroke-width="4"/>
+    <circle cx="60" cy="62" r="6" fill="#FFE066" stroke="#3B322C" stroke-width="3"/>
+    <circle cx="45" cy="42" r="5" fill="#FFD9DD" opacity=".9"/>
+  </svg>`;
+}
+function svgBallMini(){ return svgBall(); }
+
+function svgTrex(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M34 86 q-24 6 -22 -14 q5 10 20 8" fill="#8FD46B" stroke="#5CA83F" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="84" rx="31" ry="24" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="56" cy="90" rx="18" ry="13" fill="#DFF5C9"/>
+    <ellipse cx="45" cy="107" rx="11" ry="6.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.6"/>
+    <ellipse cx="74" cy="107" rx="11" ry="6.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.6"/>
+    <path d="M38 80 q-9 5 -7 12" stroke="#5CA83F" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M84 80 q9 5 7 12" stroke="#5CA83F" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M42 68 l-7 -9 l9 1 z" fill="#5CA83F"/>
+    <path d="M56 60 l-6 -11 l9 3 z" fill="#5CA83F"/>
+    <circle cx="64" cy="48" r="27" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="78" cy="56" rx="17" ry="13" fill="#9BDD78" stroke="#5CA83F" stroke-width="2.6"/>
+    <path d="M66 64 l4 7 l4 -7 l4 7 l4 -7" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="58" cy="42" r="6.4" fill="#3B322C"/><circle cx="60" cy="39.6" r="2.2" fill="#fff"/>
+    <ellipse cx="46" cy="58" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
+  </svg>`;
+}
+
+function svgTri(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <circle cx="60" cy="52" r="35" fill="#BFEBA6" stroke="#6FBF47" stroke-width="3" stroke-dasharray="9 6"/>
+    <path d="M38 36 l-6 -20 l14 11 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M82 36 l6 -20 l-14 11 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M60 30 l4 -18 l7 15 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="88" rx="33" ry="23" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="32" cy="104" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <ellipse cx="88" cy="104" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <circle cx="60" cy="62" r="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="47" cy="56" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="48.7" cy="53.6" r="2" fill="#fff"/>
+    <ellipse cx="73" cy="56" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="74.7" cy="53.6" r="2" fill="#fff"/>
+    <ellipse cx="36" cy="70" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
+    <ellipse cx="84" cy="70" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
+    <path d="M50 74 q10 15 20 0 q-10 6 -20 0 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function svgBrachio(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M34 96 q-22 8 -22 -10 q6 8 18 4" fill="#A8E88F" stroke="#5CA83F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="88" rx="30" ry="22" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="56" cy="94" rx="16" ry="11" fill="#DFF5C9"/>
+    <ellipse cx="44" cy="107" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <ellipse cx="72" cy="107" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <path d="M72 82 q6 -30 16 -42" stroke="#A8E88F" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path d="M72 82 q6 -30 16 -42" stroke="#5CA83F" stroke-width="17.6" stroke-linecap="round" fill="none" opacity="0"/>
+    <circle cx="93" cy="34" r="15" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="101" cy="38" rx="9" ry="7" fill="#B8EFA2" stroke="#5CA83F" stroke-width="2.2"/>
+    <circle cx="89" cy="31" r="4" fill="#3B322C"/><circle cx="90.3" cy="29.6" r="1.5" fill="#fff"/>
+    <ellipse cx="86" cy="43" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
+    <circle cx="78" cy="72" r="4" fill="#8FD46B" opacity=".55"/>
+    <circle cx="48" cy="80" r="5" fill="#8FD46B" opacity=".45"/>
+  </svg>`;
+}
+
+function svgPtera(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M58 66 q-40 -26 -48 6 q22 -8 46 6 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M62 66 q40 -26 48 6 q-22 -8 -46 6 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="82" rx="14" ry="22" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="60" cy="86" rx="7" ry="12" fill="#DFF5C9"/>
+    <path d="M60 34 l18 -16 l-3 20 z" fill="#F4A28C" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="50" r="16" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <path d="M60 56 l26 7 l-26 5 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="54" cy="46" r="4.6" fill="#3B322C"/><circle cx="55.3" cy="44.4" r="1.6" fill="#fff"/>
+    <ellipse cx="45" cy="56" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
+    <path d="M52 96 l-6 10 M68 96 l6 10" stroke="#E08A2A" stroke-width="3.4" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function svgStego(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M30 56 l9 -16 l9 16 l9 -18 l9 18 l9 -16 l9 16" fill="none" stroke="#F4A28C" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M30 56 l9 -16 l9 16 l9 -18 l9 18 l9 -16 l9 16" fill="none" stroke="#D97F66" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M28 92 q-20 2 -18 -14 q5 8 16 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="62" cy="86" rx="33" ry="23" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="60" cy="92" rx="17" ry="12" fill="#DFF5C9"/>
+    <ellipse cx="46" cy="105" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <ellipse cx="76" cy="105" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
+    <circle cx="91" cy="72" r="15" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <circle cx="94" cy="68" r="4.4" fill="#3B322C"/><circle cx="95.2" cy="66.6" r="1.6" fill="#fff"/>
+    <path d="M99 78 q6 3 2 7" fill="none" stroke="#5CA83F" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="84" cy="82" rx="4.6" ry="3" fill="#FFB3A7" opacity=".7"/>
+  </svg>`;
+}
+
+function svgEgg(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="60" cy="68" rx="31" ry="39" fill="#FFF8E8" stroke="#E0CBA4" stroke-width="3"/>
+    <circle cx="46" cy="56" r="7" fill="#CDEBB2" opacity=".9"/>
+    <circle cx="72" cy="72" r="8" fill="#FFD3C6" opacity=".9"/>
+    <circle cx="58" cy="90" r="5.5" fill="#CFE6FA" opacity=".9"/>
+    <ellipse cx="50" cy="42" rx="7" ry="10" fill="#FFFFFF" opacity=".85"/>
+  </svg>`;
+}
+function svgEggMini(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true"><ellipse cx="60" cy="66" rx="34" ry="42" fill="#FFF8E8" stroke="#D9C39A" stroke-width="6"/></svg>`;
+}
+/* ---- 2·3단계 진화 포켓몬 ---- */
+function svgPichu(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <g transform="translate(60,66) scale(0.84) translate(-60,-66)">
+    <ellipse cx="60" cy="95" rx="24" ry="16" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
+    <ellipse cx="48" cy="107" rx="8" ry="5" fill="#FFE066" stroke="#DDB225" stroke-width="2.4"/>
+    <ellipse cx="72" cy="107" rx="8" ry="5" fill="#FFE066" stroke="#DDB225" stroke-width="2.4"/>
+    <ellipse cx="37" cy="32" rx="8" ry="22" transform="rotate(-16 37 32)" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
+    <ellipse cx="33" cy="13" rx="5.6" ry="9" transform="rotate(-16 33 13)" fill="#3B322C"/>
+    <ellipse cx="83" cy="32" rx="8" ry="22" transform="rotate(16 83 32)" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
+    <ellipse cx="87" cy="13" rx="5.6" ry="9" transform="rotate(16 87 13)" fill="#3B322C"/>
+    <circle cx="60" cy="63" r="31" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
+    <circle cx="40" cy="78" r="8.4" fill="#FF9A9A" opacity=".9"/>
+    <circle cx="80" cy="78" r="8.4" fill="#FF9A9A" opacity=".9"/>
+    <circle cx="49" cy="60" r="5.8" fill="#3B322C"/><circle cx="51" cy="58" r="2.2" fill="#fff"/>
+    <circle cx="71" cy="60" r="5.8" fill="#3B322C"/><circle cx="73" cy="58" r="2.2" fill="#fff"/>
+    <path d="M56 70 h8" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M51 76 q5 7 9 0 q5 7 9 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+function svgRaichu(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M84 92 L104 80 L96 75 L113 55 L93 65 L99 70 L82 83 Z" fill="#FFC24D" stroke="#D99A22" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="90" rx="30" ry="21" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
+    <ellipse cx="58" cy="96" rx="16" ry="11" fill="#FFE9B0"/>
+    <ellipse cx="42" cy="107" rx="10" ry="6" fill="#B98550" stroke="#8F6236" stroke-width="2.4"/>
+    <ellipse cx="74" cy="107" rx="10" ry="6" fill="#B98550" stroke="#8F6236" stroke-width="2.4"/>
+    <ellipse cx="34" cy="26" rx="6" ry="22" transform="rotate(-18 34 26)" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
+    <ellipse cx="30" cy="7" rx="5" ry="8" transform="rotate(-18 30 7)" fill="#8F6236"/>
+    <ellipse cx="86" cy="26" rx="6" ry="22" transform="rotate(18 86 26)" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
+    <ellipse cx="90" cy="7" rx="5" ry="8" transform="rotate(18 90 7)" fill="#8F6236"/>
+    <circle cx="60" cy="56" r="29" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
+    <circle cx="43" cy="70" r="7" fill="#FFE066"/>
+    <circle cx="77" cy="70" r="7" fill="#FFE066"/>
+    <circle cx="50" cy="53" r="5.2" fill="#3B322C"/><circle cx="51.8" cy="51.2" r="1.9" fill="#fff"/>
+    <circle cx="70" cy="53" r="5.2" fill="#3B322C"/><circle cx="71.8" cy="51.2" r="1.9" fill="#fff"/>
+    <path d="M56 62 h8 l-4 4 z" fill="#3B322C"/>
+    <path d="M52 68 q4 6 8 0 q4 6 8 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgIvysaur(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="58" cy="92" rx="32" ry="22" fill="#9FE3C4" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="58" cy="98" rx="17" ry="12" fill="#D8F7E9"/>
+    <ellipse cx="34" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <ellipse cx="82" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <path d="M78 76 q-4 -16 6 -24" stroke="#7FCFAF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M72 30 q9 -11 18 -4" fill="none" stroke="#7FCFAF" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="89" cy="38" rx="14" ry="17" transform="rotate(14 89 38)" fill="#F7A8C4" stroke="#D97FA2" stroke-width="3"/>
+    <path d="M89 24 q7 13 0 26" fill="none" stroke="#D97FA2" stroke-width="2.2"/>
+    <path d="M36 44 L25 20 L53 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 44 L91 20 L63 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="58" cy="62" r="28" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="42" cy="48" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
+    <ellipse cx="47" cy="62" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="48.7" cy="59.6" r="2" fill="#fff"/>
+    <ellipse cx="70" cy="62" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="71.7" cy="59.6" r="2" fill="#fff"/>
+    <ellipse cx="36" cy="73" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
+    <ellipse cx="80" cy="73" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
+    <path d="M51 76 q7 6 14 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgVenusaur(){
+  function petal(rot, fill){
+    return `<g transform="rotate(${rot})"><ellipse cx="0" cy="-14" rx="8.5" ry="14" fill="${fill}" stroke="#D97FA2" stroke-width="2.2"/></g>`;
+  }
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="54" cy="94" rx="38" ry="23" fill="#8FD9B6" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="54" cy="100" rx="19" ry="12" fill="#D8F7E9"/>
+    <ellipse cx="28" cy="110" rx="11" ry="6.5" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <ellipse cx="80" cy="110" rx="11" ry="6.5" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
+    <g transform="translate(90,34)">
+      ${petal(180, '#E97C9A')}${petal(120, '#E97C9A')}${petal(240, '#E97C9A')}
+      ${petal(0, '#F7A8C4')}${petal(60, '#F7A8C4')}${petal(300, '#F7A8C4')}
+      <circle r="9" fill="#FFD84D" stroke="#E0A92A" stroke-width="2.4"/>
+    </g>
+    <path d="M30 46 L18 20 L50 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M78 44 L90 20 L60 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="54" cy="64" r="27" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
+    <ellipse cx="40" cy="52" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
+    <ellipse cx="44" cy="64" rx="5" ry="6.2" fill="#3B322C"/><circle cx="45.6" cy="61.8" r="1.9" fill="#fff"/>
+    <ellipse cx="66" cy="64" rx="5" ry="6.2" fill="#3B322C"/><circle cx="67.6" cy="61.8" r="1.9" fill="#fff"/>
+    <ellipse cx="32" cy="75" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
+    <ellipse cx="76" cy="75" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
+    <path d="M46 78 q9 7 18 0 q-9 4 -18 0 z" fill="#7FCFAF" stroke="#54B48C" stroke-width="2"/>
+  </svg>`;
+}
+function svgCharmeleon(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M28 92 q-16 0 -12 -18 q8 8 7 14 q7 -12 16 -3 z" fill="#FF8B4A" stroke="#D06A2A" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M25 78 q-7 -12 5 -19 q-2 9 7 12 q-8 2 -12 7 z" fill="#FFC24D"/>
+    <ellipse cx="60" cy="90" rx="30" ry="22" fill="#F2704E" stroke="#C2482A" stroke-width="3"/>
+    <ellipse cx="60" cy="96" rx="16" ry="12" fill="#FFD9A8"/>
+    <ellipse cx="42" cy="107" rx="10" ry="6" fill="#F2704E" stroke="#C2482A" stroke-width="2.4"/>
+    <ellipse cx="78" cy="107" rx="10" ry="6" fill="#F2704E" stroke="#C2482A" stroke-width="2.4"/>
+    <path d="M58 28 l7 -15 l6 15 z" fill="#F2704E" stroke="#C2482A" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="60" cy="54" r="27" fill="#F2704E" stroke="#C2482A" stroke-width="3"/>
+    <path d="M79 61 q13 3 11 12 q-10 2 -14 -5" fill="#F2704E" stroke="#C2482A" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="49.7" cy="49.6" r="2" fill="#fff"/>
+    <ellipse cx="70" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="71.7" cy="49.6" r="2" fill="#fff"/>
+    <path d="M51 66 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgCharizard(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M34 74 q-26 -28 -8 -48 q9 16 24 26 z" fill="#7FD8C8" stroke="#4FA997" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M86 74 q26 -28 8 -48 q-9 16 -24 26 z" fill="#7FD8C8" stroke="#4FA997" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 96 q-15 -2 -11 -19 q8 8 6 13 q8 -12 17 -2 z" fill="#FFB347" stroke="#E08A2A" stroke-width="2.4"/>
+    <path d="M24 80 q-9 -13 5 -21 q-2 10 8 14 q-9 2 -13 7 z" fill="#FF7B39"/>
+    <ellipse cx="60" cy="88" rx="26" ry="22" fill="#FF9D45" stroke="#D97A28" stroke-width="3"/>
+    <ellipse cx="60" cy="94" rx="14" ry="13" fill="#FFD9A8"/>
+    <ellipse cx="44" cy="107" rx="10" ry="6" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4"/>
+    <ellipse cx="76" cy="107" rx="10" ry="6" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4"/>
+    <path d="M58 30 l7 -16 l6 16 z" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="62" cy="56" r="25" fill="#FF9D45" stroke="#D97A28" stroke-width="3"/>
+    <path d="M80 62 q14 3 11 13 q-11 2 -15 -5" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="53.6" cy="51.8" r="1.9" fill="#fff"/>
+    <ellipse cx="72" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="73.6" cy="51.8" r="1.9" fill="#fff"/>
+    <path d="M55 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgWartortle(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M26 94 q-14 -4 -12 8 q4 9 14 2" fill="#F7E9D2" stroke="#DCC7A4" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="90" rx="33" ry="23" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
+    <ellipse cx="60" cy="92" rx="22" ry="15" fill="#C98A54" stroke="#9A6437" stroke-width="2.6"/>
+    <path d="M42 88 h36 M44 98 h32" stroke="#9A6437" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="30" cy="82" rx="9" ry="13" transform="rotate(-26 30 82)" fill="#A8DCF5" stroke="#4E9CC4" stroke-width="2.4"/>
+    <ellipse cx="90" cy="82" rx="9" ry="13" transform="rotate(26 90 82)" fill="#A8DCF5" stroke="#4E9CC4" stroke-width="2.4"/>
+    <circle cx="60" cy="52" r="29" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
+    <ellipse cx="60" cy="38" rx="15" ry="9" fill="#CBEAF8" opacity=".75"/>
+    <ellipse cx="48" cy="52" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="49.7" cy="49.6" r="2" fill="#fff"/>
+    <ellipse cx="72" cy="52" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="73.7" cy="49.6" r="2" fill="#fff"/>
+    <ellipse cx="36" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".55"/>
+    <ellipse cx="84" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".55"/>
+    <path d="M50 66 q10 9 20 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgBlastoise(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <rect x="22" y="48" width="13" height="30" rx="6.5" transform="rotate(-14 28 62)" fill="#C3CDD6" stroke="#7E8B95" stroke-width="2.6"/>
+    <rect x="85" y="48" width="13" height="30" rx="6.5" transform="rotate(14 91 62)" fill="#C3CDD6" stroke="#7E8B95" stroke-width="2.6"/>
+    <ellipse cx="60" cy="88" rx="38" ry="27" fill="#C98A54" stroke="#9A6437" stroke-width="3"/>
+    <ellipse cx="60" cy="90" rx="25" ry="18" fill="#F4D7A9" stroke="#C88E52" stroke-width="2.2"/>
+    <path d="M38 84 h44 M40 96 h40" stroke="#C88E52" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="24" cy="104" rx="11" ry="7" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.6"/>
+    <ellipse cx="96" cy="104" rx="11" ry="7" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.6"/>
+    <circle cx="60" cy="54" r="26" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
+    <ellipse cx="60" cy="42" rx="13" ry="7.5" fill="#CBEAF8" opacity=".75"/>
+    <ellipse cx="50" cy="54" rx="5" ry="6.4" fill="#3B322C"/><circle cx="51.6" cy="51.8" r="1.9" fill="#fff"/>
+    <ellipse cx="70" cy="54" rx="5" ry="6.4" fill="#3B322C"/><circle cx="71.6" cy="51.8" r="1.9" fill="#fff"/>
+    <path d="M50 66 q10 9 20 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M38 34 l-6 -12 l10 6 z" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.2"/>
+    <path d="M82 34 l6 -12 l-10 6 z" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.2"/>
+  </svg>`;
+}
+function svgEevee(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M86 88 q26 -8 20 -34 q-4 -12 -15 -9 q11 8 5 19 q-8 15 -18 14 z" fill="#D9BE93" stroke="#B99B72" stroke-width="2.8" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="92" rx="28" ry="20" fill="#D9BE93" stroke="#B99B72" stroke-width="3"/>
+    <path d="M35 79 q25 15 50 0 q-9 17 -25 17 q-16 0 -25 -17 z" fill="#FFF3DC" stroke="#E3CFAE" stroke-width="2.4"/>
+    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#C9AC80" stroke="#B99B72" stroke-width="2.2"/>
+    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#C9AC80" stroke="#B99B72" stroke-width="2.2"/>
+    <path d="M38 42 L20 8 L58 30 Z" fill="#B08A5E" stroke="#8C6A43" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M41 39 L29 17 L53 32 Z" fill="#8C6A43"/>
+    <path d="M82 42 L100 8 L62 30 Z" fill="#B08A5E" stroke="#8C6A43" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M79 39 L91 17 L67 32 Z" fill="#8C6A43"/>
+    <circle cx="60" cy="58" r="27" fill="#D9BE93" stroke="#B99B72" stroke-width="3"/>
+    <circle cx="50" cy="56" r="5.6" fill="#4A3B2A"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
+    <circle cx="70" cy="56" r="5.6" fill="#4A3B2A"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
+    <ellipse cx="60" cy="66" rx="3.4" ry="2.6" fill="#4A3B2A"/>
+    <path d="M54 71 q6 6 12 0" fill="none" stroke="#4A3B2A" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="40" cy="66" rx="5.4" ry="3.4" fill="#FFB3A7" opacity=".6"/>
+    <ellipse cx="80" cy="66" rx="5.4" ry="3.4" fill="#FFB3A7" opacity=".6"/>
+  </svg>`;
+}
+function svgVaporeon(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M88 92 q28 6 22 -26 q-4 12 -16 14 q-6 1 -8 -2 z" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="92" rx="28" ry="20" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="3"/>
+    <path d="M36 80 q24 14 48 0 q-9 16 -24 16 q-15 0 -24 -16 z" fill="#F4FCFF" stroke="#CFE9F5" stroke-width="2.4"/>
+    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.2"/>
+    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.2"/>
+    <path d="M40 44 q-8 -22 4 -24 q6 10 10 22 z" fill="#A8E4F7" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M80 44 q8 -22 -4 -24 q-6 10 -10 22 z" fill="#A8E4F7" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
+    <circle cx="60" cy="58" r="27" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="3"/>
+    <circle cx="50" cy="56" r="5.6" fill="#3B322C"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
+    <circle cx="70" cy="56" r="5.6" fill="#3B322C"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
+    <ellipse cx="60" cy="66" rx="3.2" ry="2.4" fill="#3B322C"/>
+    <path d="M54 71 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M44 84 q6 -4 10 0 M68 84 q6 -4 10 0" stroke="#4FA6CC" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgFlareon(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M88 86 q26 -4 24 -30 q-6 -14 -16 -10 q12 10 5 20 q-7 12 -13 12 z" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.8" stroke-linejoin="round"/>
+    <circle cx="36" cy="58" r="13" fill="#FFC08A"/>
+    <circle cx="30" cy="44" r="10" fill="#FFC08A"/>
+    <circle cx="44" cy="36" r="11" fill="#FFC08A"/>
+    <circle cx="60" cy="30" r="12" fill="#FFC08A"/>
+    <circle cx="76" cy="36" r="11" fill="#FFC08A"/>
+    <circle cx="86" cy="46" r="10" fill="#FFC08A"/>
+    <ellipse cx="60" cy="92" rx="27" ry="20" fill="#FF9C5B" stroke="#D97A38" stroke-width="3"/>
+    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.2"/>
+    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.2"/>
+    <circle cx="60" cy="58" r="26" fill="#FFB877" stroke="#D97A38" stroke-width="3"/>
+    <circle cx="50" cy="56" r="5.6" fill="#3B322C"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
+    <circle cx="70" cy="56" r="5.6" fill="#3B322C"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
+    <ellipse cx="60" cy="66" rx="3.2" ry="2.4" fill="#3B322C"/>
+    <path d="M54 71 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="40" cy="66" rx="5.4" ry="3.4" fill="#FF7B6B" opacity=".55"/>
+    <ellipse cx="80" cy="66" rx="5.4" ry="3.4" fill="#FF7B6B" opacity=".55"/>
+  </svg>`;
+}
+function svgIgglybuff(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <circle cx="60" cy="64" r="34" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
+    <path d="M56 30 q-2 -14 8 -16 q10 4 6 16" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.8" stroke-linejoin="round"/>
+    <ellipse cx="46" cy="62" rx="7.6" ry="9.8" fill="#8A4A5E"/><circle cx="48.6" cy="58.2" r="2.8" fill="#fff"/>
+    <ellipse cx="74" cy="62" rx="7.6" ry="9.8" fill="#8A4A5E"/><circle cx="76.6" cy="58.2" r="2.8" fill="#fff"/>
+    <ellipse cx="34" cy="78" rx="6.6" ry="4.4" fill="#FF8FAE" opacity=".8"/>
+    <ellipse cx="86" cy="78" rx="6.6" ry="4.4" fill="#FF8FAE" opacity=".8"/>
+    <path d="M54 80 q6 7 12 0" fill="none" stroke="#8A4A5E" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="34" cy="100" rx="8" ry="5" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.2"/>
+    <ellipse cx="86" cy="100" rx="8" ry="5" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.2"/>
+  </svg>`;
+}
+function svgWigglytuff(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="34" cy="26" rx="11" ry="22" transform="rotate(-14 34 26)" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
+    <ellipse cx="86" cy="26" rx="11" ry="22" transform="rotate(14 86 26)" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
+    <circle cx="60" cy="66" r="38" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
+    <ellipse cx="60" cy="86" rx="20" ry="15" fill="#FFF6FA" opacity=".9"/>
+    <ellipse cx="46" cy="62" rx="7.6" ry="9.8" fill="#2E8E8A"/><circle cx="48.6" cy="58.2" r="2.8" fill="#fff"/>
+    <ellipse cx="74" cy="62" rx="7.6" ry="9.8" fill="#2E8E8A"/><circle cx="76.6" cy="58.2" r="2.8" fill="#fff"/>
+    <ellipse cx="32" cy="80" rx="7" ry="4.6" fill="#FF8FAE" opacity=".85"/>
+    <ellipse cx="88" cy="80" rx="7" ry="4.6" fill="#FF8FAE" opacity=".85"/>
+    <path d="M52 82 q8 10 16 0 q-8 4 -16 0 z" fill="#B23A5A" stroke="#B23A5A" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+}
+function svgDratini(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M28 98 q16 7 32 0 q18 -8 24 -22" fill="none" stroke="#9FD8F5" stroke-width="19" stroke-linecap="round"/>
+    <path d="M28 98 q16 7 32 0 q18 -8 24 -22" fill="none" stroke="#DCF3FF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+    <circle cx="82" cy="54" r="20" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="3"/>
+    <path d="M82 34 q-3 -14 7 -17 q5 9 -1 17" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="75" cy="52" r="4.6" fill="#3B322C"/><circle cx="76.4" cy="50.4" r="1.7" fill="#fff"/>
+    <circle cx="89" cy="52" r="4.6" fill="#3B322C"/><circle cx="90.4" cy="50.4" r="1.7" fill="#fff"/>
+    <path d="M78 62 q4 4 8 0" fill="none" stroke="#3B322C" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="68" cy="62" rx="4.6" ry="3" fill="#FFB3A7" opacity=".6"/>
+    <circle cx="56" cy="90" r="4" fill="#DCF3FF" opacity=".9"/>
+  </svg>`;
+}
+function svgDragonair(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M18 106 q20 10 40 1 q26 -11 34 -34" fill="none" stroke="#7FC6E8" stroke-width="17" stroke-linecap="round"/>
+    <path d="M18 106 q20 10 40 1 q26 -11 34 -34" fill="none" stroke="#D6F0FB" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <circle cx="50" cy="99" r="5" fill="#A8E4F7"/>
+    <circle cx="68" cy="90" r="5" fill="#A8E4F7"/>
+    <circle cx="84" cy="74" r="5" fill="#A8E4F7"/>
+    <path d="M78 44 q-12 -20 2 -28 q10 10 6 22" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M96 44 q14 -16 4 -26 q-10 8 -10 20" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M88 28 q2 -14 10 -16 q-2 10 -4 16" fill="#A8E4F7" stroke="#5FAFD0" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="88" cy="52" r="19" fill="#7FC6E8" stroke="#4FA6CC" stroke-width="3"/>
+    <circle cx="82" cy="50" r="4.6" fill="#3B322C"/><circle cx="83.4" cy="48.4" r="1.7" fill="#fff"/>
+    <circle cx="95" cy="50" r="4.6" fill="#3B322C"/><circle cx="96.4" cy="48.4" r="1.7" fill="#fff"/>
+    <path d="M85 59 q4 4 8 0" fill="none" stroke="#3B322C" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="75" cy="60" rx="4.4" ry="3" fill="#FFB3A7" opacity=".6"/>
+  </svg>`;
+}
+function svgDragonite(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M40 66 q-22 -22 -8 -40 q12 12 26 22 z" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M80 66 q22 -22 8 -40 q-12 12 -26 22 z" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M32 92 q-16 0 -13 -16 q8 7 7 12 q7 -11 15 -3 z" fill="#F2A65A" stroke="#C98338" stroke-width="2.6"/>
+    <ellipse cx="60" cy="90" rx="28" ry="22" fill="#F2A65A" stroke="#C98338" stroke-width="3"/>
+    <ellipse cx="60" cy="94" rx="16" ry="13" fill="#FFF1D6"/>
+    <ellipse cx="44" cy="108" rx="10" ry="6" fill="#F2A65A" stroke="#C98338" stroke-width="2.4"/>
+    <ellipse cx="76" cy="108" rx="10" ry="6" fill="#F2A65A" stroke="#C98338" stroke-width="2.4"/>
+    <path d="M58 34 l6 -16 l7 16 z" fill="#F2A65A" stroke="#C98338" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="62" cy="56" r="25" fill="#F2A65A" stroke="#C98338" stroke-width="3"/>
+    <path d="M80 62 q14 3 11 13 q-11 2 -15 -5" fill="#F2A65A" stroke="#C98338" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="53.6" cy="51.8" r="1.9" fill="#fff"/>
+    <ellipse cx="72" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="73.6" cy="51.8" r="1.9" fill="#fff"/>
+    <path d="M55 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ---- 어른 공룡 · 안킬로 ---- */
+function svgTrexAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M30 78 q-32 14 -30 -18 q6 16 28 10" fill="#8FD46B" stroke="#5CA83F" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M4 66 l-2 -10 l9 6 z M12 62 l0 -10 l8 8 z" fill="#5CA83F"/>
+    <ellipse cx="56" cy="76" rx="38" ry="30" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="54" cy="82" rx="23" ry="19" fill="#DFF5C9"/>
+    <path d="M40 98 l-8 18" stroke="#8FD46B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M72 98 l6 18" stroke="#8FD46B" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="29" cy="117" rx="11" ry="5.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.2"/>
+    <ellipse cx="80" cy="117" rx="11" ry="5.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.2"/>
+    <path d="M30 62 l-8 -14 l12 3 z" fill="#5CA83F"/>
+    <path d="M44 54 l-7 -15 l12 5 z" fill="#5CA83F"/>
+    <path d="M58 50 l-4 -15 l10 7 z" fill="#5CA83F"/>
+    <path d="M84 70 q12 4 10 14" stroke="#5CA83F" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="70" cy="38" r="31" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
+    <path d="M86 46 q24 3 21 19 q-19 6 -27 -7" fill="#9BDD78" stroke="#5CA83F" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M78 58 l4 9 l4 -9 l4 9 l4 -9 l4 9 l3 -9" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="62" cy="32" r="6.6" fill="#3B322C"/><circle cx="64" cy="29.6" r="2.3" fill="#fff"/>
+    <ellipse cx="48" cy="48" rx="6.4" ry="4.2" fill="#FFB3A7" opacity=".7"/>
+  </svg>`;
+}
+function svgTriAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <circle cx="60" cy="48" r="42" fill="#BFEBA6" stroke="#6FBF47" stroke-width="3" stroke-dasharray="10 7"/>
+    <path d="M30 30 l-8 -26 l18 14 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M90 30 l8 -26 l-18 14 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M60 20 l4 -22 l8 18 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="82" rx="39" ry="28" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="60" cy="90" rx="22" ry="17" fill="#DFF5C9"/>
+    <ellipse cx="30" cy="106" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
+    <ellipse cx="90" cy="106" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
+    <path d="M26 96 q-14 0 -12 -12 q7 6 14 4 z" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="58" r="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="47" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="48.7" cy="49.6" r="2" fill="#fff"/>
+    <ellipse cx="73" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="74.7" cy="49.6" r="2" fill="#fff"/>
+    <ellipse cx="35" cy="66" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
+    <ellipse cx="85" cy="66" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
+    <path d="M48 70 q12 17 24 0 q-12 7 -24 0 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>`;
+}
+function svgBrachioAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M32 92 q-24 10 -24 -12 q6 10 20 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="82" rx="36" ry="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="56" cy="90" rx="20" ry="14" fill="#DFF5C9"/>
+    <path d="M40 102 l-4 14" stroke="#A8E88F" stroke-width="13" stroke-linecap="round"/>
+    <path d="M76 102 l4 14" stroke="#A8E88F" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="33" cy="117" rx="9" ry="5" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.2"/>
+    <ellipse cx="83" cy="117" rx="9" ry="5" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.2"/>
+    <path d="M74 74 q4 -32 14 -46" stroke="#A8E88F" stroke-width="19" stroke-linecap="round" fill="none"/>
+    <circle cx="92" cy="24" r="16" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="101" cy="28" rx="10" ry="7.5" fill="#B8EFA2" stroke="#5CA83F" stroke-width="2.2"/>
+    <circle cx="88" cy="20" r="4.2" fill="#3B322C"/><circle cx="89.4" cy="18.4" r="1.6" fill="#fff"/>
+    <circle cx="97" cy="18" r="4.2" fill="#3B322C"/><circle cx="98.4" cy="16.4" r="1.6" fill="#fff"/>
+    <ellipse cx="84" cy="33" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
+    <circle cx="46" cy="72" r="6" fill="#8FD46B" opacity=".5"/>
+    <circle cx="64" cy="66" r="4" fill="#8FD46B" opacity=".45"/>
+  </svg>`;
+}
+function svgPteraAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M56 68 q-46 -34 -54 4 q26 -10 52 8 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 68 q46 -34 54 4 q-26 -10 -52 8 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 84 q-2 14 2 22" stroke="#A8E88F" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="60" cy="86" rx="13" ry="20" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="60" cy="90" rx="7" ry="12" fill="#DFF5C9"/>
+    <path d="M60 26 l20 -20 l-3 24 z" fill="#F4A28C" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="44" r="18" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <path d="M60 50 l30 8 l-30 6 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="53" cy="40" r="4.8" fill="#3B322C"/><circle cx="54.4" cy="38.4" r="1.7" fill="#fff"/>
+    <circle cx="68" cy="40" r="4.8" fill="#3B322C"/><circle cx="69.4" cy="38.4" r="1.7" fill="#fff"/>
+    <ellipse cx="45" cy="52" rx="4.8" ry="3.2" fill="#FFB3A7" opacity=".75"/>
+    <path d="M52 104 l-8 10 M68 104 l8 10" stroke="#E08A2A" stroke-width="3.4" stroke-linecap="round"/>
+  </svg>`;
+}
+function svgStegoAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <path d="M32 44 l10 -18 l10 18 l10 -20 l10 20 l10 -18 l10 18" fill="none" stroke="#F4A28C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M32 44 l10 -18 l10 18 l10 -20 l10 20 l10 -18 l10 18" fill="none" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M24 92 q-22 4 -20 -14 q6 9 18 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="9" stroke-linecap="round"/>
+    <path d="M6 74 l-4 -10 l9 5 z M14 70 l-1 -10 l7 7 z" fill="#D97F66"/>
+    <ellipse cx="60" cy="84" rx="38" ry="27" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <ellipse cx="58" cy="92" rx="21" ry="15" fill="#DFF5C9"/>
+    <ellipse cx="38" cy="108" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
+    <ellipse cx="82" cy="108" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
+    <circle cx="92" cy="66" r="17" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
+    <circle cx="96" cy="62" r="4.6" fill="#3B322C"/><circle cx="97.4" cy="60.4" r="1.7" fill="#fff"/>
+    <circle cx="88" cy="60" r="4.6" fill="#3B322C"/><circle cx="89.4" cy="58.4" r="1.7" fill="#fff"/>
+    <path d="M101 74 q6 3 2 8" fill="none" stroke="#5CA83F" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="84" cy="76" rx="4.6" ry="3" fill="#FFB3A7" opacity=".7"/>
+  </svg>`;
+}
+function svgAnkyro(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="58" cy="88" rx="34" ry="22" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="3"/>
+    <ellipse cx="58" cy="92" rx="20" ry="13" fill="#E4EFF7"/>
+    <path d="M86 90 q14 4 16 14" stroke="#A9C2D6" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="104" cy="104" r="11" fill="#C3D4E2" stroke="#6E8AA3" stroke-width="2.8"/>
+    <path d="M98 98 l-4 -6 M110 98 l4 -6 M104 94 l0 -6" stroke="#6E8AA3" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="36" cy="104" rx="10" ry="6" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.4"/>
+    <ellipse cx="64" cy="104" rx="10" ry="6" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.4"/>
+    <circle cx="34" cy="70" r="22" fill="#B9CFE0" stroke="#6E8AA3" stroke-width="3"/>
+    <circle cx="27" cy="66" r="4.8" fill="#3B322C"/><circle cx="28.4" cy="64.4" r="1.7" fill="#fff"/>
+    <circle cx="41" cy="66" r="4.8" fill="#3B322C"/><circle cx="42.4" cy="64.4" r="1.7" fill="#fff"/>
+    <path d="M30 78 q5 5 10 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="22" cy="76" rx="4.6" ry="3" fill="#FFB3A7" opacity=".65"/>
+    <circle cx="56" cy="70" r="4" fill="#8EACC4" opacity=".7"/>
+    <circle cx="76" cy="78" r="4" fill="#8EACC4" opacity=".7"/>
+  </svg>`;
+}
+function svgAnkyroAdult(){
+  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+    <ellipse cx="56" cy="84" rx="40" ry="26" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="3"/>
+    <ellipse cx="54" cy="90" rx="24" ry="16" fill="#E4EFF7"/>
+    <path d="M30 66 l-6 -14 l12 4 z M46 62 l-3 -16 l11 7 z M64 62 l2 -16 l9 9 z" fill="#8EACC4" stroke="#6E8AA3" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M88 86 q16 2 18 16" stroke="#A9C2D6" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <circle cx="108" cy="104" r="13" fill="#C3D4E2" stroke="#6E8AA3" stroke-width="2.8"/>
+    <path d="M100 96 l-5 -8 M114 96 l5 -8 M107 92 l0 -9 M101 106 l-6 4 M114 106 l6 4" stroke="#6E8AA3" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 100 l-4 14" stroke="#A9C2D6" stroke-width="13" stroke-linecap="round"/>
+    <path d="M70 100 l4 14" stroke="#A9C2D6" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="26" cy="116" rx="9" ry="5" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.2"/>
+    <ellipse cx="76" cy="116" rx="9" ry="5" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.2"/>
+    <circle cx="26" cy="62" r="24" fill="#B9CFE0" stroke="#6E8AA3" stroke-width="3"/>
+    <circle cx="19" cy="58" r="5" fill="#3B322C"/><circle cx="20.5" cy="56.4" r="1.8" fill="#fff"/>
+    <circle cx="34" cy="58" r="5" fill="#3B322C"/><circle cx="35.5" cy="56.4" r="1.8" fill="#fff"/>
+    <path d="M22 72 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="13" cy="70" rx="5" ry="3.2" fill="#FFB3A7" opacity=".65"/>
+  </svg>`;
+}
+/* 공룡 알 : 종류별 색 점무늬 */
+function eggOf(a, b, tint){
+  return function(){
+    return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
+      <ellipse cx="60" cy="68" rx="31" ry="41" fill="${tint || '#FFF8E8'}" stroke="#D9C39A" stroke-width="3"/>
+      <circle cx="46" cy="54" r="7" fill="${a}" opacity=".9"/>
+      <circle cx="73" cy="70" r="8.5" fill="${b}" opacity=".9"/>
+      <circle cx="57" cy="92" r="5.5" fill="${a}" opacity=".8"/>
+      <circle cx="70" cy="44" r="4" fill="${b}" opacity=".7"/>
+      <ellipse cx="47" cy="38" rx="7" ry="11" fill="#FFFFFF" opacity=".8"/>
+      <path d="M40 80 q11 7 22 2" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    </svg>`;
+  };
+}
+
+/* =========================================================
+   1-B. 진화 라인 (1단계 → 2단계 → 3단계)
+   ========================================================= */
+const LINES = {
+  pokemon: [
+    {key:'pikachu', name:'피카츄 가족', stages:[{name:'피츄', svg:svgPichu}, {name:'피카츄', svg:svgPikachu}, {name:'라이츄', svg:svgRaichu}]},
+    {key:'bulbasaur', name:'이상해씨 가족', stages:[{name:'이상해씨', svg:svgBulbasaur}, {name:'이상해풀', svg:svgIvysaur}, {name:'이상해꽃', svg:svgVenusaur}]},
+    {key:'charmander', name:'파이리 가족', stages:[{name:'파이리', svg:svgCharmander}, {name:'리자드', svg:svgCharmeleon}, {name:'리자몽', svg:svgCharizard}]},
+    {key:'squirtle', name:'꼬부기 가족', stages:[{name:'꼬부기', svg:svgSquirtle}, {name:'어니부기', svg:svgWartortle}, {name:'거북왕', svg:svgBlastoise}]},
+    {key:'eevee', name:'이브이 가족', stages:[{name:'이브이', svg:svgEevee}, {name:'샤미드', svg:svgVaporeon}, {name:'부스터', svg:svgFlareon}]},
+    {key:'jigglypuff', name:'푸린 가족', stages:[{name:'푸푸린', svg:svgIgglybuff}, {name:'푸린', svg:svgJigglypuff}, {name:'푸크린', svg:svgWigglytuff}]},
+    {key:'dratini', name:'미뇽 가족', stages:[{name:'미뇽', svg:svgDratini}, {name:'신뇽', svg:svgDragonair}, {name:'망나뇽', svg:svgDragonite}]}
+  ],
+  dino: [
+    {key:'trex', name:'티라노 가족', stages:[{name:'티라노 알', svg:eggOf('#CDEBB2', '#8FD46B')}, {name:'아기 티라노', svg:svgTrex}, {name:'어른 티라노', svg:svgTrexAdult}]},
+    {key:'tri', name:'트리케라 가족', stages:[{name:'트리케라 알', svg:eggOf('#FFE9B0', '#E9C46A', '#FFFBEE')}, {name:'아기 트리케라', svg:svgTri}, {name:'어른 트리케라', svg:svgTriAdult}]},
+    {key:'brachio', name:'브라키오 가족', stages:[{name:'브라키오 알', svg:eggOf('#CDEFFA', '#7FD0EC', '#F6FDFF')}, {name:'아기 브라키오', svg:svgBrachio}, {name:'어른 브라키오', svg:svgBrachioAdult}]},
+    {key:'ptera', name:'프테라 가족', stages:[{name:'프테라 알', svg:eggOf('#FFD6C9', '#F4A28C', '#FFFAF7')}, {name:'아기 프테라', svg:svgPtera}, {name:'어른 프테라', svg:svgPteraAdult}]},
+    {key:'stego', name:'스테고 가족', stages:[{name:'스테고 알', svg:eggOf('#FFD9CC', '#E9A08A')}, {name:'아기 스테고', svg:svgStego}, {name:'어른 스테고', svg:svgStegoAdult}]},
+    {key:'ankyro', name:'안킬로 가족', stages:[{name:'안킬로 알', svg:eggOf('#D9E6F0', '#A9C2D6', '#F8FBFE')}, {name:'아기 안킬로', svg:svgAnkyro}, {name:'어른 안킬로', svg:svgAnkyroAdult}]}
+  ]
+};
+const EVO_REQ = [3, 3, 4];              // 단계별로 필요한 성장 포인트
+const DEFAULT_LINE = { first: 'pikachu', second: 'trex' };
+function themeOf(kid){ return kid === 'first' ? 'pokemon' : 'dino'; }
+function linesOf(kid){ return LINES[themeOf(kid)]; }
+function findLine(kid, key){
+  const arr = linesOf(kid);
+  for (let i = 0; i < arr.length; i++) if (arr[i].key === key) return arr[i];
+  return arr[0];
+}
+/* 화면 여러 곳에서 쓰는 현재 파트너 (kid 탭 아이콘·설정 머리글 등) */
+function partnerOf(kid){
+  const g = growthOf(kid);
+  const line = findLine(kid, g.line);
+  return { line: line, stage: g.stage, char: line.stages[g.stage - 1], g: g };
+}
+function avatarFor(kid){ return partnerOf(kid).char.svg(); }
+function stickerPool(kid){ return linesOf(kid).map(l => ({ key: l.key, name: l.stages[0].name, svg: l.stages[0].svg })); }
+function villageCount(kid){
+  const g = growthOf(kid);
+  let n = 0;
+  Object.keys(g.village).forEach(k => { n += (parseInt(g.village[k], 10) || 0); });
+  return n;
+}
+function stickerTotal(kid){
+  const st = S.stickers[kid] || {};
+  return Object.keys(st).reduce((a, k) => a + (parseInt(st[k], 10) || 0), 0);
+}
+
+/* =========================================================
+   2. 기본값 · 저장
+   ========================================================= */
+const EMOJI_RULES = [
+  [['일어나','기상','눈뜨','알람'], '⏰'],
+  [['세수','양치','씻','이닦'], '🪥'],
+  [['옷','입기'], '👕'],
+  [['머리','묶'], '🎀'],
+  [['아침','밥','식사','먹'], '🍚'],
+  [['가방','챙기'], '🎒'],
+  [['신발','양말'], '👟'],
+  [['인사'], '👋'],
+  [['영어','리딩','파닉스','리틀팍스'], '🔤'],
+  [['수학','연산','학습지','문제집'], '✏️'],
+  [['피아노','음악','악기'], '🎹'],
+  [['받아쓰기','일기','쓰기'], '📝'],
+  [['책','독서','읽'], '📚'],
+  [['태권도','운동','줄넘기','체육'], '🥋'],
+  [['미술','그림','색칠'], '🎨'],
+  [['한글'], '🔠'],
+  [['정리','장난감'], '🧸'],
+  [['놀이','놀기'], '🧩'],
+  [['준비'], '✅']
+];
+function autoEmoji(label){
+  const s = String(label || '');
+  for (const rule of EMOJI_RULES) if (rule[0].some(k => s.indexOf(k) >= 0)) return rule[1];
+  return '⭐';
+}
+const EMOJI_PALETTE = ['⏰','🪥','👕','🎀','🍚','🎒','👟','👋','🔤','✏️','🎹','📝','📚','🥋','🎨','🧸','🧩','🛁','🍎','🥛','🌙','✅','⭐','🐣'];
+
+function mkItem(label, emoji){
+  return { id: uid(), label: label, emoji: emoji || autoEmoji(label) };
+}
+function mkWeek(list){ return list.map(l => mkItem(l)); }
+
+function defaultState(){
+  return {
+    version: 2,
+    settings: { sound: true, keepHistory: true },
+    kids: {
+      first: {
+        name: '다여니', theme: 'pokemon', school: '초등학교',
+        prepStart: '07:20', depart: '08:10', home: '13:30',
+        morning: ['일어나기','세수·양치','옷 입기','아침 먹기','머리 묶기','가방 챙기기'].map(l => mkItem(l)),
+        afternoon: ['영어 책 읽기','수학 학습지','피아노 연습','받아쓰기','가방 정리'].map(l => mkItem(l)),
+        week: [
+          mkWeek(['기탄국어','리틀팍스']),
+          mkWeek(['기탄국어','태권도']),
+          mkWeek(['피아노','수학 학습지']),
+          mkWeek(['기탄국어','리틀팍스']),
+          mkWeek(['독서록','태권도']),
+          mkWeek(['가족 나들이']),
+          mkWeek(['자유 놀이'])
+        ]
+      },
+      second: {
+        name: '채여니', theme: 'dino', school: '유치원',
+        prepStart: '08:00', depart: '08:50', home: '15:00',
+        morning: ['일어나기','세수·양치','옷 입기','아침 먹기','가방 챙기기'].map(l => mkItem(l)),
+        afternoon: ['한글 놀이','동화책 읽기','색칠 놀이','장난감 정리','내일 준비'].map(l => mkItem(l)),
+        week: [
+          mkWeek(['리틀팍스']),
+          mkWeek(['한글 놀이']),
+          mkWeek(['동화책 읽기']),
+          mkWeek(['미술 놀이']),
+          mkWeek(['리틀팍스']),
+          mkWeek(['가족 나들이']),
+          mkWeek(['자유 놀이'])
+        ]
+      }
+    },
+    days: {},
+    stickers: { first: {}, second: {} },
+    growth: {
+      first:  { line: 'pikachu', stage: 1, exp: 0, village: {}, total: 0 },
+      second: { line: 'trex',    stage: 1, exp: 0, village: {}, total: 0 }
+    },
+    weather: null
+  };
+}
+
+function normalize(s){
+  const d = defaultState();
+  if (!s || typeof s !== 'object') return d;
+  s.version = 2;
+  s.settings = Object.assign({ sound: true, keepHistory: true }, s.settings || {});
+  s.kids = s.kids || {};
+  KIDS.forEach(kid => {
+    const dk = d.kids[kid];
+    const k = Object.assign({}, dk, s.kids[kid] || {});
+    k.name = String(k.name || dk.name);
+    k.school = String(k.school || dk.school);
+    ['prepStart','depart','home'].forEach(f => { if (!/^\d{1,2}:\d{2}$/.test(String(k[f]))) k[f] = dk[f]; });
+    ['morning','afternoon'].forEach(f => {
+      if (!Array.isArray(k[f])) k[f] = dk[f];
+      k[f] = k[f].map(it => typeof it === 'string' ? mkItem(it) : { id: it && it.id ? String(it.id) : uid(), label: String((it && it.label) || '할 일'), emoji: (it && it.emoji) || autoEmoji((it && it.label) || '') });
+    });
+    if (!Array.isArray(k.week) || k.week.length !== 7) k.week = dk.week;
+    k.week = k.week.map((day, i) => {
+      if (!Array.isArray(day)) return dk.week[i];
+      return day.map(it => typeof it === 'string' ? mkItem(it) : { id: it && it.id ? String(it.id) : uid(), label: String((it && it.label) || '일정'), emoji: (it && it.emoji) || autoEmoji((it && it.label) || '') });
+    });
+    s.kids[kid] = k;
+  });
+  if (!s.days || typeof s.days !== 'object') s.days = {};
+  if (!s.stickers || typeof s.stickers !== 'object') s.stickers = { first: {}, second: {} };
+  KIDS.forEach(kid => { if (!s.stickers[kid] || typeof s.stickers[kid] !== 'object') s.stickers[kid] = {}; });
+  /* 성장·진화·마을 (기존 저장값에는 없으므로 기본 파트너로 시작) */
+  if (!s.growth || typeof s.growth !== 'object') s.growth = {};
+  KIDS.forEach(kid => {
+    const dg = d.growth[kid];
+    let g = s.growth[kid];
+    if (!g || typeof g !== 'object') g = {};
+    const keys = linesOf(kid).map(l => l.key);
+    if (keys.indexOf(g.line) < 0) g.line = dg.line;
+    g.stage = Math.max(1, Math.min(3, parseInt(g.stage, 10) || 1));
+    g.exp = Math.max(0, parseInt(g.exp, 10) || 0);
+    if (!g.village || typeof g.village !== 'object') g.village = {};
+    if (typeof g.total !== 'number' || isNaN(g.total)) {
+      let n = 0; Object.keys(g.village).forEach(k => { n += (parseInt(g.village[k], 10) || 0); });
+      g.total = n;
+    }
+    s.growth[kid] = g;
+  });
+  if (!s.weather || typeof s.weather !== 'object') s.weather = null;
+  return s;
+}
+
+let S = load();
+let activeMode = { first: null, second: null };
+let settingsTab = 'info';
+let settingsOpen = false;
+
+/* 예전 버전(v1) 저장값이 있으면 기록·체크는 그대로 살리고,
+   이름과 등원 시간만 새 기본값(다여니·채여니, 08:10·08:50)으로 옮겨 와요. */
+const LEGACY_DEFAULTS = {
+  first:  { name: '첫째', prepStart: '07:30', depart: '08:30' },
+  second: { name: '둘째', prepStart: '08:10', depart: '09:00' }
+};
+function migrateV1(old){
+  const s = normalize(old);
+  const fresh = defaultState();
+  KIDS.forEach(kid => {
+    const k = s.kids[kid], dk = fresh.kids[kid], lk = LEGACY_DEFAULTS[kid];
+    if (!k.name || k.name === lk.name) k.name = dk.name;
+    if (k.prepStart === lk.prepStart) k.prepStart = dk.prepStart;
+    if (k.depart === lk.depart) k.depart = dk.depart;
+  });
+  s.version = 2;
+  return s;
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) return normalize(JSON.parse(raw));
+    for (let i = 0; i < LEGACY_KEYS.length; i++) {
+      const old = localStorage.getItem(LEGACY_KEYS[i]);
+      if (!old) continue;
+      const migrated = migrateV1(JSON.parse(old));
+      try { localStorage.setItem(LS_KEY, JSON.stringify(migrated)); } catch (e) {}
+      return migrated;
+    }
+    return defaultState();
+  } catch (e) {
+    return defaultState();
+  }
+}
+function save(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* 저장 공간이 없어도 화면은 계속 동작 */ }
+}
+function pruneDays(){
+  const keys = Object.keys(S.days);
+  const keep = S.settings.keepHistory ? 120 : 1;
+  const today = dateKey();
+  keys.forEach(k => {
+    if (k === today) return;
+    if (!S.settings.keepHistory) { delete S.days[k]; return; }
+  });
+  const rest = Object.keys(S.days).filter(k => k !== today).sort().reverse();
+  rest.slice(keep).forEach(k => { delete S.days[k]; });
+}
+
+function dayRec(key){
+  const k = key || dateKey();
+  if (!S.days[k]) S.days[k] = {};
+  const r = S.days[k];
+  KIDS.forEach(kid => {
+    if (!r[kid] || typeof r[kid] !== 'object') r[kid] = { morning: [], afternoon: [], awarded: {} };
+    if (!Array.isArray(r[kid].morning)) r[kid].morning = [];
+    if (!Array.isArray(r[kid].afternoon)) r[kid].afternoon = [];
+    if (!r[kid].awarded || typeof r[kid].awarded !== 'object') r[kid].awarded = {};
+  });
+  return r;
+}
+function kidRec(kid, key){ return dayRec(key)[kid]; }
+function modeFor(kid){
+  if (activeMode[kid]) return activeMode[kid];
+  const k = S.kids[kid];
+  return (new Date()) >= timeOn(new Date(), k.home) ? 'afternoon' : 'morning';
+}
+function listDone(kid, mode){
+  const ids = S.kids[kid][mode].map(it => it.id);
+  return kidRec(kid)[mode].filter(id => ids.indexOf(id) >= 0);
+}
+function countDone(kid, mode){ return listDone(kid, mode).length; }
+
+/* =========================================================
+   2-B. 성장 · 진화 · 랜덤 뽑기 (포켓몬 / 공룡)
+   ========================================================= */
+function growthOf(kid){
+  if (!S.growth || typeof S.growth !== 'object') S.growth = {};
+  if (!S.growth[kid] || typeof S.growth[kid] !== 'object') S.growth[kid] = {};
+  const g = S.growth[kid];
+  if (linesOf(kid).map(l => l.key).indexOf(g.line) < 0) g.line = DEFAULT_LINE[kid];
+  g.stage = Math.max(1, Math.min(3, parseInt(g.stage, 10) || 1));
+  g.exp = Math.max(0, parseInt(g.exp, 10) || 0);
+  if (!g.village || typeof g.village !== 'object') g.village = {};
+  return g;
+}
+function growthNeed(kid){
+  const g = growthOf(kid);
+  return EVO_REQ[Math.min(g.stage, 3) - 1];
+}
+function pickNewLine(kid, excludeKey){
+  const arr = linesOf(kid).filter(l => l.key !== excludeKey);
+  const pool = arr.length ? arr : linesOf(kid);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+/* 성장 포인트 획득 → 필요하면 진화/마을 등록까지 한 번에 처리 */
+function awardGrowth(kid, pts, reason){
+  const g = growthOf(kid);
+  const events = [];
+  g.exp += (pts || 1);
+  let guard = 0;
+  while (guard++ < 30) {
+    const req = EVO_REQ[Math.min(g.stage, 3) - 1];
+    if (g.exp < req) break;
+    g.exp -= req;
+    const line = findLine(kid, g.line);
+    if (g.stage < 3) {
+      g.stage += 1;
+      events.push({ type: 'evolve', kid: kid, line: line, stage: g.stage });
+    } else {
+      g.village[line.key] = (parseInt(g.village[line.key], 10) || 0) + 1;
+      g.total = villageCount(kid);
+      const next = pickNewLine(kid, line.key);
+      g.line = next.key;
+      g.stage = 1;
+      events.push({ type: 'complete', kid: kid, line: line, stage: 3, next: next, count: g.village[line.key], total: g.total });
+    }
+  }
+  save();
+  renderKid(kid);
+  renderHome();
+  if (events.length) events.forEach(ev => pushEvoModal(ev));
+  else if (reason) showToast(reason + ' · 성장 +' + (pts || 1) + ' 🌱');
+  return events;
+}
+
+/* 축하 모달 큐 (진화가 연속으로 일어나도 하나씩 보여 주기) */
+const evoQueue = [];
+function pushEvoModal(ev){
+  evoQueue.push(ev);
+  const m = $('#bigModal');
+  if (m && !m.classList.contains('show')) showNextEvo();
+}
+function showNextEvo(){
+  const ev = evoQueue.shift();
+  const card = $('#bigModalCard'), modal = $('#bigModal');
+  if (!ev || !card || !modal) return;
+  const k = S.kids[ev.kid];
+  const line = ev.line;
+  const char = line.stages[ev.stage - 1];
+  const prev = line.stages[ev.stage - 2];
+  if (ev.type === 'evolve') {
+    card.innerHTML = `<div class="mc-svg evo">${char.svg()}</div>
+      <h2>진화했어요! ✨</h2>
+      <div class="evo-line"><span>${esc(prev ? prev.name : '')}</span><span class="to">→</span><span>${esc(char.name)}</span></div>
+      <p style="margin-top:10px">${esc(k.name)}의 친구가 한 단계 자랐어요!<br>다음 모습도 기대해 볼까요? 💛</p>
+      <button class="btn solid" data-act="closeModal">좋아요!</button>`;
+  } else {
+    card.innerHTML = `<div class="mc-svg evo">${char.svg()}</div>
+      <h2>${ev.kid === 'first' ? '포켓몬' : '공룡'} 마을 등록! 🏡</h2>
+      <p><b>${esc(char.name)}</b>가 ${esc(k.name)}의 ${ev.kid === 'first' ? '포켓몬' : '공룡'} 마을에<br>영구 등록됐어요! 마을 친구 <b>${ev.total}마리</b> 🎉</p>
+      <div class="mc-next"><span class="mc-next-svg">${ev.next.stages[0].svg()}</span><span>새 파트너 <b>${esc(ev.next.stages[0].name)}</b>가 찾아왔어요!</span></div>
+      <button class="btn solid" data-act="closeModal">다음 친구 만나기</button>`;
+  }
+  modal.classList.add('show');
+  confetti(ev.type === 'complete' ? 90 : 55);
+  sfxAll();
+}
+function showPraiseModal(kid){
+  const card = $('#bigModalCard'), modal = $('#bigModal');
+  if (!card || !modal) return;
+  const k = S.kids[kid], p = partnerOf(kid);
+  const req = EVO_REQ[p.stage - 1];
+  card.innerHTML = `<div class="mc-svg">${p.char.svg()}</div>
+    <h2>칭찬 스티커 🌟</h2>
+    <p>${esc(k.name)}에게 칭찬 스티커를 줄까요?<br><b>${esc(p.char.name)}</b>가 한 칸 더 자라요. <span style="color:#B8860B;font-weight:900">(${p.g.exp}/${req})</span><br><span style="font-size:13px;color:#A99A87">엄마·아빠가 직접 눌러 주세요 💛</span></p>
+    <div class="mc-btns"><button class="btn" data-act="closeModal">취소</button><button class="btn solid" data-act="praiseYes" data-kid="${kid}">네, 줄래요!</button></div>`;
+  modal.classList.add('show');
+}
+
+/* 다여니·채여니 화면 위쪽의 큰 성장 카드 */
+function growthCardHTML(kid){
+  const k = S.kids[kid];
+  const p = partnerOf(kid);
+  const g = p.g;
+  const req = EVO_REQ[g.stage - 1];
+  const pct = Math.max(0, Math.min(100, Math.round(g.exp / req * 100)));
+  const stageLabel = ['1단계', '2단계', '3단계'][g.stage - 1];
+  const pills = p.line.stages.map((s, i) => `<span class="gc-pill ${i + 1 === g.stage ? 'on' : (i + 1 < g.stage ? 'past' : '')}">${esc(s.name)}</span>`).join('<span class="gc-arrow">›</span>');
+  return `<div class="growth-card ${kid}">
+    <div class="gc-art">
+      <div class="gc-halo"></div>
+      <div class="gc-svg">${p.char.svg()}</div>
+      <div class="gc-badge">${stageLabel}</div>
+    </div>
+    <div class="gc-main">
+      <div class="gc-title">함께 자라는 친구 <b>${esc(p.char.name)}</b></div>
+      <div class="gc-pills">${pills}</div>
+      <div class="gc-bar">
+        <div class="track"><div class="track-fill ${kid === 'second' ? 'green' : ''}" style="width:${pct}%"></div></div>
+        <span class="gc-exp">${g.exp}/${req}</span>
+      </div>
+      <div class="gc-foot">
+        <button class="gc-village" data-act="village" data-kid="${kid}" title="마을 구경하기">🏡 마을 구경하기 · <b>${villageCount(kid)}</b>마리 <span class="go">🌳</span></button>
+        <button class="praise-btn" data-act="praise" data-kid="${kid}">🌟 엄마 칭찬 스티커 주기</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* 마을(도감) : 최종 진화 모습과 모은 마리 수 */
+function villageCardHTML(kid){
+  const lines = linesOf(kid);
+  const g = growthOf(kid);
+  const total = villageCount(kid);
+  const name = S.kids[kid].name;
+  return `<div class="card collection">
+    <div class="col-head">
+      <div class="col-title">${kid === 'first' ? '🏡 ' + esc(name) + '의 포켓몬 마을' : '🏡 ' + esc(name) + '의 공룡 마을'} <span class="col-hint">마을 친구 ${total}마리 · 스티커 ${stickerTotal(kid)}개</span></div>
+      <button class="pill-btn" data-act="village" data-kid="${kid}">🌳 마을 구경하기</button>
+    </div>
+    <div class="col-grid">
+      ${lines.map(function(l){
+        const n = parseInt(g.village[l.key], 10) || 0;
+        const fin = l.stages[2];
+        return `<div class="col-item ${n ? '' : 'locked'}" title="${n ? esc(fin.name) : '아직 만나지 못한 친구'}">
+          <span class="ci-svg">${fin.svg()}</span>
+          <span class="ci-name">${n ? esc(fin.name) : '???'}</span>
+          ${n ? `<span class="ci-count">${n}</span>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="set-note">파트너가 최종 진화까지 자라면 이 마을에 영구 등록되고, 새로운 친구가 랜덤으로 찾아와요. 같은 친구를 또 키우면 숫자가 쌓여요!</div>
+  </div>`;
+}
+
+/* =========================================================
+   2-C. 마을 구경 화면 (포켓몬 마을 · 공룡 마을)
+   ========================================================= */
+const VV_SLOTS = [
+  { l: 17,  b: 17,   w: 16.5, z: 7 },
+  { l: 83,  b: 17,   w: 16.5, z: 7 },
+  { l: 31,  b: 9.5,  w: 20,   z: 9 },
+  { l: 69,  b: 9.5,  w: 20,   z: 9 },
+  { l: 23,  b: 26.5, w: 13.5, z: 6 },
+  { l: 77,  b: 26.5, w: 13.5, z: 6 },
+  { l: 39,  b: 28.5, w: 12,   z: 5 },
+  { l: 61,  b: 28.5, w: 12,   z: 5 }
+];
+const VV_LINES = {
+  pokemon: ['안녕! 반가워 💛', '피카피카! ⚡', '또 놀러 와!', '같이 통통 뛰자!', '오늘도 신나! ✨'],
+  dino: ['크르릉! 반가워 🦕', '같이 뛰어 놀자!', '으르렁~ 신난다!', '또 놀러 와!', '밥 먹을 시간? 🍃']
+};
+let vvKid = 'first';
+
+function vvCloudSVG(){
+  return '<svg viewBox="0 0 220 92" aria-hidden="true"><g fill="#FFFFFF">' +
+    '<ellipse cx="60" cy="62" rx="46" ry="26"/><ellipse cx="108" cy="42" rx="48" ry="34"/><ellipse cx="158" cy="62" rx="42" ry="24"/></g></svg>';
+}
+function vvHillsSVG(dino){
+  if (dino) return '<svg class="vv-hills" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0 250 Q120 168 250 218 T520 208 T800 240 T1080 188 Q1150 168 1200 208 L1200 420 L0 420Z" fill="#F3D992"/>' +
+    '<path d="M0 302 Q160 240 340 290 T700 280 T1060 296 Q1140 300 1200 280 L1200 420 L0 420Z" fill="#E9CA7C"/>' +
+    '</svg>';
+  return '<svg class="vv-hills" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0 250 Q140 140 300 210 T640 200 T980 230 Q1100 240 1200 195 L1200 420 L0 420Z" fill="#D5F1B4"/>' +
+    '<path d="M0 305 Q170 220 360 290 T720 280 T1080 295 Q1140 297 1200 278 L1200 420 L0 420Z" fill="#B8E894"/>' +
+    '</svg>';
+}
+function vvBalloonSVG(dino){
+  const a = dino ? '#FFAD72' : '#FFB3C7', b = dino ? '#FFD79A' : '#FFD86B', c = dino ? '#FFF0D2' : '#FFF3C4';
+  return '<svg viewBox="0 0 120 170" aria-hidden="true">' +
+    '<path d="M60 4 C92 4 112 30 112 60 C112 96 84 118 60 128 C36 118 8 96 8 60 C8 30 28 4 60 4Z" fill="' + a + '"/>' +
+    '<path d="M60 4 C74 4 82 30 82 62 C82 98 68 118 60 128 C52 118 38 98 38 62 C38 30 46 4 60 4Z" fill="' + b + '"/>' +
+    '<path d="M60 4 C66 10 68 34 68 62 C68 96 63 118 60 128 C57 118 52 96 52 62 C52 34 54 10 60 4Z" fill="' + c + '"/>' +
+    '<path d="M48 129 L46 120 M72 129 L74 120" stroke="#B98A55" stroke-width="3"/>' +
+    '<rect x="45" y="128" width="30" height="24" rx="7" fill="#C89B63"/>' +
+    '<path d="M45 137 H75" stroke="#A97C50" stroke-width="3"/>' +
+    '</svg>';
+}
+function vvBirdsSVG(c){
+  return '<svg viewBox="0 0 120 44" aria-hidden="true"><g fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round">' +
+    '<path d="M4 24 Q14 8 24 24 Q34 8 44 24"/><path d="M54 14 Q62 2 70 14 Q78 2 86 14"/><path d="M84 34 Q90 25 96 34 Q102 25 108 34"/></g></svg>';
+}
+function vvTreeSVG(kind){
+  if (kind === 'palm') return '<svg viewBox="0 0 160 230" aria-hidden="true">' +
+    '<path d="M80 224 C72 168 68 122 76 78" stroke="#BE8E58" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+    '<path d="M76 82 C44 66 24 44 18 22 C46 32 68 50 80 74Z" fill="#5FB84B"/>' +
+    '<path d="M76 80 C104 60 128 42 150 20 C152 52 130 74 100 88Z" fill="#71CC59"/>' +
+    '<path d="M76 82 C60 50 58 24 64 2 C86 18 94 48 90 78Z" fill="#58B247"/>' +
+    '<path d="M76 84 C98 92 122 100 146 114 C122 124 98 116 78 100Z" fill="#4FA63F"/>' +
+    '<ellipse cx="78" cy="98" rx="9" ry="7" fill="#8A5A2B"/>' +
+    '<circle cx="74" cy="96" r="3" fill="#6B4520"/><circle cx="84" cy="100" r="3" fill="#6B4520"/>' +
+    '</svg>';
+  return '<svg viewBox="0 0 160 215" aria-hidden="true">' +
+    '<rect x="71" y="126" width="18" height="84" rx="9" fill="#B5854F"/>' +
+    '<path d="M80 156 L54 132" stroke="#B5854F" stroke-width="9" stroke-linecap="round"/>' +
+    '<circle cx="80" cy="94" r="52" fill="#7CCB63"/>' +
+    '<circle cx="42" cy="116" r="34" fill="#8FD877"/>' +
+    '<circle cx="118" cy="116" r="34" fill="#6FBF57"/>' +
+    '<circle cx="80" cy="58" r="34" fill="#9BE083"/>' +
+    '<circle cx="62" cy="76" r="12" fill="#B9EF9F" opacity=".75"/>' +
+    '<circle cx="104" cy="150" r="6" fill="#E36A5E"/><circle cx="60" cy="140" r="5" fill="#E36A5E"/>' +
+    '</svg>';
+}
+function vvBushSVG(c){
+  return '<svg viewBox="0 0 140 100" aria-hidden="true">' +
+    '<ellipse cx="42" cy="72" rx="42" ry="28" fill="' + c + '"/>' +
+    '<ellipse cx="98" cy="74" rx="40" ry="26" fill="' + c + '"/>' +
+    '<ellipse cx="70" cy="50" rx="40" ry="32" fill="' + c + '"/>' +
+    '<ellipse cx="64" cy="40" rx="22" ry="14" fill="#FFFFFF" opacity=".18"/>' +
+    '</svg>';
+}
+function vvFernSVG(c){
+  return '<svg viewBox="0 0 120 112" aria-hidden="true"><g fill="' + c + '">' +
+    '<path d="M60 108 C52 78 40 56 12 34 C44 40 60 62 64 86Z"/>' +
+    '<path d="M60 108 C68 78 80 56 108 34 C76 40 60 62 56 86Z"/>' +
+    '<path d="M60 106 C56 72 56 42 60 8 C68 42 68 74 64 106Z"/>' +
+    '</g></svg>';
+}
+function vvRockSVG(c){
+  return '<svg viewBox="0 0 150 96" aria-hidden="true">' +
+    '<path d="M8 92 Q12 44 54 30 Q100 14 134 48 Q148 66 140 92Z" fill="' + c + '"/>' +
+    '<path d="M54 30 Q72 50 64 92" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="7" fill="none"/>' +
+    '<path d="M96 26 Q108 48 104 92" stroke="#8A6F52" stroke-opacity=".18" stroke-width="6" fill="none"/>' +
+    '</svg>';
+}
+function vvPondSVG(){
+  return '<svg viewBox="0 0 280 132" aria-hidden="true">' +
+    '<ellipse cx="140" cy="74" rx="134" ry="54" fill="#B4E7A6"/>' +
+    '<ellipse cx="140" cy="68" rx="124" ry="47" fill="#8FD8F0"/>' +
+    '<ellipse cx="140" cy="64" rx="112" ry="39" fill="#A9E4F7"/>' +
+    '<ellipse cx="112" cy="54" rx="44" ry="13" fill="#D9F6FE" opacity=".9"/>' +
+    '<ellipse cx="184" cy="78" rx="26" ry="8" fill="#8FD8F0" opacity=".8"/>' +
+    '<ellipse cx="86" cy="82" rx="20" ry="8" fill="#6CC35B"/>' +
+    '<path d="M86 82 l18 -11 l0 22Z" fill="#6CC35B"/>' +
+    '<circle cx="86" cy="78" r="5" fill="#FFC2D6"/>' +
+    '<ellipse cx="176" cy="62" rx="14" ry="6" fill="#7FCC64"/>' +
+    '<path d="M216 96 q3 -22 10 -28 M224 98 q0 -18 8 -24" stroke="#5FAE4C" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '</svg>';
+}
+function vvVolcanoSVG(){
+  return '<svg viewBox="0 0 300 250" aria-hidden="true">' +
+    '<path d="M6 246 L100 74 Q108 58 118 74 L214 246Z" fill="#C29878"/>' +
+    '<path d="M100 74 L152 246 L116 246 L104 96Z" fill="#AB8163" opacity=".5"/>' +
+    '<path d="M84 96 Q108 70 138 96 Q120 116 108 104 Q96 118 84 96Z" fill="#FF8A4C"/>' +
+    '<path d="M74 88 Q108 60 148 88" stroke="#FF6B35" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+    '<path d="M96 132 Q126 124 152 150" stroke="#FF9C5B" stroke-width="8" fill="none" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M40 246 Q120 220 216 246" fill="#9BC96A"/>' +
+    '</svg>';
+}
+function vvFlowerSVG(petal, core){
+  return '<svg viewBox="0 0 40 58" aria-hidden="true">' +
+    '<path d="M20 56 V28" stroke="#4FA54A" stroke-width="4" stroke-linecap="round"/>' +
+    '<g fill="' + petal + '"><circle cx="20" cy="13" r="7"/><circle cx="31" cy="20" r="7"/><circle cx="9" cy="20" r="7"/><circle cx="14" cy="30" r="7"/><circle cx="26" cy="30" r="7"/></g>' +
+    '<circle cx="20" cy="22" r="5" fill="' + core + '"/></svg>';
+}
+function vvTuftSVG(c){
+  return '<svg viewBox="0 0 60 40" aria-hidden="true">' +
+    '<path d="M8 38 Q6 14 16 4" stroke="' + c + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M26 38 Q26 12 32 2" stroke="' + c + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M44 38 Q48 16 56 8" stroke="' + c + '" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+}
+function vvSignHTML(l, b, html, tone){
+  return '<div class="vv-sign ' + (tone || '') + '" style="left:' + l + '%;bottom:' + b + '%">' +
+    '<div class="board">' + html + '</div><div class="post"></div></div>';
+}
+
+/* 마을 배경 : 잔디·언덕·구름·나무·연못 (포켓몬) / 초원·화산·야자수 (공룡) */
+function vvScenery(kid){
+  const dino = themeOf(kid) === 'dino';
+  const out = [];
+  out.push('<div class="vv-sun"></div>');
+  [['6%', 19, 78, -8], ['17%', 13, 104, -52], ['2%', 15, 128, -88], ['11%', 10, 92, -30], ['22%', 8, 116, -66]].forEach(function(c){
+    out.push('<div class="vv-cloud" style="top:' + c[0] + ';width:' + c[1] + 'vmin;animation-duration:' + c[2] + 's;animation-delay:' + c[3] + 's">' + vvCloudSVG() + '</div>');
+  });
+  out.push(vvHillsSVG(dino));
+  out.push('<div class="vv-ground"><svg class="vv-ground-edge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 54 Q90 16 210 46 T450 44 T700 52 T940 34 T1200 48 L1200 120 L0 120Z" fill="' + (dino ? '#C9E58C' : '#A7E082') + '"/></svg></div>');
+
+  if (dino) {
+    out.push('<div class="vv-prop" style="left:62%;bottom:30%;width:40vmin;z-index:2">' + vvVolcanoSVG() + '</div>');
+    [[73, 53, 0], [70, 55, 1.5], [75, 56, 3]].forEach(function(s, i){
+      const sz = 3.2 + i * 0.7;
+      out.push('<span class="vv-smoke" style="left:' + s[0] + '%;bottom:' + s[1] + '%;width:' + sz + 'vmin;height:' + sz + 'vmin;animation-delay:' + s[2] + 's"></span>');
+    });
+    out.push('<div class="vv-prop" style="left:-4%;bottom:29%;width:23vmin;z-index:4">' + vvTreeSVG('palm') + '</div>');
+    out.push('<div class="vv-prop" style="left:94%;bottom:26%;width:17vmin;z-index:4">' + vvTreeSVG('palm') + '</div>');
+    out.push('<div class="vv-prop" style="left:3%;bottom:15%;width:17vmin;z-index:3">' + vvRockSVG('#C6B08A') + '</div>');
+    out.push('<div class="vv-prop" style="left:88%;bottom:17%;width:12vmin;z-index:3">' + vvRockSVG('#CBB794') + '</div>');
+    out.push('<div class="vv-prop sway" style="left:29%;bottom:27%;width:9vmin;z-index:3">' + vvFernSVG('#5FAE4C') + '</div>');
+    out.push('<div class="vv-prop sway" style="left:66%;bottom:26%;width:8vmin;z-index:3">' + vvFernSVG('#6CBB56') + '</div>');
+    out.push('<div class="vv-prop" style="left:39%;bottom:35%;width:7vmin;z-index:2">' + vvRockSVG('#CBB794') + '</div>');
+    out.push('<div class="vv-prop sway" style="left:57%;bottom:36%;width:7vmin;z-index:2">' + vvFernSVG('#7FC96A') + '</div>');
+  } else {
+    out.push('<div class="vv-prop" style="left:5%;bottom:33%;width:27vmin;z-index:2">' + vvPondSVG() + '</div>');
+    out.push('<div class="vv-prop" style="left:-5%;bottom:30%;width:23vmin;z-index:4">' + vvTreeSVG('leaf') + '</div>');
+    out.push('<div class="vv-prop" style="left:93%;bottom:27%;width:20vmin;z-index:4">' + vvTreeSVG('leaf') + '</div>');
+    out.push('<div class="vv-prop" style="left:1%;bottom:13%;width:13vmin;z-index:3">' + vvBushSVG('#6FBF57') + '</div>');
+    out.push('<div class="vv-prop" style="left:95%;bottom:14%;width:11vmin;z-index:3">' + vvBushSVG('#7FCC64') + '</div>');
+    out.push('<div class="vv-prop sway" style="left:78%;bottom:26%;width:8vmin;z-index:3">' + vvBushSVG('#8FD877') + '</div>');
+    out.push('<div class="vv-prop" style="left:40%;bottom:36%;width:8vmin;z-index:2">' + vvBushSVG('#8FD877') + '</div>');
+    out.push('<div class="vv-prop" style="left:58%;bottom:36%;width:6vmin;z-index:2">' + vvBushSVG('#7FCC64') + '</div>');
+  }
+
+  const pal = dino
+    ? [['#FFB37A', '#FFE08A'], ['#FF9AA8', '#FFE7A8'], ['#D7A6FF', '#FFF0B8']]
+    : [['#FFB3C7', '#FFE066'], ['#FFC9DE', '#FFF0A0'], ['#B7A6FF', '#FFE066']];
+  const spots = [[5, 6], [12, 3], [22, 5], [31, 3], [44, 6], [57, 3], [63, 6], [72, 3], [89, 5], [96, 8], [9, 13], [91, 14], [34, 17], [66, 17], [49, 2], [18, 8], [81, 8]];
+  spots.forEach(function(p, i){
+    const c = pal[i % pal.length];
+    out.push('<div class="vv-prop sway" style="left:' + p[0] + '%;bottom:' + p[1] + '%;width:' + (2.3 + (i % 3) * 0.45) + 'vmin;z-index:3">' + vvFlowerSVG(c[0], c[1]) + '</div>');
+  });
+  [[15, 2], [38, 1], [61, 2], [85, 3], [27, 10], [73, 11]].forEach(function(p, i){
+    out.push('<div class="vv-prop" style="left:' + p[0] + '%;bottom:' + p[1] + '%;width:' + (3 + (i % 2)) + 'vmin;z-index:2;opacity:.85">' + vvTuftSVG(dino ? '#8CBE5A' : '#6FB951') + '</div>');
+  });
+
+  out.push('<div class="vv-sign sun" style="left:50%;bottom:46%"><div class="board">' + (dino ? '🦕 공룡 마을' : '⚡ 포켓몬 마을') + '</div><div class="post"></div></div>');
+  out.push('<div class="vv-plaza"></div>');
+  out.push('<span class="vv-fly" style="left:20%;top:35%;animation-delay:-4s">🦋</span>');
+  out.push('<span class="vv-fly" style="left:72%;top:31%;animation-delay:-13s;font-size:2.1vmin">🦋</span>');
+  out.push('<div class="vv-birds" style="left:32%;top:20%;width:13vmin;opacity:.5;animation-delay:-2s">' + vvBirdsSVG(dino ? '#B07A50' : '#7FA9B8') + '</div>');
+  out.push('<div class="vv-birds" style="left:56%;top:12%;width:8vmin;opacity:.38;animation-delay:-5s">' + vvBirdsSVG(dino ? '#B07A50' : '#7FA9B8') + '</div>');
+  out.push('<div class="vv-balloon" style="left:80%;top:23%;width:8.5vmin;animation-delay:-4s">' + vvBalloonSVG(dino) + '</div>');
+  return out.join('');
+}
+
+function vvCharHTML(kid, char, o){
+  const cnt = (o.count || 0) > 1 ? '<b>×' + o.count + '</b>' : '';
+  const lead = !!o.lead;
+  return '<div class="vv-char' + (lead ? ' lead' : '') + '" style="left:' + o.l + '%;bottom:' + o.b + '%;--w:' + o.w + ';z-index:' + o.z + '">' +
+    (lead ? '<span class="vv-glow"></span>' : '') +
+    '<button class="vv-body" data-act="vvpoke" data-kid="' + kid + '" aria-label="' + esc(char.name) + ' 친구">' +
+      '<span class="vv-shadow"></span>' +
+      '<span class="vv-svg" style="--d:' + (o.d || 0) + 's">' + char.svg() + '</span>' +
+      '<span class="vv-plate">' + esc(char.name) + cnt + '</span>' +
+    '</button>' +
+    '<span class="vv-bubble' + (lead ? ' show' : '') + '">' + (lead ? '놀러 왔어요!' : '') + '</span>' +
+  '</div>';
+}
+
+function vvNoteHTML(kid){
+  const p = partnerOf(kid), need = growthNeed(kid);
+  return '<b>' + esc(p.char.name) + '</b> ' + p.g.exp + '/' + need + ' · 다 자라면 마을 친구가 한 명 더!';
+}
+
+function villageHTML(kid){
+  const dino = themeOf(kid) === 'dino';
+  const k = S.kids[kid];
+  const g = growthOf(kid);
+  const lead = partnerOf(kid);
+  const total = villageCount(kid);
+  const reg = [];
+  linesOf(kid).forEach(function(l){
+    const n = parseInt(g.village[l.key], 10) || 0;
+    if (n > 0) reg.push({ line: l, n: n });
+  });
+
+  let chars = '';
+  reg.forEach(function(item, i){
+    const s = VV_SLOTS[i % VV_SLOTS.length];
+    chars += vvCharHTML(kid, item.line.stages[2], { l: s.l, b: s.b, w: s.w, z: s.z, count: item.n, d: (i % 4) * 0.45 });
+  });
+  chars += vvCharHTML(kid, lead.char, { l: 50, b: 8, w: 24, z: 10, lead: true });
+
+  let signs = '';
+  if (reg.length === 0) {
+    signs += vvSignHTML(23, 13, '다음 친구가<br>곧 찾아올 거예요 🌱', 'mint');
+    signs += vvSignHTML(77, 13, '친구들을 모아<br>마을을 채워보세요!', 'pink');
+  } else if (reg.length < 3) {
+    signs += vvSignHTML(61, 27, '빈자리 · 다음 친구를 기다려요 🌱', 'mint');
+  }
+
+  const sw = '<div class="vv-switch">' +
+    '<button data-act="villageSwitch" data-kid="first" class="' + (kid === 'first' ? 'on' : '') + '">🐣 ' + esc(S.kids.first.name) + ' 마을</button>' +
+    '<button data-act="villageSwitch" data-kid="second" class="' + (kid === 'second' ? 'on' : '') + '">🦕 ' + esc(S.kids.second.name) + ' 마을</button>' +
+    '</div>';
+  const hud = '<div class="vv-hud">' +
+    '<div class="vv-top">' +
+      '<div class="vv-title"><span class="ic">' + (dino ? '🦕' : '🏡') + '</span><div>' +
+        '<div class="t">' + esc(k.name) + '의 ' + (dino ? '공룡 마을' : '포켓몬 마을') + '</div>' +
+        '<div class="s">마을 친구 ' + total + '마리 · 스티커 ' + stickerTotal(kid) + '개</div>' +
+      '</div></div>' +
+      sw +
+      '<button class="vv-close" data-act="villageClose" aria-label="대시보드로 돌아가기">대시보드로 돌아가기 ✖</button>' +
+    '</div>' +
+    '<div class="vv-bottom">' +
+      '<div class="vv-hint">👆 친구를 콕 눌러 보세요 · 통통 뛰어요!</div>' +
+      '<div class="vv-note">' + vvNoteHTML(kid) + '</div>' +
+    '</div>' +
+  '</div>';
+
+  return '<div class="vv-stage">' + vvScenery(kid) + signs + chars + '</div>' + hud;
+}
+
+function openVillage(kid){
+  const el = $('#villageScreen');
+  if (!el) return;
+  vvKid = kid === 'second' ? 'second' : 'first';
+  el.className = 'vv ' + (themeOf(vvKid) === 'dino' ? 'dino' : 'pk');
+  el.innerHTML = villageHTML(vvKid);
+  el.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('vv-open');
+  document.documentElement.style.overflow = 'hidden';
+  void el.offsetWidth;
+  el.classList.add('show');
+  ensureAudio();
+  sfxReward();
+  confetti(16);
+}
+function closeVillage(){
+  const el = $('#villageScreen');
+  if (!el) return;
+  el.classList.remove('show');
+  el.className = 'vv';
+  el.innerHTML = '';
+  el.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('vv-open');
+  document.documentElement.style.overflow = '';
+}
+function vvSpark(char){
+  const r = char.getBoundingClientRect();
+  const set = themeOf(vvKid) === 'dino' ? ['💚', '🌟', '✨', '🍃', '💛'] : ['💛', '⭐', '✨', '💫', '🌸'];
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('span');
+    s.className = 'vv-spark';
+    s.textContent = set[i % set.length];
+    s.style.left = (r.left + r.width * (0.25 + Math.random() * 0.5)) + 'px';
+    s.style.top = (r.top + r.height * 0.35) + 'px';
+    s.style.setProperty('--dx', Math.round(Math.random() * 80 - 40) + 'px');
+    s.style.setProperty('--rot', Math.round(Math.random() * 60 - 30) + 'deg');
+    s.style.animationDelay = (i * 55) + 'ms';
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 1700);
+  }
+}
+function vvPoke(btn){
+  const char = btn.closest('.vv-char');
+  if (!char) return;
+  const isLead = char.classList.contains('lead');
+  char.classList.remove('hop');
+  void char.offsetWidth;
+  char.classList.add('hop');
+  setTimeout(function(){ char.classList.remove('hop'); }, 720);
+  const b = char.querySelector('.vv-bubble');
+  if (b) {
+    const lines = VV_LINES[themeOf(vvKid)] || VV_LINES.pokemon;
+    b.textContent = lines[Math.floor(Math.random() * lines.length)];
+    b.classList.add('show');
+    clearTimeout(b._t);
+    b._t = setTimeout(function(){
+      if (isLead) { b.textContent = '놀러 왔어요!'; }
+      else { b.classList.remove('show'); }
+    }, 1500);
+  }
+  vvSpark(char);
+  if (S.settings.sound) tone(560 + Math.random() * 320, 0, 0.14, 'triangle', 0.06);
+}
+
+/* =========================================================
+   3. 시간 · 진행률
+   ========================================================= */
+function dayProgress(kid){
+  const k = S.kids[kid];
+  const now = new Date();
+  const a = timeOn(now, k.prepStart), b = timeOn(now, k.depart);
+  if (now <= a) return 0;
+  if (now >= b) return 100;
+  return Math.round((now - a) / (b - a) * 100);
+}
+function countInfo(kid){
+  const k = S.kids[kid];
+  const now = new Date();
+  const dep = timeOn(now, k.depart), home = timeOn(now, k.home);
+  const mi = (dep - now) / 60000;
+  if (mi > 0.75) {
+    const total = Math.round(mi), h = Math.floor(total / 60), m = total % 60;
+    return {
+      big: h > 0 ? `${h}<small>시간</small>${m}<small>분</small>` : `${total}<small>분</small>`,
+      sub: `${k.depart} 출발까지`
+    };
+  }
+  if (mi > -0.5) return { big: `곧 출발!`, sub: `${k.depart} 출발` };
+  if (now < home) {
+    const left = Math.round((home - now) / 60000), h = Math.floor(left / 60), m = left % 60;
+    return {
+      big: h > 0 ? `${h}<small>시간</small>${m}<small>분</small>` : `${left}<small>분</small>`,
+      sub: `${k.home} 하원까지`
+    };
+  }
+  return { big: `끝!`, sub: `오늘 일정 완료 🎉` };
+}
+function countHTML(kid){
+  const c = countInfo(kid);
+  return c.big + '<div class="kh-countsub">' + esc(c.sub) + '</div>';
+}
+function departMsg(kid){
+  const k = S.kids[kid];
+  const now = new Date();
+  const prep = timeOn(now, k.prepStart), dep = timeOn(now, k.depart), home = timeOn(now, k.home);
+  if (now < prep) return '아직 준비 시간 전이에요 · ' + k.prepStart + '에 시작해요';
+  if (now < dep) return '출발까지 <b>' + Math.max(1, Math.round((dep - now) / 60000)) + '분</b> 남았어요!';
+  if (now < home) return '출발 완료 ✅ · 하원까지 <b>' + Math.round((home - now) / 60000) + '분</b>';
+  return '오늘 일정 끝! 정말 잘했어요 🎉';
+}
+function greeting(){
+  const h = new Date().getHours();
+  if (h < 6) return '늦은 밤이에요 · 푹 쉬어요 🌙';
+  if (h < 11) return '좋은 아침이에요! 오늘도 화이팅 🌞';
+  if (h < 15) return '즐거운 점심 시간이에요 🍚';
+  if (h < 19) return '오후도 신나게 보내요 🌈';
+  return '오늘 하루도 수고했어요 ✨';
+}
+
+/* =========================================================
+   4. 화면 그리기
+   ========================================================= */
+function heroHTML(kid){
+  const k = S.kids[kid];
+  const pct = dayProgress(kid);
+  const dm = countDone(kid, 'morning'), dt = S.kids[kid].morning.length;
+  const am = countDone(kid, 'afternoon'), at = S.kids[kid].afternoon.length;
+  return `<article class="kid-hero ${kid}">
+    <div class="kh-top">
+      <div class="kh-avatar">${avatarFor(kid)}</div>
+      <div>
+        <div class="kh-name">${esc(k.name)} <span style="font-size:12.5px;color:#A99A87;font-weight:800">${kid === 'first' ? '포켓몬 편' : '공룡 편'}</span></div>
+        <div class="kh-school">${esc(k.school)} · ${k.prepStart} 준비 시작</div>
+        <div class="kh-depart"><span class="kh-depart-ic">🏫</span><b>${k.depart}</b> 출발</div>
+      </div>
+      <div class="kh-time">
+        <div class="kh-count" data-live="countdown" data-kid="${kid}">${countHTML(kid)}</div>
+      </div>
+    </div>
+    <div class="kh-bar">
+      <div class="track-label"><span>${k.prepStart} 시작</span><span>${k.depart} 출발 🏫</span></div>
+      <div class="bar-row">
+        <div class="track">
+          <div class="track-fill ${kid === 'second' ? 'green' : ''}" data-live="fill" data-kid="${kid}" style="width:${pct}%"></div>
+          <div class="walker" data-live="walker" data-kid="${kid}" style="left:${Math.max(2, Math.min(94, pct))}%">${avatarFor(kid)}</div>
+        </div>
+        <div class="track-school">🏫</div>
+      </div>
+    </div>
+    <div class="kh-actions">
+      <button class="pill-btn solid" data-act="go" data-kid="${kid}" data-mode="morning">등원 준비 ${dm}/${dt}</button>
+      <button class="pill-btn" data-act="go" data-kid="${kid}" data-mode="afternoon">하원 후 할 일 ${am}/${at}</button>
+      <button class="pill-btn" data-act="village" data-kid="${kid}">🌳 마을 구경</button>
+    </div>
+  </article>`;
+}
+
+function todayCardHTML(kid){
+  const k = S.kids[kid];
+  const dm = countDone(kid, 'morning'), dt = k.morning.length;
+  const am = countDone(kid, 'afternoon'), at = k.afternoon.length;
+  const pm = dt ? Math.round(dm / dt * 100) : 0;
+  const pa = at ? Math.round(am / at * 100) : 0;
+  return `<div class="today-kid ${kid}">
+    <div class="tk-head"><span class="mini">${avatarFor(kid)}</span> ${esc(k.name)}</div>
+    <div class="tk-rows">
+      <div class="tk-row">
+        <div class="ring" style="--p:${pm}"><span>${pm}%</span></div>
+        <div><span class="lbl">등원 준비</span><span class="val">${dm}/${dt}</span></div>
+      </div>
+      <div class="tk-row">
+        <div class="ring ${kid === 'second' ? 'green' : ''}" style="--p:${pa}"><span>${pa}%</span></div>
+        <div><span class="lbl">하원 후</span><span class="val">${am}/${at}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function weekStripHTML(){
+  const dates = weekDates();
+  const today = dateKey();
+  return `<div class="week-strip">${dates.map((d, i) => {
+    const key = dateKey(d);
+    const rec = S.days[key];
+    const fTotal = S.kids.first.morning.length, sTotal = S.kids.second.morning.length;
+    const f = rec && rec.first ? rec.first.morning.length : 0;
+    const s = rec && rec.second ? rec.second.morning.length : 0;
+    return `<div class="ws-day ${key === today ? 'today' : ''}">
+      <div class="ws-dow">${DOW[i]}</div>
+      <div class="ws-icons">
+        <span class="ws-mini ${f >= fTotal && fTotal > 0 ? '' : 'off'}">${svgBallMini()}</span>
+        <span class="ws-mini ${s >= sTotal && sTotal > 0 ? '' : 'off'}">${svgEggMini()}</span>
+      </div>
+      <div class="ws-count">${f}/${fTotal}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function weekRangeText(){
+  const ws = weekDates();
+  return (ws[0].getMonth() + 1) + '/' + ws[0].getDate() + ' ~ ' + (ws[6].getMonth() + 1) + '/' + ws[6].getDate();
+}
+function taskHTML(kid, mode, item, i, done){
+  return `<button class="task ${done ? 'done' : ''}" data-act="toggle" data-kid="${kid}" data-mode="${mode}" data-id="${esc(item.id)}" aria-pressed="${done ? 'true' : 'false'}">
+    <span class="num">${i + 1}</span>
+    <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 6.8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="emoji">${item.emoji || autoEmoji(item.label)}</span>
+    <span class="label">${esc(item.label)}</span>
+  </button>`;
+}
+
+function renderHome(){
+  $('#heroGrid').innerHTML = KIDS.map(heroHTML).join('');
+  $('#progressPanel').innerHTML = `<div class="section-title"><span class="dot"></span>오늘의 진행률</div>
+    <div class="today-grid">${KIDS.map(todayCardHTML).join('')}</div>`;
+  $('#weeklyMiniPanel').innerHTML = `<div class="section-title"><span class="dot" style="background:#9FD8F5"></span>이번 주 도감</div>
+    ${weekStripHTML()}
+    <div class="set-note">몬스터볼·공룡알은 그날 등원 루틴을 모두 마치면 채워져요. 0/6은 그날 끝낸 개수예요.</div>`;
+}
+
+function renderKid(kid){
+  const root = $(kid === 'first' ? '#kidFirstRoot' : '#kidSecondRoot');
+  if (!root) return;
+  const k = S.kids[kid];
+  const mode = modeFor(kid);
+  const list = k[mode];
+  const doneIds = listDone(kid, mode);
+  const doneCount = list.length ? list.filter(it => doneIds.indexOf(it.id) >= 0).length : 0;
+  const pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
+  const pctDay = dayProgress(kid);
+  const dm = countDone(kid, 'morning'), dt = k.morning.length;
+  const am = countDone(kid, 'afternoon'), at = k.afternoon.length;
+
+  root.innerHTML = `
+    <div class="kid-page-head ${kid}">
+      <div class="kph-avatar">${avatarFor(kid)}</div>
+      <div class="kph-main">
+        <div class="kph-name">${esc(k.name)}
+          <button class="mini-edit" data-act="rename" data-kid="${kid}" aria-label="이름 바꾸기" title="이름 바꾸기">✏️</button>
+          <button class="village-cta" data-act="village" data-kid="${kid}">🌳 마을 구경하기</button>
+        </div>
+        <div class="kph-sub">${esc(k.school)} · 출발 ${k.depart} · 하원 ${k.home}</div>
+      </div>
+      <div class="kph-right">
+        <div class="kph-count" data-live="countdown" data-kid="${kid}">${countHTML(kid)}</div>
+      </div>
+    </div>
+
+    <div class="kid-top">
+      ${growthCardHTML(kid)}
+
+      <div class="card kid-depart">
+        <div class="track-label" style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#A4927C;margin-bottom:7px">
+          <span>${k.prepStart} 시작</span><span>${k.depart} 출발 🏫</span>
+        </div>
+        <div class="bar-row">
+          <div class="track">
+            <div class="track-fill ${kid === 'second' ? 'green' : ''}" data-live="fill" data-kid="${kid}" style="width:${pctDay}%"></div>
+            <div class="walker" data-live="walker" data-kid="${kid}" style="left:${Math.max(2, Math.min(94, pctDay))}%">${avatarFor(kid)}</div>
+          </div>
+          <div class="track-school">🏫</div>
+        </div>
+        <div class="depart-msg" data-live="departmsg" data-kid="${kid}">${departMsg(kid)}</div>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn ${mode === 'morning' ? 'active' : ''}" data-act="mode" data-kid="${kid}" data-mode="morning">🌅 등원 준비 <span class="mb-count">${dm}/${dt}</span></button>
+      <button class="mode-btn ${mode === 'afternoon' ? 'active' : ''}" data-act="mode" data-kid="${kid}" data-mode="afternoon">🌙 하원 후 할 일 <span class="mb-count">${am}/${at}</span></button>
+    </div>
+
+    ${mode === 'morning' && dt > 0 && dm === dt && at > 0 && am < at ? `<div class="next-step">
+      <span>✅ 등원 준비 끝! 이제 숙제·오늘 할 일 차례예요</span>
+      <button class="pill-btn solid" data-act="mode" data-kid="${kid}" data-mode="afternoon">하원 후 할 일 보기 →</button>
+    </div>` : ''}
+
+    <div class="mini-progress">
+      <span class="mp-label">${mode === 'morning' ? '등원 준비' : '하원 후 할 일'}</span>
+      <div class="track"><div class="track-fill ${kid === 'second' ? 'green' : ''}" style="width:${pct}%"></div></div>
+      <span class="mp-count">${doneCount}/${list.length}</span>
+    </div>
+
+    ${list.length ? `<div class="task-grid">${list.map((it, i) => taskHTML(kid, mode, it, i, doneIds.indexOf(it.id) >= 0)).join('')}</div>`
+      : `<div class="card" style="text-align:center;padding:34px 20px;margin-bottom:18px">
+           <div style="font-size:44px;margin-bottom:8px">📝</div>
+           <div style="font-size:18px;font-weight:900;margin-bottom:6px">아직 할 일이 없어요</div>
+           <div style="font-size:14px;font-weight:700;color:#9A8975;margin-bottom:14px">설정에서 ${mode === 'morning' ? '등원 루틴' : '하원 후 할 일'}을 추가해 주세요.</div>
+           <button class="btn solid" data-act="rename" data-kid="${kid}">설정 열기</button>
+         </div>`}
+
+    <div class="kid-lower">
+      ${villageCardHTML(kid)}
+
+      <div class="card kid-week">
+        <div class="section-title"><span class="dot" style="background:#9FD8F5"></span>이번 주 도감 <span style="font-size:13px;font-weight:800;color:#A99A87">${weekRangeText()}</span></div>
+        ${weekStripHTML()}
+      </div>
+    </div>
+  `;
+}
+
+function renderWeek(){
+  const root = $('#weekRoot');
+  if (!root) return;
+  const dates = weekDates();
+  const today = dateKey();
+  const range = `${dates[0].getMonth() + 1}월 ${dates[0].getDate()}일 ~ ${dates[6].getMonth() + 1}월 ${dates[6].getDate()}일`;
+  root.innerHTML = `
+    <div class="week-head">
+      <div class="section-title" style="margin:0"><span class="dot" style="background:#9FD8F5"></span>주간 시간표</div>
+      <div class="week-range">${range}</div>
+      <button class="pill-btn" data-act="openWeekEdit">✏️ 시간표 편집</button>
+    </div>
+    <div class="week-grid">
+      ${dates.map((d, i) => {
+        const key = dateKey(d);
+        return `<div class="day-col ${key === today ? 'today' : ''}">
+          <div class="dc-head">
+            <div class="dc-dow">${DOW[i]}요일</div>
+            <div class="dc-date">${d.getMonth() + 1}/${d.getDate()}${key === today ? ' · 오늘' : ''}</div>
+          </div>
+          ${KIDS.map(kid => {
+            const items = S.kids[kid].week[i] || [];
+            return `<div class="dc-kid ${kid}">
+              <div class="dc-kid-name"><span class="mini">${avatarFor(kid)}</span>${esc(S.kids[kid].name)}</div>
+              <div>${items.length ? items.map(it => `<span class="dc-chip">${esc(it.label)}</span>`).join('') : '<span class="dc-empty">일정 없음</span>'}</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="week-legend">
+      <span>🐣 ${esc(S.kids.first.name)} · 포켓몬</span>
+      <span>🦕 ${esc(S.kids.second.name)} · 공룡</span>
+      <span>오늘 요일은 노란 테두리로 표시돼요</span>
+    </div>`;
+}
+
+function renderAll(){
+  renderHome();
+  renderKid('first');
+  renderKid('second');
+  renderWeek();
+  if (settingsOpen) renderSettings();
+  updateTabLabels();
+  updateSoundBtn();
+  paintTime();
+}
+
+function updateTabLabels(){
+  const t1 = $('#tabFirst'), t2 = $('#tabSecond');
+  if (t1) t1.textContent = '🐣 ' + S.kids.first.name;
+  if (t2) t2.textContent = '🦕 ' + S.kids.second.name;
+}
+
+/* 매 초 갱신되는 부분 */
+function paintTime(){
+  const now = new Date();
+  const ct = $('#clockTime'), cd = $('#clockDate'), cg = $('#clockGreet');
+  if (ct) ct.textContent = fmtClock(now);
+  if (cd) cd.textContent = fmtDate(now);
+  if (cg) cg.textContent = greeting();
+
+  $$('[data-live="countdown"]').forEach(el => {
+    const kid = el.getAttribute('data-kid');
+    if (S.kids[kid]) el.innerHTML = countHTML(kid);
+  });
+  $$('[data-live="fill"]').forEach(el => {
+    const kid = el.getAttribute('data-kid');
+    if (S.kids[kid]) el.style.width = dayProgress(kid) + '%';
+  });
+  $$('[data-live="walker"]').forEach(el => {
+    const kid = el.getAttribute('data-kid');
+    if (S.kids[kid]) el.style.left = Math.max(2, Math.min(94, dayProgress(kid))) + '%';
+  });
+  $$('[data-live="departmsg"]').forEach(el => {
+    const kid = el.getAttribute('data-kid');
+    if (S.kids[kid]) el.innerHTML = departMsg(kid);
+  });
+}
+
+/* 날짜가 바뀌면 새 하루로 */
+let shownDay = dateKey();
+function checkDayRollover(){
+  const t = dateKey();
+  if (t !== shownDay) {
+    shownDay = t;
+    pruneDays(); save();
+    renderAll();
+    showToast('새로운 하루예요! 체크리스트를 새로 시작해요 🌅');
+  }
+}
+
+/* =========================================================
+   5. 날씨 (Open-Meteo) — 잠실/송파구
+   ========================================================= */
+const WX_CODES = {
+  0: ['☀️', '맑음'], 1: ['🌤️', '대체로 clear'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+  45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
+  51: ['🌦️', '약한 이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌧️', '강한 이슬비'],
+  56: ['🌧️', '언 이슬비'], 57: ['🌧️', '언 이슬비'],
+  61: ['🌦️', '약한 비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
+  66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
+  71: ['🌨️', '약한 눈'], 73: ['🌨️', '눈'], 75: ['❄️', '강한 눈'], 77: ['❄️', '싸락눈'],
+  80: ['🌦️', '약한 소나기'], 81: ['🌧️', '소나기'], 82: ['⛈️', '강한 소나기'],
+  85: ['🌨️', '눈 소나기'], 86: ['❄️', '강한 눈 소나기'],
+  95: ['⛈️', '천둥번개'], 96: ['⛈️', '우박 동반 뇌우'], 99: ['⛈️', '강한 뇌우']
+};
+function wxOf(code){ return WX_CODES[code] || ['🌡️', '날씨 정보']; }
+function one(v){ return (v == null || isNaN(v)) ? '–' : Math.round(v) + '°'; }
+
+function weatherRender(){
+  const body = $('#wxBody');
+  if (!body) return;
+  const w = S.weather;
+  if (!w || !w.data) {
+    body.innerHTML = `<div class="wx-empty">지금은 날씨를 불러올 수 없어요.<br>인터넷에 연결되면 자동으로 다시 시도할게요.</div>
+      <div style="margin-top:10px"><button class="wx-retry" data-act="retryWx">다시 시도</button></div>`;
+    return;
+  }
+  const d = w.data;
+  const cur = d.current || {};
+  const daily = d.daily || {};
+  const hourly = d.hourly || {};
+  const wx = wxOf(cur.weather_code != null ? cur.weather_code : (daily.weather_code || [])[0]);
+  const now = new Date();
+  const hourStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours()).getTime();
+  const times = hourly.time || [];
+  let idx = -1;
+  for (let i = 0; i < times.length; i++) {
+    if (new Date(times[i]).getTime() >= hourStart) { idx = i; break; }
+  }
+  if (idx < 0) idx = 0;
+  const hours = [];
+  for (let i = idx; i < Math.min(times.length, idx + 8); i++) {
+    const t = new Date(times[i]);
+    const hw = wxOf((hourly.weather_code || [])[i]);
+    const pop = (hourly.precipitation_probability || [])[i];
+    hours.push(`<div class="wx-hour">${t.getHours()}시<div style="font-size:20px;line-height:1.2">${hw[0]}</div><b>${one((hourly.temperature_2m || [])[i])}</b><div class="pop">${pop == null ? '' : '☔' + pop + '%'}</div></div>`);
+  }
+  const at = new Date(w.at);
+  body.innerHTML = `
+    <div class="wx-now">
+      <div class="wx-icon">${wx[0]}</div>
+      <div class="wx-temp">${one(cur.temperature_2m)}</div>
+      <div class="wx-sub">
+        <div style="font-weight:900;color:#3E352C;font-size:16px">${wx[1]}</div>
+        <div>최저 ${one((daily.temperature_2m_min || [])[0])} · 최고 ${one((daily.temperature_2m_max || [])[0])}</div>
+        <div>강수확률 ${((daily.precipitation_probability_max || [])[0] == null ? '–' : (daily.precipitation_probability_max || [])[0] + '%')} · 습도 ${cur.relative_humidity_2m == null ? '–' : Math.round(cur.relative_humidity_2m) + '%'}</div>
+      </div>
+    </div>
+    <div class="wx-hours">${hours.join('')}</div>
+    <div class="wx-hole">잠실(송파구 37.52, 127.11) · ${pad(at.getHours())}:${pad(at.getMinutes())} 기준 · Open-Meteo</div>
+  `;
+}
+
+async function loadWeather(force){
+  const body = $('#wxBody');
+  const cached = S.weather && S.weather.data && (Date.now() - (S.weather.at || 0) < 20 * 60 * 1000);
+  if (cached && !force) { weatherRender(); return; }
+  if (body && !S.weather) body.innerHTML = `<div class="wx-empty">날씨를 불러오는 중이에요…</div>`;
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.5196&longitude=127.1099'
+    + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,precipitation'
+    + '&hourly=temperature_2m,weather_code,precipitation_probability'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+    + '&timezone=Asia%2FSeoul&forecast_days=2';
+  try {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
+    if (timer) clearTimeout(timer);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (!json || !json.current) throw new Error('no data');
+    S.weather = { at: Date.now(), data: json };
+    save();
+    weatherRender();
+  } catch (err) {
+    if (S.weather && S.weather.data) { weatherRender(); return; }
+    if (body) {
+      body.innerHTML = `<div class="wx-empty">날씨를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 시도해 주세요.</div>
+        <div style="margin-top:10px"><button class="wx-retry" data-act="retryWx">다시 시도</button></div>`;
+    }
+  }
+}
+
+/* =========================================================
+   6. 보상 · 소리 · 토스트
+   ========================================================= */
+let audioCtx = null;
+function ensureAudio(){
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+function tone(freq, start, dur, type, vol){
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    const t0 = ctx.currentTime + (start || 0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.12, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  } catch (e) {}
+}
+function sfxCheck(){ if (!S.settings.sound) return; tone(680, 0, 0.16, 'sine', 0.11); tone(1020, 0.07, 0.2, 'sine', 0.09); }
+function sfxUncheck(){ if (!S.settings.sound) return; tone(420, 0, 0.13, 'sine', 0.07); }
+function sfxReward(){ if (!S.settings.sound) return; [784, 988, 1175].forEach((f, i) => tone(f, i * 0.07, 0.22, 'triangle', 0.08)); }
+function sfxAll(){ if (!S.settings.sound) return; [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.11, 0.3, 'triangle', 0.09)); }
+
+let toastTimer = null, noteTimer = null;
+function showReward(char){
+  const t = $('#rewardToast');
+  if (!t) return;
+  $('#rtSvg').innerHTML = char.svg();
+  $('#rtName').textContent = char.name;
+  $('#rtTitle').textContent = (char.key === 'pikachu' || char.name.indexOf('티라노') >= 0) ? '스티커 획득! ✨' : '스티커 획득!';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1700);
+}
+function showToast(msg){
+  const el = $('#toastNote');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+function confetti(n){
+  const colors = ['#FFCE4A','#7FD8C8','#FF9B85','#A8E07A','#9FD8F5','#FFC2D6'];
+  for (let i = 0; i < (n || 30); i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    s.style.animationDelay = (Math.random() * 0.5) + 's';
+    s.style.width = (7 + Math.random() * 7) + 'px';
+    s.style.height = (10 + Math.random() * 8) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3800);
+  }
+}
+
+/* =========================================================
+   7. 동작 (체크 · 탭 · 모드)
+   ========================================================= */
+function showView(name){
+  $$('.tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-view') === name));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.body.setAttribute('data-view', name);
+  if (location.hash !== '#' + name) {
+    try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  paintTime();
+}
+
+function toggleTask(kid, mode, id){
+  const rec = kidRec(kid);
+  const arr = rec[mode];
+  const i = arr.indexOf(id);
+  const nowDone = i < 0;
+  if (nowDone) arr.push(id); else arr.splice(i, 1);
+  save();
+
+  const list = S.kids[kid][mode];
+  const allDone = list.length > 0 && list.every(it => arr.indexOf(it.id) >= 0);
+
+  if (nowDone) {
+    sfxCheck();
+    const pool = stickerPool(kid);
+    const char = pool[Math.floor(Math.random() * pool.length)];
+    S.stickers[kid][char.key] = (S.stickers[kid][char.key] || 0) + 1;
+    save();
+    showReward(char);
+    confetti(10);
+  } else {
+    sfxUncheck();
+  }
+
+  renderKid(kid);
+  renderHome();
+  const el = $(`#${kid === 'first' ? 'kidFirstRoot' : 'kidSecondRoot'} .task[data-id="${id}"]`);
+  if (el && nowDone) { el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 460); }
+
+  if (nowDone && allDone && !rec.awarded[mode]) {
+    rec.awarded[mode] = true;
+    save();
+    const label = mode === 'morning' ? '등원 준비 모두 완료' : '하원 후 할 일 모두 완료';
+    setTimeout(function(){ confetti(26); awardGrowth(kid, 1, label); }, 760);
+  }
+}
+
+/* =========================================================
+   8. 설정 화면
+   ========================================================= */
+function openSettings(tab){
+  settingsTab = tab || settingsTab || 'info';
+  settingsOpen = true;
+  $('#drawer').classList.add('open');
+  $('#scrim').classList.add('show');
+  renderSettings();
+}
+function closeSettings(){
+  settingsOpen = false;
+  $('#drawer').classList.remove('open');
+  $('#scrim').classList.remove('show');
+}
+function setPath(obj, path, value){
+  const parts = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!cur[parts[i]]) cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+function getPath(obj, path){
+  return path.split('.').reduce((o, p) => (o == null ? undefined : o[p]), obj);
+}
+
+function renderSettings(){
+  const body = $('#setBody');
+  if (!body) return;
+  $$('#setSeg button').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === settingsTab));
+  if (settingsTab === 'info') body.innerHTML = settingsInfo();
+  else if (settingsTab === 'morning') body.innerHTML = KIDS.map(k => listEditor(k, 'morning')).join('');
+  else if (settingsTab === 'afternoon') body.innerHTML = KIDS.map(k => listEditor(k, 'afternoon')).join('');
+  else if (settingsTab === 'week') body.innerHTML = KIDS.map(k => weekEditor(k)).join('');
+  else body.innerHTML = settingsBackup();
+}
+
+function settingsInfo(){
+  return `<div class="set-note" style="margin:0 0 12px">이름과 시간은 여기서 1초 만에 바꿀 수 있어요. 입력하면 바로 저장돼요.</div>`
+    + KIDS.map(kid => {
+      const k = S.kids[kid];
+      return `<div class="set-block">
+        <h3><span class="mini">${avatarFor(kid)}</span>${kid === 'first' ? '첫째' : '둘째'} · ${esc(k.name)}</h3>
+        <div class="field"><label>이름 / 애칭</label>
+          <input data-set="kids.${kid}.name" value="${esc(k.name)}" maxlength="12" placeholder="예: 지우, 하늘이"></div>
+        <div class="field"><label>학교 / 기관</label>
+          <input data-set="kids.${kid}.school" value="${esc(k.school)}" maxlength="16" placeholder="예: 잠실초등학교, oo유치원"></div>
+        <div class="field-row">
+          <div class="field"><label>준비 시작 시간</label>
+            <input type="time" data-set="kids.${kid}.prepStart" value="${k.prepStart}"></div>
+          <div class="field"><label>등원 출발 시간</label>
+            <input type="time" data-set="kids.${kid}.depart" value="${k.depart}"></div>
+        </div>
+        <div class="field"><label>하원 시간</label>
+          <input type="time" data-set="kids.${kid}.home" value="${k.home}"></div>
+      </div>`;
+    }).join('');
+}
+
+function listEditor(kid, mode){
+  const k = S.kids[kid];
+  const arr = k[mode];
+  return `<div class="set-block">
+    <h3><span class="mini">${avatarFor(kid)}</span>${esc(k.name)} · ${mode === 'morning' ? '등원 준비 루틴' : '하원 후 할 일'}</h3>
+    <div data-list="${mode}" data-kid="${kid}">
+      ${arr.map(it => `<div class="le-row" data-id="${esc(it.id)}">
+        <button class="le-emoji" data-act="cycleEmoji" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" title="아이콘 바꾸기">${it.emoji || autoEmoji(it.label)}</button>
+        <input class="le-input" data-act="editLabel" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" value="${esc(it.label)}" maxlength="20" placeholder="할 일 이름">
+        <button class="le-btn" data-act="moveUp" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="위로">↑</button>
+        <button class="le-btn" data-act="moveDown" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="아래로">↓</button>
+        <button class="le-btn del" data-act="delItem" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="삭제">×</button>
+      </div>`).join('')}
+    </div>
+    <button class="add-btn" data-act="addItem" data-kid="${kid}" data-mode="${mode}">+ 항목 추가</button>
+    <div class="set-note">아이 태블릿에는 이 항목들이 큰 카드로 나와요. 순서는 ↑↓, 아이콘은 이모지를 눌러 바꿔요.</div>
+  </div>`;
+}
+
+function weekEditor(kid){
+  const k = S.kids[kid];
+  const todayIdx = monIdx(new Date());
+  return `<div class="set-block">
+    <h3><span class="mini">${avatarFor(kid)}</span>${esc(k.name)} · 주간 시간표</h3>
+    <div class="week-edit">
+      ${DOW.map((d, i) => `<div class="we-day ${i === todayIdx ? 'today' : ''}">
+        <div class="we-head">${d}요일 ${i === todayIdx ? '<span class="today-tag">오늘</span>' : ''}</div>
+        ${k.week[i].map(it => `<div class="le-row" data-id="${esc(it.id)}">
+          <input class="le-input" data-act="editWeek" data-kid="${kid}" data-day="${i}" data-id="${esc(it.id)}" value="${esc(it.label)}" maxlength="18" placeholder="예: 태권도, 리틀팍스">
+          <button class="le-btn del" data-act="delWeek" data-kid="${kid}" data-day="${i}" data-id="${esc(it.id)}" aria-label="삭제">×</button>
+        </div>`).join('')}
+        <button class="add-btn" data-act="addWeek" data-kid="${kid}" data-day="${i}" style="padding:9px;font-size:13.5px">+ 일정 추가</button>
+      </div>`).join('')}
+    </div>
+    <div class="set-note">요일별 학원·준비물·할 일을 적어 두면 주간 시간표 탭에 그대로 보여요.</div>
+  </div>`;
+}
+
+function settingsBackup(){
+  const json = JSON.stringify(S, null, 2);
+  return `<div class="set-block">
+      <h3>💾 저장 상태</h3>
+      <div class="set-note">모든 체크와 설정은 이 기기 브라우저에 자동 저장돼요(localStorage). 날짜가 바뀌면 오늘의 체크만 새로 시작하고, 지난 기록은 도감에 남아요.<br>파트너 포켓몬·공룡의 성장/진화 단계와 마을에 모은 친구들도 같이 저장되고, 아래 JSON 백업에 함께 들어가요.</div>
+      <div class="set-actions" style="margin-top:12px">
+        <button class="btn" data-act="toggleHistory">지난 기록 보관: ${S.settings.keepHistory ? '켜짐' : '꺼짐'}</button>
+      </div>
+    </div>
+    <div class="set-block">
+      <h3>📤 내보내기</h3>
+      <div class="set-actions">
+        <button class="btn solid" data-act="exportFile">JSON 파일로 저장</button>
+        <button class="btn" data-act="exportCopy">복사하기</button>
+      </div>
+      <textarea id="exportArea" class="le-input" style="width:100%;height:110px;margin-top:10px;font-size:12px;font-weight:600" readonly>${esc(json)}</textarea>
+      <div class="set-note">다른 기기(태블릿·PC)에서 아래 불러오기로 붙여 넣으면 같은 설정으로 시작할 수 있어요.</div>
+    </div>
+    <div class="set-block">
+      <h3>📥 불러오기</h3>
+      <div class="field"><label>JSON 파일 선택</label><input type="file" id="importFile" accept=".json,application/json"></div>
+      <div class="field"><label>또는 붙여넣기</label><textarea id="importArea" class="le-input" style="width:100%;height:100px;font-size:12px;font-weight:600" placeholder="여기에 설정 JSON을 붙여넣으세요"></textarea></div>
+      <button class="btn solid" data-act="importApply">불러오기 적용</button>
+    </div>
+    <div class="set-block">
+      <h3>🧹 초기화</h3>
+      <div class="set-note">이름·루틴·시간표·도감 기록과 키우던 포켓몬·공룡(마을에 모은 친구들)이 모두 처음 상태로 돌아가요. 되돌릴 수 없어요.</div>
+      <div class="set-actions" style="margin-top:10px">
+        <button class="btn danger" data-act="resetAll">기본값으로 초기화</button>
+      </div>
+    </div>`;
+}
+
+function findItem(kid, mode, id){
+  return S.kids[kid][mode].filter(it => it.id === id)[0];
+}
+function findWeekItem(kid, day, id){
+  return S.kids[kid].week[day].filter(it => it.id === id)[0];
+}
+
+function refreshAfterEdit(){
+  save();
+  renderHome();
+  renderKid('first');
+  renderKid('second');
+  renderWeek();
+  updateTabLabels();
+  paintTime();
+}
+
+/* =========================================================
+   9. 이벤트
+   ========================================================= */
+document.addEventListener('click', function(e){
+  const tab = e.target.closest('.tab');
+  if (tab) { showView(tab.getAttribute('data-view')); return; }
+
+  const segBtn = e.target.closest('#setSeg button');
+  if (segBtn) { settingsTab = segBtn.getAttribute('data-tab'); renderSettings(); return; }
+
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+  const kid = el.getAttribute('data-kid');
+  const id = el.getAttribute('data-id');
+  const mode = el.getAttribute('data-mode');
+
+  if (act === 'go') {
+    activeMode[kid] = mode;
+    showView(kid);
+    renderKid(kid);
+    return;
+  }
+  if (act === 'village') { openVillage(kid); return; }
+  if (act === 'villageSwitch') { openVillage(el.getAttribute('data-kid')); return; }
+  if (act === 'villageClose') { closeVillage(); return; }
+  if (act === 'vvpoke') { vvPoke(el); return; }
+  if (act === 'mode') { activeMode[kid] = mode; renderKid(kid); return; }
+  if (act === 'toggle') { toggleTask(kid, mode, id); return; }
+  if (act === 'rename') { openSettings('info'); return; }
+  if (act === 'openWeekEdit') { openSettings('week'); return; }
+  if (act === 'cycleEmoji') {
+    const it = findItem(kid, mode, id);
+    if (it) {
+      const cur = it.emoji || autoEmoji(it.label);
+      const idx = EMOJI_PALETTE.indexOf(cur);
+      it.emoji = EMOJI_PALETTE[(idx + 1 + EMOJI_PALETTE.length) % EMOJI_PALETTE.length];
+      el.textContent = it.emoji;
+      refreshAfterEdit();
+      if (settingsOpen) renderSettings();
+    }
+    return;
+  }
+  if (act === 'addItem') {
+    const arr = S.kids[kid][mode];
+    arr.push({ id: uid(), label: '새 할 일', emoji: '⭐' });
+    refreshAfterEdit(); renderSettings();
+    const inputs = $$(`#setBody .le-input[data-kid="${kid}"][data-mode="${mode}"]`);
+    const last = inputs[inputs.length - 1];
+    if (last) { last.focus(); last.select(); }
+    return;
+  }
+  if (act === 'delItem') {
+    S.kids[kid][mode] = S.kids[kid][mode].filter(it => it.id !== id);
+    refreshAfterEdit(); renderSettings();
+    return;
+  }
+  if (act === 'moveUp' || act === 'moveDown') {
+    const arr = S.kids[kid][mode];
+    const i = arr.findIndex(it => it.id === id);
+    const j = act === 'moveUp' ? i - 1 : i + 1;
+    if (i >= 0 && j >= 0 && j < arr.length) {
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      refreshAfterEdit(); renderSettings();
+    }
+    return;
+  }
+  if (act === 'addWeek') {
+    const day = parseInt(el.getAttribute('data-day'), 10);
+    S.kids[kid].week[day].push({ id: uid(), label: '새 일정', emoji: '⭐' });
+    refreshAfterEdit(); renderSettings();
+    return;
+  }
+  if (act === 'delWeek') {
+    const day = parseInt(el.getAttribute('data-day'), 10);
+    S.kids[kid].week[day] = S.kids[kid].week[day].filter(it => it.id !== id);
+    refreshAfterEdit(); renderSettings();
+    return;
+  }
+  if (act === 'exportFile') {
+    try {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '우리집-대시보드-설정.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      showToast('설정 파일을 저장했어요 📥');
+    } catch (err) { showToast('이 브라우저에서는 파일 저장이 안 돼요. 복사하기를 써 주세요.'); }
+    return;
+  }
+  if (act === 'exportCopy') {
+    const area = $('#exportArea');
+    if (!area) return;
+    area.removeAttribute('readonly');
+    area.select(); area.setSelectionRange(0, area.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(area.value).then(() => showToast('복사했어요 ✅')).catch(() => showToast('복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요.')); }
+    else showToast(ok ? '복사았어요 ✅' : '복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요.');
+    area.setAttribute('readonly', 'readonly');
+    return;
+  }
+  if (act === 'importApply') {
+    const area = $('#importArea');
+    if (!area || !area.value.trim()) { showToast('불러올 JSON을 먼저 붙여넣어 주세요.'); return; }
+    try {
+      const parsed = JSON.parse(area.value);
+      S = normalize(parsed);
+      pruneDays(); save(); renderAll();
+      showToast('설정을 불러왔어요 ✅');
+      area.value = '';
+    } catch (err) { showToast('JSON이 올바르지 않아요. 다시 확인해 주세요.'); }
+    return;
+  }
+  if (act === 'toggleHistory') {
+    S.settings.keepHistory = !S.settings.keepHistory;
+    pruneDays(); save(); renderSettings();
+    showToast(S.settings.keepHistory ? '지난 기록을 보관해요' : '오늘 기록만 남겨요');
+    return;
+  }
+  if (act === 'resetAll') {
+    if (window.confirm('이름·루틴·시간표·도감과 키우던 포켓몬·공룡 마을까지 모두 처음 상태로 되돌릴까요? 되돌릴 수 없어요.')) {
+      S = defaultState();
+      pruneDays(); save(); renderAll(); renderSettings();
+      showToast('기본값으로 초기화했어요');
+    }
+    return;
+  }
+  if (act === 'retryWx') { loadWeather(true); return; }
+  if (act === 'praise') { showPraiseModal(kid); return; }
+  if (act === 'praiseYes') {
+    $('#bigModal').classList.remove('show');
+    const p = partnerOf(kid);
+    sfxReward();
+    showToast('🌟 엄마 칭찬 스티커 +1 · ' + p.char.name + '가 쑥 자렀어요!');
+    setTimeout(function(){ awardGrowth(kid, 1, ''); }, 220);
+    return;
+  }
+  if (act === 'closeModal') {
+    $('#bigModal').classList.remove('show');
+    setTimeout(function(){ if (evoQueue.length) showNextEvo(); }, 300);
+    return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  const t = e.target;
+  const set = t.getAttribute('data-set');
+  if (set) {
+    const val = t.value;
+    setPath(S, set, val);
+    refreshAfterEdit();
+    return;
+  }
+  const act = t.getAttribute('data-act');
+  if (act === 'editLabel') {
+    const it = findItem(t.getAttribute('data-kid'), t.getAttribute('data-mode'), t.getAttribute('data-id'));
+    if (it) { it.label = t.value; refreshAfterEdit(); }
+    return;
+  }
+  if (act === 'editWeek') {
+    const it = findWeekItem(t.getAttribute('data-kid'), parseInt(t.getAttribute('data-day'), 10), t.getAttribute('data-id'));
+    if (it) { it.label = t.value; refreshAfterEdit(); }
+    return;
+  }
+});
+
+document.addEventListener('change', function(e){
+  const t = e.target;
+  if (t.id === 'importFile' && t.files && t.files[0]) {
+    const file = t.files[0];
+    const reader = new FileReader();
+    reader.onload = function(){
+      try {
+        S = normalize(JSON.parse(String(reader.result)));
+        pruneDays(); save(); renderAll(); renderSettings();
+        showToast('설정 파일을 불러왔어요 ✅');
+      } catch (err) { showToast('파일을 읽지 못했어요. JSON 파일인지 확인해 주세요.'); }
+    };
+    reader.readAsText(file);
+    return;
+  }
+  const set = t.getAttribute('data-set');
+  if (set) { setPath(S, set, t.value); refreshAfterEdit(); }
+});
+
+$('#settingsBtn').addEventListener('click', () => openSettings());
+$('#closeDrawer').addEventListener('click', closeSettings);
+$('#scrim').addEventListener('click', closeSettings);
+$('#wxRefresh').addEventListener('click', () => loadWeather(true));
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  const vs = $('#villageScreen');
+  if (vs && vs.classList.contains('show')) { closeVillage(); return; }
+  closeSettings();
+  if ($('#bigModal').classList.contains('show')) {
+    $('#bigModal').classList.remove('show');
+    setTimeout(function(){ if (evoQueue.length) showNextEvo(); }, 300);
+  }
+});
+
+/* 효과음 토글 */
+function updateSoundBtn(){
+  const b = $('#soundBtn');
+  if (!b) return;
+  b.textContent = S.settings.sound ? '🔔' : '🔕';
+  b.classList.toggle('off', !S.settings.sound);
+  b.setAttribute('aria-pressed', S.settings.sound ? 'true' : 'false');
+}
+$('#soundBtn').addEventListener('click', function(){
+  S.settings.sound = !S.settings.sound;
+  save(); updateSoundBtn();
+  if (S.settings.sound) { sfxCheck(); showToast('효과음을 켰어요 🔔'); }
+  else showToast('효과음을 껐어요 🔕');
+});
+
+/* 전체화면 */
+function isFs(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.webkitIsFullScreen);
+}
+function toggleFs(){
+  const el = document.documentElement;
+  try {
+    if (!isFs()) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => showToast('전체화면을 켤 수 없어요. 브라우저 설정을 확인해 주세요.'));
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else showToast('아이폰 사파리는 전체화면이 안 돼요. 공유 → 홈 화면에 추가로 앱처럼 열 수 있어요.');
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch (err) { showToast('전체화면을 켤 수 없어요.'); }
+}
+$('#fsBtn').addEventListener('click', toggleFs);
+document.addEventListener('fullscreenchange', function(){
+  $('#fsBtn').classList.toggle('fs-on', isFs());
+});
+document.addEventListener('webkitfullscreenchange', function(){
+  $('#fsBtn').classList.toggle('fs-on', isFs());
+});
+
+/* =========================================================
+   10. 시작
+   ========================================================= */
+function boot(){
+  pruneDays();
+  dayRec();               // 오늘 기록 틀 만들기
+  save();
+
+  const badge = $('#brandBadge');
+  if (badge) badge.innerHTML = svgBall();
+
+  renderAll();
+  paintTime();
+  loadWeather();
+
+  setInterval(() => { paintTime(); checkDayRollover(); }, 1000);
+  setInterval(() => loadWeather(), 15 * 60 * 1000);
+  setInterval(() => { renderHome(); renderWeek(); }, 60 * 1000);
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) { paintTime(); loadWeather(); }
+  });
+  window.addEventListener('online', function(){ loadWeather(true); showToast('인터넷이 다시 연결됐어요 🌐'); });
+
+  const hash = (location.hash || '').replace('#', '');
+  if (['home', 'first', 'second', 'week'].indexOf(hash) >= 0) showView(hash);
+  else showView('home');
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>

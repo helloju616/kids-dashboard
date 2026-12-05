@@ -68,7 +68,7 @@ svg.ch{display:block;width:100%;height:100%;overflow:visible}
 .tab:active{transform:scale(.96)}
 .tab.active{background:var(--accent);border-color:#fff;color:#5A4405;box-shadow:0 10px 22px rgba(255,198,60,.42)}
 body[data-view="second"] .tab.active{background:#A8E07A;color:#2F4915;box-shadow:0 10px 22px rgba(150,210,110,.42)}
-body[data-view="week"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0 10px 22px rgba(140,200,235,.42)}
+body[data-view="week"] .tab.active,body[data-view="calendar"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0 10px 22px rgba(140,200,235,.42)}
 .controls{display:flex;gap:8px}
 .icon-btn{width:46px;height:46px;border-radius:15px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 4px 10px rgba(168,141,104,.07);transition:transform .14s,background .2s}
 .icon-btn:active{transform:scale(.94)}
@@ -88,7 +88,7 @@ body[data-view="week"] .tab.active{background:#9FD8F5;color:#123E52;box-shadow:0
 .week-strip>*{min-width:0}
 .section-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.4px;margin-bottom:14px}
 .section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.home-top{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:18px}
+.home-top{display:grid;grid-template-columns:1.02fr 1.06fr 1.02fr;gap:18px;margin-bottom:18px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
 .two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
 
@@ -371,6 +371,115 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 .modal-card .mc-svg.evo{animation:evoIn .6s cubic-bezier(.2,1.3,.4,1)}
 @keyframes evoIn{0%{transform:scale(.5) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
+
+/* ---------- 오늘 일정 카드 (홈) ---------- */
+.sched-card{display:flex;flex-direction:column;padding:18px 18px 14px;background:linear-gradient(160deg,#F3FAFF 0%,#FFFDF8 55%,#FFF8EE 100%);border-color:#E4F1FA}
+.sched-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sched-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:900;color:#5E5446;letter-spacing:-.2px}
+.sched-num{font-size:11px;font-weight:900;color:#4E8FBF;background:#EAF6FE;border-radius:999px;padding:2px 8px}
+.sched-add{width:32px;height:32px;border-radius:12px;background:#fff;border:2px solid #E1EEF8;color:#4E8FBF;font-weight:900;font-size:18px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px rgba(120,160,190,.14)}
+.sched-add:active{transform:scale(.94)}
+.sched-list{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;justify-content:center}
+.sched-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1.5px solid #EAF1F7;border-radius:14px;padding:8px 10px;box-shadow:0 3px 8px rgba(150,175,195,.10);transition:transform .12s,opacity .2s}
+.sched-row:active{transform:scale(.985)}
+.sr-time{font-size:12.5px;font-weight:900;color:#4E8FBF;font-variant-numeric:tabular-nums;flex:0 0 auto;letter-spacing:-.3px}
+.sr-ic{font-size:19px;line-height:1;flex:0 0 auto}
+.sr-title{flex:1;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-who{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;flex:0 0 auto;white-space:nowrap}
+.sr-who.first,.cal-chip.first{background:#FFF3D6;color:#9A6C0B}
+.sr-who.second,.cal-chip.second{background:#E9F8D8;color:#4C7A22}
+.sr-who.family,.cal-chip.family{background:#FDECEF;color:#B4567A}
+.sr-tick{width:24px;height:24px;border-radius:50%;border:2.5px solid #DFEAF3;flex:0 0 auto;display:grid;place-items:center;color:transparent;background:#fff}
+.sr-tick svg{width:13px;height:13px;display:block}
+.sched-row.done,.sched-row.past{opacity:.52}
+.sched-row.done .sr-title,.sched-row.past .sr-title{text-decoration:line-through}
+.sched-row.done .sr-tick{background:#8FD45F;border-color:#8FD45F;color:#fff}
+.sched-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;margin:auto 0;padding:12px 4px;text-align:center;font-size:13px;font-weight:800;color:#A9B8C4;line-height:1.5}
+.sched-empty .se-ic{font-size:28px;opacity:.75}
+.sched-tomorrow{display:flex;align-items:center;gap:7px;margin-top:auto;padding:9px 12px;border-radius:14px;background:#EAF6FE;border:1.5px solid #D5EBF8;font-size:13px;font-weight:900;color:#3E7EA8;width:100%;text-align:left}
+.sched-tomorrow .st-tag{background:#4E9BD1;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;flex:0 0 auto}
+.sched-tomorrow .st-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 가족 일정 (달력 탭) ---------- */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,.76fr);gap:18px;align-items:start}
+.cal-card{padding:18px 20px 14px}
+.cal-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.cal-nav{width:42px;height:42px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:20px;font-weight:900;line-height:1;display:grid;place-items:center;color:#8B7B67;box-shadow:0 4px 10px rgba(168,141,104,.08)}
+.cal-nav:active{transform:scale(.94)}
+.cal-title{font-size:clamp(20px,2.3vw,26px);font-weight:900;letter-spacing:-.8px;min-width:126px;text-align:center}
+.cal-today-btn{padding:9px 15px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:900;font-size:13.5px;color:#7A6852}
+.cal-add{margin-left:auto;padding:11px 18px;border-radius:999px;background:#4E9BD1;color:#fff;font-weight:900;font-size:14.5px;border:2px solid #fff;box-shadow:0 8px 18px rgba(78,155,209,.32);white-space:nowrap}
+.cal-add:active{transform:scale(.96)}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px}
+.cal-dow span{text-align:center;font-size:13px;font-weight:900;color:#9A8975}
+.cal-dow span.sun{color:#E06A64}
+.cal-dow span.sat{color:#4E8FBF}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{position:relative;min-height:clamp(62px,8.4vh,86px);border-radius:14px;border:1.5px solid #F4EADB;background:#FFFCF6;padding:5px 5px 4px;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left;overflow:hidden;transition:background .15s,border-color .15s}
+.cal-cell .cc-num{font-size:13.5px;font-weight:900;color:#6E6152;line-height:1.15}
+.cal-cell.out{background:#FBF8F2;opacity:.5}
+.cal-cell.sun .cc-num{color:#E06A64}
+.cal-cell.sat .cc-num{color:#4E8FBF}
+.cal-cell.today{border-color:#FFCE4A;background:#FFF8E2;box-shadow:0 6px 14px rgba(255,206,74,.22)}
+.cal-cell.sel{border-color:#4E9BD1;background:#F2FAFF;box-shadow:0 6px 16px rgba(78,155,209,.22)}
+.cal-chip{display:block;font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px;line-height:1.35}
+.cal-more{font-size:10.5px;font-weight:900;color:#A99A87;padding-left:2px}
+.cal-panel{padding:18px 18px 14px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(170deg,#F1FAFF 0%,#FFFCF6 58%,#FFF7EE 100%);border-color:#E4F1FA;position:sticky;top:86px}
+.cal-panel-head{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:900;letter-spacing:-.4px;color:#3E7EA8}
+.cal-panel-head .cph-add{margin-left:auto;width:34px;height:34px;border-radius:12px;background:#fff;border:2px solid #D5EBF8;color:#4E8FBF;font-size:17px;font-weight:900;display:grid;place-items:center}
+.cal-ev{display:flex;gap:9px;background:#fff;border:1.5px solid #EAF1F7;border-left:6px solid #FFCE4A;border-radius:16px;padding:9px 11px;box-shadow:0 4px 10px rgba(150,175,195,.10);text-align:left;width:100%}
+.cal-ev.first{border-left-color:#FFCE4A}
+.cal-ev.second{border-left-color:#A8E07A}
+.cal-ev.family{border-left-color:#FFB3C7}
+.cal-ev:active{transform:scale(.99)}
+.ce-time{font-size:12.5px;font-weight:900;color:#6E6152;font-variant-numeric:tabular-nums;min-width:72px;line-height:1.4;flex:0 0 auto;letter-spacing:-.3px}
+.ce-ic{font-size:25px;line-height:1;flex:0 0 auto}
+.ce-body{flex:1;min-width:0}
+.ce-title{font-size:15.5px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ce-title .sr-who{font-size:10px}
+.ce-sub{font-size:12px;font-weight:700;color:#9A8975;margin-top:2px;line-height:1.45}
+.ce-memo{font-size:12px;font-weight:700;color:#B0A08C;margin-top:3px;line-height:1.4;background:#FFFCF6;border-radius:8px;padding:3px 7px}
+.cal-sum{margin-top:auto;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.72);border:1.5px dashed #D9EAF6;font-size:11.5px;font-weight:800;color:#7FA6BE;text-align:center;line-height:1.5}
+.cal-sum b{color:#3E7EA8;font-size:14px}
+.cal-empty{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:26px 10px;font-size:13.5px;font-weight:800;color:#A9B8C4;line-height:1.6}
+.cal-empty .ce-ic{font-size:34px}
+.cal-foot{font-size:12px;font-weight:700;color:#A99A87;margin-top:2px;line-height:1.5}
+
+/* ---------- 주말 모드 / 요일 루틴 ---------- */
+.wk-toggle{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:1.5px solid #F0E2CB;font-size:11.5px;font-weight:900;color:#8B7B67;white-space:nowrap;box-shadow:0 3px 8px rgba(168,141,104,.10);margin-bottom:6px}
+.wk-toggle.on{background:#FFE8B8;border-color:#FFD37A;color:#8A5A05}
+.routine-note{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-size:12.5px;font-weight:800;color:#9A8975;flex-wrap:wrap}
+.routine-note .mini-edit{width:30px;height:30px;border-radius:10px;font-size:14px}
+.day-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.day-tabs button{padding:7px 12px;border-radius:999px;background:#F8F2E7;border:2px solid transparent;font-weight:900;font-size:13px;color:#9A8975}
+.day-tabs button.active{background:#fff;border-color:var(--accent);color:#7A5A00;box-shadow:0 4px 10px rgba(255,206,74,.22)}
+.tk-rows{flex-wrap:wrap}
+.tk-week{flex-basis:100%}
+.cal-hit{position:absolute;inset:0}
+
+/* ---------- 일정 추가/수정 모달 ---------- */
+.modal-card.wide{max-width:520px;width:100%;text-align:left;padding:22px 22px 18px;background:linear-gradient(160deg,#FFFDF7,#FFF9EC)}
+.modal-card.wide h2{font-size:22px;letter-spacing:-.6px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ev-form .field{margin-bottom:10px}
+.ev-form .field label{font-size:12px}
+.ev-form .field input,.ev-form .field select,.ev-form .field textarea{padding:10px 12px;border-radius:12px}
+.ev-form .btn-row{display:flex;gap:8px;margin-top:14px}
+.ev-form .btn-row .btn{flex:1;text-align:center}
+.ev-form .btn-row .btn.del{flex:0 0 auto;min-width:76px}
+.ev-hint{font-size:11.5px;font-weight:800;color:#B0A08C;margin-top:-4px;margin-bottom:8px}
+@media (max-width:999px){
+  .cal-wrap{grid-template-columns:1fr}
+  .cal-panel{position:static}
+}
+@media (max-width:640px){
+  .cal-cell{min-height:62px;border-radius:11px;padding:4px 3px}
+  .cal-chip{font-size:9.5px;padding:1px 4px}
+  .cal-head{gap:6px}
+  .cal-add{padding:9px 13px;font-size:13px}
+  .cal-title{min-width:104px;font-size:19px}
+  .cal-nav{width:38px;height:38px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:999px){
   .home-top{grid-template-columns:1fr}
@@ -436,7 +545,7 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 
   .wrap{padding:14px 16px 8px}
   .card{padding:16px 18px;border-radius:22px}
-  .home-top{grid-template-columns:1.22fr .78fr;gap:14px;margin-bottom:14px}
+  .home-top{grid-template-columns:1fr 1.02fr .98fr;gap:10px;margin-bottom:10px}
   .hero-grid{gap:14px;margin-bottom:14px}
   .two-col{gap:14px}
   .clock-card{justify-content:center}
@@ -672,6 +781,72 @@ body.vv-open{overflow:hidden}
   .vv-char{width:calc(var(--w,14) * .9vmin)}
 }
 
+
+/* ---------- 달력 : 넓은 화면에서 한 화면 가득 ---------- */
+@media (min-width:1000px){
+  .cal-wrap{min-height:calc(100vh - 134px);align-items:start}
+  .cal-card{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 134px)}
+  .cal-grid{flex:1;grid-auto-rows:minmax(0,1fr)}
+  .cal-cell{min-height:0}
+}
+@media (min-width:1000px) and (max-width:1200px){
+  .cal-wrap{min-height:calc(100vh - 122px)}
+  .cal-chip{font-size:10px;padding:2px 3px;letter-spacing:-.4px}
+  .cal-ev{padding:8px 10px}
+  .ce-title{font-size:14.5px}
+}
+
+/* ---------- 아이패드 가로(1000~1200px) : 상단 3카드가 한 화면에 들어오게 ---------- */
+@media (min-width:1000px) and (max-width:1200px){
+  .home-top{grid-template-columns:1fr 1.02fr .98fr;gap:10px;margin-bottom:10px}
+  .clock-card{padding:13px 15px}
+  .clock-label{font-size:12.5px}
+  .clock-time{font-size:clamp(44px,5.9vw,62px);letter-spacing:-3px;margin:2px 0 3px}
+  .clock-date{font-size:16px}
+  .clock-greet{margin-top:5px;font-size:12px}
+  .sched-card{padding:12px 13px 10px}
+  .sched-head{margin-bottom:7px}
+  .sched-title{font-size:13.5px}
+  .sched-add{width:28px;height:28px;border-radius:10px;font-size:16px}
+  .sched-row{padding:6px 8px;gap:6px;border-radius:12px}
+  .sched-row .sr-time{font-size:11px}
+  .sched-row .sr-title{font-size:12.5px}
+  .sched-row .sr-who{font-size:9.5px;padding:2px 6px}
+  .sr-tick{width:21px;height:21px;border-width:2px}
+  .sched-tomorrow{padding:6px 9px;font-size:11.5px;margin-top:6px;border-radius:12px}
+  .sched-tomorrow .st-tag{font-size:10px;padding:2px 7px}
+  .sched-empty{font-size:12px;padding:8px 4px}
+  .wx-card{padding:11px 13px}
+  .wx-head{margin-bottom:3px}
+  .wx-title{font-size:12.5px}
+  .wx-retry{padding:5px 9px;font-size:11px}
+  .wx-now{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:0 10px}
+  .wx-now .wx-sub{grid-column:1 / -1;margin-top:3px}
+  .wx-icon{font-size:30px}
+  .wx-temp{font-size:27px}
+  .wx-sub{font-size:11px;line-height:1.45}
+  .wx-hours{margin-top:6px;gap:5px;padding-bottom:0}
+  .wx-hour{min-width:44px;padding:4px 4px;border-radius:11px;font-size:10.5px}
+  .wx-hour b{font-size:13px}
+  .wx-hour .pop{font-size:9px}
+  .wx-hole{font-size:9.5px;margin-top:3px}
+  .hero-grid{gap:12px;margin-bottom:10px}
+  .kid-hero{min-height:168px;padding:13px 16px;gap:6px}
+  .kh-avatar{width:50px;height:50px}
+  .kh-name{font-size:21px}
+  .kh-school{font-size:12.5px}
+  .kh-depart{margin-top:5px;padding:3px 9px;font-size:11.5px}
+  .kh-count{font-size:24px}
+  .kh-countsub{font-size:11px;margin-top:3px}
+  .kh-actions .pill-btn{padding:8px 12px;font-size:12.5px}
+  .wk-toggle{font-size:10.5px;padding:4px 9px;margin-bottom:4px}
+  .two-col .card{padding:14px 16px}
+  .today-kid{padding:10px 12px}
+  .today-grid{gap:10px}
+  .tk-row{padding:6px 8px}
+  .ws-day{padding:5px 2px 4px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.05s !important}
 }
@@ -688,6 +863,7 @@ body.vv-open{overflow:hidden}
       <button class="tab active" data-view="home">🏠 대시보드</button>
       <button class="tab" data-view="first" id="tabFirst">🐣 첫째</button>
       <button class="tab" data-view="second" id="tabSecond">🦕 둘째</button>
+      <button class="tab" data-view="calendar" id="tabCalendar">🗓️ 달력</button>
       <button class="tab" data-view="week">📅 주간 시간표</button>
     </nav>
     <div class="controls">
@@ -707,6 +883,7 @@ body.vv-open{overflow:hidden}
         <div class="clock-date" id="clockDate">날짜를 불러오는 중</div>
         <div class="clock-greet" id="clockGreet">오늘도 신나는 하루 보내자!</div>
       </section>
+      <section class="card sched-card" id="todaySched"></section>
       <section class="card wx-card">
         <div class="wx-head">
           <div class="wx-title">🌤️ 잠실 날씨 <span style="font-weight:700;color:#B9A996">송파구 · 실시간</span></div>
@@ -726,6 +903,7 @@ body.vv-open{overflow:hidden}
 
   <section class="view" id="view-first"><div id="kidFirstRoot"></div></section>
   <section class="view" id="view-second"><div id="kidSecondRoot"></div></section>
+  <section class="view" id="view-calendar"><div id="calRoot"></div></section>
   <section class="view" id="view-week"><div id="weekRoot"></div></section>
 </main>
 
@@ -741,6 +919,7 @@ body.vv-open{overflow:hidden}
     <button class="active" data-tab="info">아이 정보</button>
     <button data-tab="morning">등원 루틴</button>
     <button data-tab="afternoon">하원 후 할 일</button>
+    <button data-tab="weekend">주말 할 일</button>
     <button data-tab="week">주간 시간표</button>
     <button data-tab="backup">저장·백업</button>
   </div>
@@ -757,6 +936,10 @@ body.vv-open{overflow:hidden}
 
 <div class="modal" id="bigModal">
   <div class="modal-card" id="bigModalCard"></div>
+</div>
+
+<div class="modal" id="evModal">
+  <div class="modal-card wide" id="evModalCard"></div>
 </div>
 
 <div class="toast-note" id="toastNote"></div>
@@ -1506,6 +1689,18 @@ const EMOJI_RULES = [
   [['한글'], '🔠'],
   [['정리','장난감'], '🧸'],
   [['놀이','놀기'], '🧩'],
+  [['유치원'], '🏫'],
+  [['학교','등교'], '🏫'],
+  [['치과'], '🦷'],
+  [['병원','의원'], '🏥'],
+  [['나들이','소풍','피크닉'], '🌳'],
+  [['생일','파티'], '🎂'],
+  [['여행','비행기'], '✈️'],
+  [['수영'], '🏊'],
+  [['발레'], '🩰'],
+  [['크리스마스','산타'], '🎄'],
+  [['할머니','할아버지','외가','친가'], '👵'],
+  [['주말','숙제'], '📒'],
   [['준비'], '✅']
 ];
 function autoEmoji(label){
@@ -1519,6 +1714,52 @@ function mkItem(label, emoji){
   return { id: uid(), label: label, emoji: emoji || autoEmoji(label) };
 }
 function mkWeek(list){ return list.map(l => mkItem(l)); }
+/* 저장값·불러오기값을 안전한 아이템 모양으로 (없는 필드만 기본값으로 채움) */
+function sanitizeItem(it, fallback){
+  if (typeof it === 'string') return mkItem(it);
+  if (!it || typeof it !== 'object') return mkItem(fallback || '할 일');
+  const label = String(it.label || fallback || '할 일');
+  return { id: it.id ? String(it.id) : uid(), label: label, emoji: it.emoji || autoEmoji(label) };
+}
+/* 주말 '해야 할 일' 기본 체크리스트 */
+function defaultWeekend(kid){
+  const list = kid === 'first'
+    ? ['주말 숙제','책 읽기','정리정돈','가족 나들이 준비']
+    : ['주말 숙제','동화책 읽기','정리정돈','그림 그리기'];
+  return list.map(l => mkItem(l));
+}
+/* 처음 한 번 넣어 두는 예시 일정 — 달력에서 언제든 고치거나 지울 수 있어요 */
+function defaultEvents(){
+  return [
+    { id: 'ev_taekwondo', title: '태권도', repeat: 'weekly', dow: 2, date: '', start: '16:30', end: '17:10', who: 'first', place: '', memo: '' },
+    { id: 'ev_piano', title: '피아노', repeat: 'weekly', dow: 3, date: '', start: '17:00', end: '17:40', who: 'first', place: '', memo: '' },
+    { id: 'ev_littlefox', title: '리틀팍스', repeat: 'weekly', dow: 1, date: '', start: '16:00', end: '16:30', who: 'second', place: '', memo: '' },
+    { id: 'ev_family_out', title: '가족 나들이', repeat: 'weekly', dow: 6, date: '', start: '10:00', end: '12:00', who: 'family', place: '', memo: '' }
+  ];
+}
+function normalizeEvent(ev){
+  if (!ev || typeof ev !== 'object') return null;
+  const rep = ['none', 'weekly', 'weekdays', 'daily'].indexOf(ev.repeat) >= 0 ? ev.repeat : (ev.date ? 'none' : 'weekly');
+  const o = {
+    id: ev.id ? String(ev.id) : uid(),
+    title: String(ev.title || '일정').slice(0, 30),
+    repeat: rep,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')) ? String(ev.date) : '',
+    dow: (ev.dow != null && !isNaN(parseInt(ev.dow, 10))) ? Math.max(0, Math.min(6, parseInt(ev.dow, 10))) : null,
+    start: /^\d{1,2}:\d{2}$/.test(String(ev.start || '')) ? String(ev.start) : '09:00',
+    end: /^\d{1,2}:\d{2}$/.test(String(ev.end || '')) ? String(ev.end) : '',
+    who: ['first', 'second', 'family'].indexOf(ev.who) >= 0 ? ev.who : 'family',
+    place: String(ev.place || '').slice(0, 30),
+    memo: String(ev.memo || '').slice(0, 80),
+    emoji: String(ev.emoji || '')
+  };
+  if (rep === 'weekly' && o.dow == null) {
+    const d = o.date ? new Date(o.date + 'T00:00:00') : new Date();
+    o.dow = isNaN(d.getTime()) ? new Date().getDay() : d.getDay();
+  }
+  if (rep === 'none' && !o.date) o.date = dateKey();
+  return o;
+}
 
 function defaultState(){
   return {
@@ -1538,7 +1779,9 @@ function defaultState(){
           mkWeek(['독서록','태권도']),
           mkWeek(['가족 나들이']),
           mkWeek(['자유 놀이'])
-        ]
+        ],
+        dayRoutines: {},
+        weekend: defaultWeekend('first')
       },
       second: {
         name: '채여니', theme: 'dino', school: '유치원',
@@ -1553,10 +1796,14 @@ function defaultState(){
           mkWeek(['리틀팍스']),
           mkWeek(['가족 나들이']),
           mkWeek(['자유 놀이'])
-        ]
+        ],
+        dayRoutines: {},
+        weekend: defaultWeekend('second')
       }
     },
     days: {},
+    events: defaultEvents(),
+    eventDone: {},
     stickers: { first: {}, second: {} },
     growth: {
       first:  { line: 'pikachu', stage: 1, exp: 0, village: {}, total: 0 },
@@ -1585,8 +1832,23 @@ function normalize(s){
     if (!Array.isArray(k.week) || k.week.length !== 7) k.week = dk.week;
     k.week = k.week.map((day, i) => {
       if (!Array.isArray(day)) return dk.week[i];
-      return day.map(it => typeof it === 'string' ? mkItem(it) : { id: it && it.id ? String(it.id) : uid(), label: String((it && it.label) || '일정'), emoji: (it && it.emoji) || autoEmoji((it && it.label) || '') });
+      return day.map(it => sanitizeItem(it, '일정'));
     });
+    /* 요일별(월~금) 루틴 : 있는 요일만 저장, 없는 요일은 공통 루틴을 그대로 써요 */
+    const dr = (k.dayRoutines && typeof k.dayRoutines === 'object') ? k.dayRoutines : {};
+    const cleanDr = {};
+    for (let d = 0; d < 5; d++) {
+      const slot = dr[d] || dr[String(d)];
+      if (!slot || typeof slot !== 'object') continue;
+      const out = {};
+      ['morning', 'afternoon'].forEach(m => {
+        if (Array.isArray(slot[m])) out[m] = slot[m].map(it => sanitizeItem(it, '할 일'));
+      });
+      if (Object.keys(out).length) cleanDr[String(d)] = out;
+    }
+    k.dayRoutines = cleanDr;
+    if (!Array.isArray(k.weekend)) k.weekend = defaultWeekend(kid);
+    k.weekend = k.weekend.map(it => sanitizeItem(it, '주말 할 일'));
     s.kids[kid] = k;
   });
   if (!s.days || typeof s.days !== 'object') s.days = {};
@@ -1610,12 +1872,17 @@ function normalize(s){
     s.growth[kid] = g;
   });
   if (!s.weather || typeof s.weather !== 'object') s.weather = null;
+  /* 가족 일정(달력) : 필드가 없던 예전 저장값에는 예시 일정을 한 번만 넣어요 */
+  if (!Array.isArray(s.events)) s.events = defaultEvents();
+  s.events = s.events.map(normalizeEvent).filter(Boolean);
+  if (!s.eventDone || typeof s.eventDone !== 'object') s.eventDone = {};
   return s;
 }
 
 let S = load();
 let activeMode = { first: null, second: null };
 let settingsTab = 'info';
+let setDay = -1;
 let settingsOpen = false;
 
 /* 예전 버전(v1) 저장값이 있으면 기록·체크는 그대로 살리고,
@@ -1665,6 +1932,11 @@ function pruneDays(){
   });
   const rest = Object.keys(S.days).filter(k => k !== today).sort().reverse();
   rest.slice(keep).forEach(k => { delete S.days[k]; });
+  const cut = new Date(); cut.setDate(cut.getDate() - keep);
+  const cutKey = dateKey(cut);
+  Object.keys(S.eventDone || {}).forEach(k => {
+    if (!S.settings.keepHistory || k < cutKey) delete S.eventDone[k];
+  });
 }
 
 function dayRec(key){
@@ -1675,21 +1947,63 @@ function dayRec(key){
     if (!r[kid] || typeof r[kid] !== 'object') r[kid] = { morning: [], afternoon: [], awarded: {} };
     if (!Array.isArray(r[kid].morning)) r[kid].morning = [];
     if (!Array.isArray(r[kid].afternoon)) r[kid].afternoon = [];
+    if (!Array.isArray(r[kid].weekend)) r[kid].weekend = [];
     if (!r[kid].awarded || typeof r[kid].awarded !== 'object') r[kid].awarded = {};
   });
   return r;
 }
 function kidRec(kid, key){ return dayRec(key)[kid]; }
+const DOW_SUN = ['일', '월', '화', '수', '목', '금', '토'];
+function isWeekendDate(d){ const g = (d || new Date()).getDay(); return g === 0 || g === 6; }
+function weekdayIdxOf(d){ return monIdx(d || new Date()); }          // 0 = 월
+/* 그 날짜에 실제로 쓰는 루틴 : 요일별 설정이 있으면 그걸, 없으면 공통 루틴 */
+function daySlot(kid, day){
+  const dr = S.kids[kid].dayRoutines || {};
+  return dr[String(day)] || null;
+}
+function listOf(kid, mode, date){
+  const d = date || new Date();
+  const wi = weekdayIdxOf(d);
+  if (wi < 5) {
+    const slot = daySlot(kid, wi);
+    if (slot && Array.isArray(slot[mode])) return slot[mode];
+  }
+  return S.kids[kid][mode];
+}
+function ensureDaySlot(kid, day){
+  const k = S.kids[kid];
+  if (!k.dayRoutines || typeof k.dayRoutines !== 'object') k.dayRoutines = {};
+  if (!k.dayRoutines[String(day)]) k.dayRoutines[String(day)] = {};
+  return k.dayRoutines[String(day)];
+}
+/* 요일별로 처음 고칠 때 공통 루틴을 그대로 복사해서 따로 저장해요 (id는 유지) */
+function ensureDayList(kid, mode, day){
+  const slot = ensureDaySlot(kid, day);
+  if (!Array.isArray(slot[mode])) slot[mode] = S.kids[kid][mode].map(it => ({ id: it.id, label: it.label, emoji: it.emoji }));
+  return slot[mode];
+}
+function listForMode(kid, mode, date){
+  return mode === 'weekend' ? S.kids[kid].weekend : listOf(kid, mode, date);
+}
 function modeFor(kid){
   if (activeMode[kid]) return activeMode[kid];
+  if (isWeekendDate()) return 'weekend';                 // 토·일은 자동으로 주말 모드
   const k = S.kids[kid];
   return (new Date()) >= timeOn(new Date(), k.home) ? 'afternoon' : 'morning';
 }
 function listDone(kid, mode){
-  const ids = S.kids[kid][mode].map(it => it.id);
+  const ids = listForMode(kid, mode).map(it => it.id);
   return kidRec(kid)[mode].filter(id => ids.indexOf(id) >= 0);
 }
 function countDone(kid, mode){ return listDone(kid, mode).length; }
+/* 진행률 : 주말 모드면 주말 체크리스트 기준 */
+function progressOf(kid){
+  if (modeFor(kid) === 'weekend') {
+    const list = S.kids[kid].weekend;
+    return list.length ? Math.round(countDone(kid, 'weekend') / list.length * 100) : 0;
+  }
+  return dayProgress(kid);
+}
 
 /* =========================================================
    2-B. 성장 · 진화 · 랜덤 뽑기 (포켓몬 / 공룡)
@@ -2196,6 +2510,12 @@ function dayProgress(kid){
 }
 function countInfo(kid){
   const k = S.kids[kid];
+  if (modeFor(kid) === 'weekend') {
+    const t = k.weekend.length, d = countDone(kid, 'weekend');
+    if (!t) return { big: '–', sub: '주말 할 일' };
+    if (d >= t) return { big: '끝!', sub: '주말 할 일 완료 🎉' };
+    return { big: d + '<small>/</small>' + t, sub: '주말 할 일' };
+  }
   const now = new Date();
   const dep = timeOn(now, k.depart), home = timeOn(now, k.home);
   const mi = (dep - now) / 60000;
@@ -2222,6 +2542,12 @@ function countHTML(kid){
 }
 function departMsg(kid){
   const k = S.kids[kid];
+  if (modeFor(kid) === 'weekend') {
+    const t = k.weekend.length, d = countDone(kid, 'weekend');
+    if (!t) return '주말 할 일을 추가해 보세요 ✏️';
+    if (d >= t) return '주말 할 일 모두 끝! 정말 잘했어요 🎉';
+    return '주말 할 일 <b>' + (t - d) + '개</b> 남았어요 · 천천히 해도 돼요';
+  }
   const now = new Date();
   const prep = timeOn(now, k.prepStart), dep = timeOn(now, k.depart), home = timeOn(now, k.home);
   if (now < prep) return '아직 준비 시간 전이에요 · ' + k.prepStart + '에 시작해요';
@@ -2243,34 +2569,40 @@ function greeting(){
    ========================================================= */
 function heroHTML(kid){
   const k = S.kids[kid];
-  const pct = dayProgress(kid);
-  const dm = countDone(kid, 'morning'), dt = S.kids[kid].morning.length;
-  const am = countDone(kid, 'afternoon'), at = S.kids[kid].afternoon.length;
+  const weekend = modeFor(kid) === 'weekend';
+  const pct = weekend ? progressOf(kid) : dayProgress(kid);
+  const dm = countDone(kid, 'morning'), dt = listOf(kid, 'morning').length;
+  const am = countDone(kid, 'afternoon'), at = listOf(kid, 'afternoon').length;
+  const wm = countDone(kid, 'weekend'), wt = k.weekend.length;
+  const dayTitle = isWeekendDate() ? '주말' : (DOW_SUN[(new Date()).getDay()] + '요일');
   return `<article class="kid-hero ${kid}">
     <div class="kh-top">
       <div class="kh-avatar">${avatarFor(kid)}</div>
       <div>
         <div class="kh-name">${esc(k.name)} <span style="font-size:12.5px;color:#A99A87;font-weight:800">${kid === 'first' ? '포켓몬 편' : '공룡 편'}</span></div>
-        <div class="kh-school">${esc(k.school)} · ${k.prepStart} 준비 시작</div>
-        <div class="kh-depart"><span class="kh-depart-ic">🏫</span><b>${k.depart}</b> 출발</div>
+        <div class="kh-school">${esc(k.school)}${weekend ? '' : ' · ' + k.prepStart + ' 준비 시작'}</div>
+        <div class="kh-depart"><span class="kh-depart-ic">${weekend ? '🎈' : '🏫'}</span>${weekend ? '주말 할 일 모드' : '<b>' + k.depart + '</b> 출발'}</div>
       </div>
       <div class="kh-time">
+        <button class="wk-toggle ${weekend ? 'on' : ''}" data-act="wkToggle" data-kid="${kid}" title="평일 루틴 ↔ 주말 할 일 모드">${weekend ? '🏖 주말 할 일 모드' : '🏫 평일 루틴'}</button>
         <div class="kh-count" data-live="countdown" data-kid="${kid}">${countHTML(kid)}</div>
       </div>
     </div>
     <div class="kh-bar">
-      <div class="track-label"><span>${k.prepStart} 시작</span><span>${k.depart} 출발 🏫</span></div>
+      <div class="track-label"><span>${weekend ? '주말 할 일' : k.prepStart + ' 시작'}</span><span>${weekend ? wm + '/' + wt + ' 완료' : k.depart + ' 출발 🏫'}</span></div>
       <div class="bar-row">
         <div class="track">
           <div class="track-fill ${kid === 'second' ? 'green' : ''}" data-live="fill" data-kid="${kid}" style="width:${pct}%"></div>
           <div class="walker" data-live="walker" data-kid="${kid}" style="left:${Math.max(2, Math.min(94, pct))}%">${avatarFor(kid)}</div>
         </div>
-        <div class="track-school">🏫</div>
+        <div class="track-school">${weekend ? '🎈' : '🏫'}</div>
       </div>
     </div>
     <div class="kh-actions">
-      <button class="pill-btn solid" data-act="go" data-kid="${kid}" data-mode="morning">등원 준비 ${dm}/${dt}</button>
-      <button class="pill-btn" data-act="go" data-kid="${kid}" data-mode="afternoon">하원 후 할 일 ${am}/${at}</button>
+      ${weekend
+        ? `<button class="pill-btn solid" data-act="go" data-kid="${kid}" data-mode="weekend">🎈 주말 할 일 ${wm}/${wt}</button>`
+        : `<button class="pill-btn solid" data-act="go" data-kid="${kid}" data-mode="morning">등원 준비 ${dm}/${dt}</button>
+           <button class="pill-btn" data-act="go" data-kid="${kid}" data-mode="afternoon">하원 후 할 일 ${am}/${at}</button>`}
       <button class="pill-btn" data-act="village" data-kid="${kid}">🌳 마을 구경</button>
     </div>
   </article>`;
@@ -2278,13 +2610,19 @@ function heroHTML(kid){
 
 function todayCardHTML(kid){
   const k = S.kids[kid];
-  const dm = countDone(kid, 'morning'), dt = k.morning.length;
-  const am = countDone(kid, 'afternoon'), at = k.afternoon.length;
+  const dm = countDone(kid, 'morning'), dt = listOf(kid, 'morning').length;
+  const am = countDone(kid, 'afternoon'), at = listOf(kid, 'afternoon').length;
+  const wm = countDone(kid, 'weekend'), wt = k.weekend.length;
   const pm = dt ? Math.round(dm / dt * 100) : 0;
   const pa = at ? Math.round(am / at * 100) : 0;
+  const pw = wt ? Math.round(wm / wt * 100) : 0;
   return `<div class="today-kid ${kid}">
     <div class="tk-head"><span class="mini">${avatarFor(kid)}</span> ${esc(k.name)}</div>
     <div class="tk-rows">
+      ${modeFor(kid) === 'weekend' ? `<div class="tk-row tk-week">
+        <div class="ring ${kid === 'second' ? 'green' : ''}" style="--p:${pw}"><span>${pw}%</span></div>
+        <div><span class="lbl">주말 할 일</span><span class="val">${wm}/${wt}</span></div>
+      </div>` : ''}
       <div class="tk-row">
         <div class="ring" style="--p:${pm}"><span>${pm}%</span></div>
         <div><span class="lbl">등원 준비</span><span class="val">${dm}/${dt}</span></div>
@@ -2303,7 +2641,7 @@ function weekStripHTML(){
   return `<div class="week-strip">${dates.map((d, i) => {
     const key = dateKey(d);
     const rec = S.days[key];
-    const fTotal = S.kids.first.morning.length, sTotal = S.kids.second.morning.length;
+    const fTotal = listOf('first', 'morning', d).length, sTotal = listOf('second', 'morning', d).length;
     const f = rec && rec.first ? rec.first.morning.length : 0;
     const s = rec && rec.second ? rec.second.morning.length : 0;
     return `<div class="ws-day ${key === today ? 'today' : ''}">
@@ -2330,7 +2668,45 @@ function taskHTML(kid, mode, item, i, done){
   </button>`;
 }
 
+function todaySchedHTML(){
+  const now = new Date();
+  const today = dateKey(now);
+  const rows = eventsOn(now).map(ev => ({
+    ev: ev,
+    done: isEvDone(ev.id, now),
+    ended: now > evEndTime(ev, now),
+    st: evStartMin(ev)
+  }));
+  const upcoming = rows.filter(r => !r.done && !r.ended);
+  const past = rows.filter(r => r.done || r.ended).sort((a, b) => b.st - a.st);
+  const show = upcoming.concat(past).slice(0, 3);
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tFirst = eventsOn(tomorrow)[0];
+  const tLabel = tFirst
+    ? `<span class="st-tag">내일</span><span class="st-title">${esc(tFirst.start)} ${evEmoji(tFirst)} ${esc(tFirst.title)}</span>`
+    : `<span class="st-tag">내일</span><span class="st-title" style="color:#93B4C7">일정 없음</span>`;
+  return `<div class="sched-head">
+      <div class="sched-title">📌 오늘 일정${rows.length ? `<span class="sched-num">${rows.length}</span>` : ''}</div>
+      <button class="sched-add" data-act="evAdd" data-date="${today}" aria-label="일정 추가" title="일정 추가">＋</button>
+    </div>
+    <div class="sched-list">${show.length ? show.map(schedRowHTML).join('')
+      : `<div class="sched-empty"><span class="se-ic">🗓️</span>오늘은 등록된 일정이 없어요<br><span style="font-size:11.5px;color:#BCC9D3">＋ 를 눌러 일정을 넣어 보세요</span></div>`}</div>
+    <button class="sched-tomorrow" data-act="calTomorrow" title="달력에서 내일 보기">${tLabel}<span style="margin-left:auto">›</span></button>`;
+}
+function schedRowHTML(r){
+  const ev = r.ev;
+  return `<button class="sched-row ${r.done ? 'done' : (r.ended ? 'past' : '')}" data-act="evToggle" data-id="${esc(ev.id)}" data-date="${dateKey()}" aria-pressed="${r.done ? 'true' : 'false'}">
+    <span class="sr-time">${esc(ev.start)}</span>
+    <span class="sr-ic">${evEmoji(ev)}</span>
+    <span class="sr-title">${esc(ev.title)}</span>
+    <span class="sr-who ${ev.who}">${esc(whoName(ev.who))}</span>
+    <span class="sr-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 6.8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>`;
+}
+
 function renderHome(){
+  const sc = $('#todaySched');
+  if (sc) sc.innerHTML = todaySchedHTML();
   $('#heroGrid').innerHTML = KIDS.map(heroHTML).join('');
   $('#progressPanel').innerHTML = `<div class="section-title"><span class="dot"></span>오늘의 진행률</div>
     <div class="today-grid">${KIDS.map(todayCardHTML).join('')}</div>`;
@@ -2344,13 +2720,22 @@ function renderKid(kid){
   if (!root) return;
   const k = S.kids[kid];
   const mode = modeFor(kid);
-  const list = k[mode];
+  const weekend = mode === 'weekend';
+  const list = listForMode(kid, mode);
   const doneIds = listDone(kid, mode);
   const doneCount = list.length ? list.filter(it => doneIds.indexOf(it.id) >= 0).length : 0;
   const pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
-  const pctDay = dayProgress(kid);
-  const dm = countDone(kid, 'morning'), dt = k.morning.length;
-  const am = countDone(kid, 'afternoon'), at = k.afternoon.length;
+  const pctDay = weekend ? progressOf(kid) : dayProgress(kid);
+  const dm = countDone(kid, 'morning'), dt = listOf(kid, 'morning').length;
+  const am = countDone(kid, 'afternoon'), at = listOf(kid, 'afternoon').length;
+  const wm = countDone(kid, 'weekend'), wt = k.weekend.length;
+  const wdIdx = weekdayIdxOf(new Date());
+  const dayName = DOW_SUN[(new Date()).getDay()] + '요일';
+  const customDay = (!weekend && wdIdx < 5 && daySlot(kid, wdIdx) && Array.isArray(daySlot(kid, wdIdx)[mode]));
+  const modeLabel = weekend ? '주말 할 일' : (mode === 'morning' ? '등원 준비' : '하원 후 할 일');
+  const routineTip = weekend
+    ? (isWeekendDate() ? '오늘은 주말이에요 · 주말 할 일 체크리스트로 바뀌었어요' : '주말 할 일 모드로 보고 있어요')
+    : dayName + ' 루틴' + (customDay ? ' · 이 요일만 따로 설정됨' : '');
 
   root.innerHTML = `
     <div class="kid-page-head ${kid}">
@@ -2372,14 +2757,14 @@ function renderKid(kid){
 
       <div class="card kid-depart">
         <div class="track-label" style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#A4927C;margin-bottom:7px">
-          <span>${k.prepStart} 시작</span><span>${k.depart} 출발 🏫</span>
+          <span>${weekend ? '주말 할 일' : k.prepStart + ' 시작'}</span><span>${weekend ? wm + '/' + wt + ' 완료' : k.depart + ' 출발 🏫'}</span>
         </div>
         <div class="bar-row">
           <div class="track">
             <div class="track-fill ${kid === 'second' ? 'green' : ''}" data-live="fill" data-kid="${kid}" style="width:${pctDay}%"></div>
             <div class="walker" data-live="walker" data-kid="${kid}" style="left:${Math.max(2, Math.min(94, pctDay))}%">${avatarFor(kid)}</div>
           </div>
-          <div class="track-school">🏫</div>
+          <div class="track-school">${weekend ? '🎈' : '🏫'}</div>
         </div>
         <div class="depart-msg" data-live="departmsg" data-kid="${kid}">${departMsg(kid)}</div>
       </div>
@@ -2388,6 +2773,12 @@ function renderKid(kid){
     <div class="mode-switch">
       <button class="mode-btn ${mode === 'morning' ? 'active' : ''}" data-act="mode" data-kid="${kid}" data-mode="morning">🌅 등원 준비 <span class="mb-count">${dm}/${dt}</span></button>
       <button class="mode-btn ${mode === 'afternoon' ? 'active' : ''}" data-act="mode" data-kid="${kid}" data-mode="afternoon">🌙 하원 후 할 일 <span class="mb-count">${am}/${at}</span></button>
+      <button class="mode-btn ${weekend ? 'active' : ''}" data-act="mode" data-kid="${kid}" data-mode="weekend">🎒 주말 할 일 <span class="mb-count">${wm}/${wt}</span></button>
+    </div>
+
+    <div class="routine-note">
+      <span>${routineTip}</span>
+      <button class="mini-edit" data-act="editRoutine" data-kid="${kid}" data-mode="${weekend ? 'weekend' : mode}" title="이 루틴 편집" aria-label="루틴 편집">✏️</button>
     </div>
 
     ${mode === 'morning' && dt > 0 && dm === dt && at > 0 && am < at ? `<div class="next-step">
@@ -2396,7 +2787,7 @@ function renderKid(kid){
     </div>` : ''}
 
     <div class="mini-progress">
-      <span class="mp-label">${mode === 'morning' ? '등원 준비' : '하원 후 할 일'}</span>
+      <span class="mp-label">${modeLabel}</span>
       <div class="track"><div class="track-fill ${kid === 'second' ? 'green' : ''}" style="width:${pct}%"></div></div>
       <span class="mp-count">${doneCount}/${list.length}</span>
     </div>
@@ -2405,8 +2796,8 @@ function renderKid(kid){
       : `<div class="card" style="text-align:center;padding:34px 20px;margin-bottom:18px">
            <div style="font-size:44px;margin-bottom:8px">📝</div>
            <div style="font-size:18px;font-weight:900;margin-bottom:6px">아직 할 일이 없어요</div>
-           <div style="font-size:14px;font-weight:700;color:#9A8975;margin-bottom:14px">설정에서 ${mode === 'morning' ? '등원 루틴' : '하원 후 할 일'}을 추가해 주세요.</div>
-           <button class="btn solid" data-act="rename" data-kid="${kid}">설정 열기</button>
+           <div style="font-size:14px;font-weight:700;color:#9A8975;margin-bottom:14px">설정에서 ${modeLabel} 항목을 추가해 주세요.</div>
+           <button class="btn solid" data-act="editRoutine" data-kid="${kid}" data-mode="${weekend ? 'weekend' : mode}">설정 열기</button>
          </div>`}
 
     <div class="kid-lower">
@@ -2457,8 +2848,255 @@ function renderWeek(){
     </div>`;
 }
 
+/* =========================================================
+   3-C. 가족 일정 (달력)
+   ========================================================= */
+let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let calSel = dateKey();
+let evEditing = null;
+
+function evEmoji(ev){ return ev.emoji || autoEmoji(ev.title); }
+function whoName(who){ return who === 'first' ? S.kids.first.name : who === 'second' ? S.kids.second.name : '가족'; }
+function evStartMin(ev){
+  const p = String(ev.start || '09:00').split(':');
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+}
+function evEndMin(ev){
+  const s = evStartMin(ev);
+  if (/\d{1,2}:\d{2}/.test(String(ev.end || ''))) {
+    const p = String(ev.end).split(':');
+    const e = (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+    return e > s ? e : s + 60;
+  }
+  return s + 60;
+}
+function evEndTime(ev, date){
+  const m = evEndMin(ev);
+  return timeOn(date, pad(Math.floor(m / 60)) + ':' + pad(m % 60));
+}
+function eventsOn(date){
+  const d = date || new Date();
+  const key = dateKey(d), g = d.getDay();
+  return (S.events || []).filter(ev => {
+    if (ev.repeat === 'none') return ev.date === key;
+    if (ev.repeat === 'weekly') return ev.dow === g;
+    if (ev.repeat === 'weekdays') return g >= 1 && g <= 5;
+    if (ev.repeat === 'daily') return true;
+    return false;
+  }).sort((a, b) => evStartMin(a) - evStartMin(b) || String(a.title).localeCompare(String(b.title)));
+}
+function evDayKey(date){
+  return (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) ? date : dateKey(date);
+}
+function isEvDone(id, date){
+  const m = S.eventDone[evDayKey(date)];
+  return !!(m && m[id]);
+}
+function toggleEvDone(id, date){
+  const k = evDayKey(date);
+  if (!S.eventDone[k]) S.eventDone[k] = {};
+  if (S.eventDone[k][id]) delete S.eventDone[k][id];
+  else S.eventDone[k][id] = true;
+  save();
+  renderHome();
+  renderCalendar();
+  if (S.eventDone[k] && S.eventDone[k][id]) { sfxCheck(); } else { sfxUncheck(); }
+}
+
+function renderCalendar(){
+  const root = $('#calRoot');
+  if (!root) return;
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const startDow = new Date(y, m, 1).getDay();
+  const todayK = dateKey();
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(y, m, 1 - startDow + i);
+    const key = dateKey(d);
+    const evs = eventsOn(d);
+    const dow = d.getDay();
+    const cls = ['cal-cell'];
+    if (d.getMonth() !== m) cls.push('out');
+    if (dow === 0) cls.push('sun');
+    if (dow === 6) cls.push('sat');
+    if (key === todayK) cls.push('today');
+    if (key === calSel) cls.push('sel');
+    cells += `<button class="${cls.join(' ')}" data-act="calPick" data-date="${key}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일">
+      <span class="cc-num">${d.getDate()}</span>
+      ${evs.slice(0, 2).map(ev => `<span class="cal-chip ${ev.who}" title="${esc(ev.start + ' ' + ev.title)}">${evEmoji(ev)} ${esc(ev.title)}</span>`).join('')}
+      ${evs.length > 2 ? `<span class="cal-more">+${evs.length - 2}</span>` : ''}
+    </button>`;
+  }
+  const selD = new Date(calSel + 'T00:00:00');
+  const selEvs = eventsOn(selD);
+  let monthCount = 0;
+  const dim = new Date(y, m + 1, 0).getDate();
+  for (let dd = 1; dd <= dim; dd++) monthCount += eventsOn(new Date(y, m, dd)).length;
+  const selTitle = (selD.getMonth() + 1) + '월 ' + selD.getDate() + '일 ' + DOW_SUN[selD.getDay()] + '요일';
+  root.innerHTML = `<div class="cal-wrap">
+    <section class="card cal-card">
+      <div class="cal-head">
+        <button class="cal-nav" data-act="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-title">${y}년 ${m + 1}월</div>
+        <button class="cal-today-btn" data-act="calToday">오늘</button>
+        <button class="cal-nav" data-act="calNext" aria-label="다음 달">›</button>
+        <button class="cal-add" data-act="evAdd" data-date="${calSel}">＋ 일정 추가</button>
+      </div>
+      <div class="cal-dow">${DOW_SUN.map((d, i) => `<span class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</span>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-foot">날짜를 누르면 그날 일정이 오른쪽에 나와요. 반복 일정은 요일마다 자동으로 표시돼요.</div>
+    </section>
+    <section class="card cal-panel">
+      <div class="cal-panel-head"><span>📅</span><span>${selTitle}</span>
+        <button class="cph-add" data-act="evAdd" data-date="${calSel}" aria-label="이 날에 일정 추가" title="일정 추가">＋</button>
+      </div>
+      ${selEvs.length ? selEvs.map(evCardHTML).join('') : `<div class="cal-empty"><span class="ce-ic">🌤️</span>이 날은 등록된 일정이 없어요<br><span style="font-size:12px">＋ 로 일정을 추가해 보세요</span></div>`}
+      ${selEvs.length ? `<div class="cal-foot">일정을 누르면 고치거나 지울 수 있어요.</div>` : ''}
+      <div class="cal-sum">이번 달 일정 <b>${monthCount}</b>개 · 반복 일정 포함</div>
+    </section>
+  </div>`;
+}
+
+function evCardHTML(ev){
+  const memo = ev.memo ? `<div class="ce-memo">${esc(ev.memo)}</div>` : '';
+  const place = ev.place ? ' · ' + ev.place : '';
+  return `<button class="cal-ev ${ev.who}" data-act="evEdit" data-id="${esc(ev.id)}">
+    <span class="ce-time">${esc(ev.start)}${ev.end ? '<br>~' + esc(ev.end) : ''}</span>
+    <span class="ce-ic">${evEmoji(ev)}</span>
+    <span class="ce-body">
+      <span class="ce-title">${esc(ev.title)} <span class="sr-who ${ev.who}">${esc(whoName(ev.who))}</span></span>
+      <span class="ce-sub">${esc(ev.repeat === 'weekly' ? '매주 ' + DOW_SUN[ev.dow] + '요일' : ev.repeat === 'weekdays' ? '평일마다' : ev.repeat === 'daily' ? '매일' : '이 날만')}${esc(place)}</span>
+      ${memo}
+    </span>
+  </button>`;
+}
+
+function openEventModal(id, dateStr){
+  evEditing = id || null;
+  const ev = id ? (S.events || []).filter(e => e.id === id)[0] : null;
+  let base = dateStr || calSel || dateKey();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(base))) base = dateKey();
+  const bd = new Date(base + 'T00:00:00');
+  const bDow = isNaN(new Date(base + 'T00:00:00').getTime()) ? new Date().getDay() : bd.getDay();
+  const cur = ev || { title: '', repeat: 'none', date: base, dow: bDow, start: '16:00', end: '17:00', who: 'first', place: '', memo: '' };
+  const card = $('#evModalCard');
+  if (!card) return;
+  card.innerHTML = `<h2>${ev ? '✏️ 일정 수정' : '📅 일정 추가'}</h2>
+    <div class="ev-form">
+      <div class="field"><label>일정 이름</label>
+        <input id="evTitle" maxlength="24" placeholder="예: 태권도, 치과 검진" value="${esc(cur.title)}"></div>
+      <div class="field-row">
+        <div class="field"><label>반복</label>
+          <select id="evRepeat">
+            <option value="none"${cur.repeat === 'none' ? ' selected' : ''}>이 날만</option>
+            <option value="weekly"${cur.repeat === 'weekly' ? ' selected' : ''}>매주 같은 요일</option>
+            <option value="weekdays"${cur.repeat === 'weekdays' ? ' selected' : ''}>평일마다 (월~금)</option>
+          </select></div>
+        <div class="field"><label>대상</label>
+          <select id="evWho">
+            <option value="first"${cur.who === 'first' ? ' selected' : ''}>${esc(S.kids.first.name)}</option>
+            <option value="second"${cur.who === 'second' ? ' selected' : ''}>${esc(S.kids.second.name)}</option>
+            <option value="family"${cur.who === 'family' ? ' selected' : ''}>가족</option>
+          </select></div>
+      </div>
+      <div class="field-row">
+        <div class="field" id="evDateField"><label>날짜</label>
+          <input type="date" id="evDate" value="${esc(cur.repeat === 'none' ? (cur.date || base) : base)}"></div>
+        <div class="field" id="evDowField"><label>요일</label>
+          <select id="evDow">${DOW_SUN.map((d, i) => `<option value="${i}"${(cur.dow != null ? cur.dow : bDow) === i ? ' selected' : ''}>${d}요일</option>`).join('')}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>시작 시간</label><input type="time" id="evStart" value="${esc(cur.start)}"></div>
+        <div class="field"><label>끝나는 시간</label><input type="time" id="evEnd" value="${esc(cur.end || '')}"></div>
+      </div>
+      <div class="field"><label>장소 (선택)</label><input id="evPlace" maxlength="24" placeholder="예: 무궁화 태권도장" value="${esc(cur.place || '')}"></div>
+      <div class="field"><label>메모 (선택)</label><input id="evMemo" maxlength="60" placeholder="예: 도복 챙기기" value="${esc(cur.memo || '')}"></div>
+      <div class="ev-hint" id="evRepHint"></div>
+      <div class="btn-row">
+        ${ev ? `<button class="btn del danger" data-act="evDelete">삭제</button>` : ''}
+        <button class="btn" data-act="evClose">취소</button>
+        <button class="btn solid" data-act="evSave">저장</button>
+      </div>
+    </div>`;
+  const dateField = $('#evDateField'), dowField = $('#evDowField');
+  if (dateField) dateField.style.display = cur.repeat === 'none' ? '' : 'none';
+  if (dowField) dowField.style.display = cur.repeat === 'weekly' ? '' : 'none';
+  evRepHintText(cur.repeat);
+  const modal = $('#evModal');
+  if (modal) modal.classList.add('show');
+  const ti = $('#evTitle');
+  if (ti) setTimeout(function(){ try { ti.focus(); } catch (e) {} }, 60);
+}
+function evRepHintText(rep){
+  const hint = $('#evRepHint');
+  if (!hint) return;
+  hint.textContent = rep === 'weekdays' ? '월~금요일마다 반복돼요.' : rep === 'weekly' ? '매주 같은 요일에 반복돼요.' : '이 날짜에만 표시돼요.';
+}
+function closeEventModal(){
+  const m = $('#evModal');
+  if (m) m.classList.remove('show');
+  evEditing = null;
+}
+function saveEventForm(){
+  const g = id => { const el = $('#' + id); return el ? el.value : ''; };
+  const title = String(g('evTitle') || '').trim();
+  if (!title) { showToast('일정 이름을 적어 주세요 ✏️'); const t = $('#evTitle'); if (t) t.focus(); return; }
+  const rep = g('evRepeat') || 'none';
+  const obj = {
+    id: evEditing || uid(),
+    title: title,
+    repeat: rep,
+    date: rep === 'none' ? (g('evDate') || dateKey()) : '',
+    dow: rep === 'weekly' ? parseInt(g('evDow'), 10) : null,
+    start: g('evStart') || '09:00',
+    end: g('evEnd') || '',
+    who: g('evWho') || 'family',
+    place: String(g('evPlace') || '').trim(),
+    memo: String(g('evMemo') || '').trim(),
+    emoji: ''
+  };
+  if (!S.events) S.events = [];
+  if (evEditing) {
+    const i = S.events.findIndex(e => e.id === evEditing);
+    if (i >= 0) S.events[i] = obj; else S.events.push(obj);
+  } else {
+    S.events.push(obj);
+  }
+  if (obj.repeat === 'none') {
+    calSel = obj.date;
+    calMonth = new Date(obj.date + 'T00:00:00');
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+  } else if (obj.repeat === 'weekly') {
+    // 이번 주 그 요일로 선택 이동
+    const t = new Date();
+    const diff = (obj.dow - t.getDay() + 7) % 7;
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + diff);
+    calSel = dateKey(d);
+    calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  }
+  const wasEdit = !!evEditing;
+  save();
+  closeEventModal();
+  renderCalendar();
+  renderHome();
+  showToast(wasEdit ? '일정을 고쳤어요 ✅' : '일정을 추가했어요 📅');
+}
+function deleteEventNow(){
+  if (!evEditing) { closeEventModal(); return; }
+  const ev = (S.events || []).filter(e => e.id === evEditing)[0];
+  const name = ev ? ev.title : '이 일정';
+  if (!window.confirm('「' + name + '」 일정을 지울까요? 되돌릴 수 없어요.')) return;
+  S.events = (S.events || []).filter(e => e.id !== evEditing);
+  save();
+  closeEventModal();
+  renderCalendar();
+  renderHome();
+  showToast('일정을 지웠어요');
+}
+
 function renderAll(){
   renderHome();
+  renderCalendar();
   renderKid('first');
   renderKid('second');
   renderWeek();
@@ -2488,11 +3126,11 @@ function paintTime(){
   });
   $$('[data-live="fill"]').forEach(el => {
     const kid = el.getAttribute('data-kid');
-    if (S.kids[kid]) el.style.width = dayProgress(kid) + '%';
+    if (S.kids[kid]) el.style.width = progressOf(kid) + '%';
   });
   $$('[data-live="walker"]').forEach(el => {
     const kid = el.getAttribute('data-kid');
-    if (S.kids[kid]) el.style.left = Math.max(2, Math.min(94, dayProgress(kid))) + '%';
+    if (S.kids[kid]) el.style.left = Math.max(2, Math.min(94, progressOf(kid))) + '%';
   });
   $$('[data-live="departmsg"]').forEach(el => {
     const kid = el.getAttribute('data-kid');
@@ -2685,6 +3323,7 @@ function showView(name){
   if (location.hash !== '#' + name) {
     try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; }
   }
+  if (name === 'calendar') renderCalendar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   paintTime();
 }
@@ -2697,7 +3336,7 @@ function toggleTask(kid, mode, id){
   if (nowDone) arr.push(id); else arr.splice(i, 1);
   save();
 
-  const list = S.kids[kid][mode];
+  const list = listForMode(kid, mode);
   const allDone = list.length > 0 && list.every(it => arr.indexOf(it.id) >= 0);
 
   if (nowDone) {
@@ -2720,7 +3359,7 @@ function toggleTask(kid, mode, id){
   if (nowDone && allDone && !rec.awarded[mode]) {
     rec.awarded[mode] = true;
     save();
-    const label = mode === 'morning' ? '등원 준비 모두 완료' : '하원 후 할 일 모두 완료';
+    const label = mode === 'morning' ? '등원 준비 모두 완료' : mode === 'weekend' ? '주말 할 일 모두 완료' : '하원 후 할 일 모두 완료';
     setTimeout(function(){ confetti(26); awardGrowth(kid, 1, label); }, 760);
   }
 }
@@ -2760,6 +3399,7 @@ function renderSettings(){
   if (settingsTab === 'info') body.innerHTML = settingsInfo();
   else if (settingsTab === 'morning') body.innerHTML = KIDS.map(k => listEditor(k, 'morning')).join('');
   else if (settingsTab === 'afternoon') body.innerHTML = KIDS.map(k => listEditor(k, 'afternoon')).join('');
+  else if (settingsTab === 'weekend') body.innerHTML = KIDS.map(k => listEditor(k, 'weekend')).join('');
   else if (settingsTab === 'week') body.innerHTML = KIDS.map(k => weekEditor(k)).join('');
   else body.innerHTML = settingsBackup();
 }
@@ -2788,20 +3428,37 @@ function settingsInfo(){
 
 function listEditor(kid, mode){
   const k = S.kids[kid];
-  const arr = k[mode];
+  const isWeekend = mode === 'weekend';
+  const day = (!isWeekend && setDay >= 0 && setDay < 5) ? setDay : -1;
+  const slot = day >= 0 ? daySlot(kid, day) : null;
+  const custom = !!(slot && Array.isArray(slot[mode]));
+  const arr = isWeekend ? k.weekend : (custom ? slot[mode] : k[mode]);
+  const dayAttr = day >= 0 ? ` data-day="${day}"` : '';
+  const title = isWeekend ? '주말 할 일' : (mode === 'morning' ? '등원 준비 루틴' : '하원 후 할 일');
+  const dayName = day >= 0 ? ['월', '화', '수', '목', '금'][day] + '요일' : '';
+  const tabs = isWeekend ? '' : `<div class="day-tabs">${[-1, 0, 1, 2, 3, 4].map(d => `<button class="${setDay === d ? 'active' : ''}" data-act="setDay" data-day="${d}">${d < 0 ? '공통' : ['월', '화', '수', '목', '금'][d]}</button>`).join('')}</div>`;
+  const note = isWeekend
+    ? '토·일요일에는 등원·하원 타이머 대신 이 체크리스트가 나와요. 모두 체크하면 성장 포인트가 올라가요.'
+    : day < 0
+      ? '월~금요일 모두 이 공통 루틴을 써요. 위에서 요일을 누르면 그 요일만 따로 바꿀 수 있어요.'
+      : custom
+        ? dayName + '만 따로 설정돼 있어요. 아래 버튼으로 공통 루틴으로 되돌릴 수 있어요.'
+        : dayName + '은 아직 공통 루틴을 쓰고 있어요. 항목을 고치면 ' + dayName + ' 전용으로 저장돼요.';
   return `<div class="set-block">
-    <h3><span class="mini">${avatarFor(kid)}</span>${esc(k.name)} · ${mode === 'morning' ? '등원 준비 루틴' : '하원 후 할 일'}</h3>
+    <h3><span class="mini">${avatarFor(kid)}</span>${esc(k.name)} · ${title}${day >= 0 ? ' · ' + dayName : ''}</h3>
+    ${tabs}
     <div data-list="${mode}" data-kid="${kid}">
       ${arr.map(it => `<div class="le-row" data-id="${esc(it.id)}">
-        <button class="le-emoji" data-act="cycleEmoji" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" title="아이콘 바꾸기">${it.emoji || autoEmoji(it.label)}</button>
-        <input class="le-input" data-act="editLabel" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" value="${esc(it.label)}" maxlength="20" placeholder="할 일 이름">
-        <button class="le-btn" data-act="moveUp" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="위로">↑</button>
-        <button class="le-btn" data-act="moveDown" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="아래로">↓</button>
-        <button class="le-btn del" data-act="delItem" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}" aria-label="삭제">×</button>
+        <button class="le-emoji" data-act="cycleEmoji" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}"${dayAttr} title="아이콘 바꾸기">${it.emoji || autoEmoji(it.label)}</button>
+        <input class="le-input" data-act="editLabel" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}"${dayAttr} value="${esc(it.label)}" maxlength="20" placeholder="할 일 이름">
+        <button class="le-btn" data-act="moveUp" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}"${dayAttr} aria-label="위로">↑</button>
+        <button class="le-btn" data-act="moveDown" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}"${dayAttr} aria-label="아래로">↓</button>
+        <button class="le-btn del" data-act="delItem" data-kid="${kid}" data-mode="${mode}" data-id="${esc(it.id)}"${dayAttr} aria-label="삭제">×</button>
       </div>`).join('')}
     </div>
-    <button class="add-btn" data-act="addItem" data-kid="${kid}" data-mode="${mode}">+ 항목 추가</button>
-    <div class="set-note">아이 태블릿에는 이 항목들이 큰 카드로 나와요. 순서는 ↑↓, 아이콘은 이모지를 눌러 바꿔요.</div>
+    <button class="add-btn" data-act="addItem" data-kid="${kid}" data-mode="${mode}"${dayAttr}>+ 항목 추가</button>
+    ${custom ? `<div class="set-actions" style="margin-top:10px"><button class="btn" data-act="dayReset" data-kid="${kid}" data-mode="${mode}" data-day="${day}">↩︎ 공통 루틴으로 되돌리기</button></div>` : ''}
+    <div class="set-note">${note}</div>
   </div>`;
 }
 
@@ -2828,7 +3485,7 @@ function settingsBackup(){
   const json = JSON.stringify(S, null, 2);
   return `<div class="set-block">
       <h3>💾 저장 상태</h3>
-      <div class="set-note">모든 체크와 설정은 이 기기 브라우저에 자동 저장돼요(localStorage). 날짜가 바뀌면 오늘의 체크만 새로 시작하고, 지난 기록은 도감에 남아요.<br>파트너 포켓몬·공룡의 성장/진화 단계와 마을에 모은 친구들도 같이 저장되고, 아래 JSON 백업에 함께 들어가요.</div>
+      <div class="set-note">모든 체크와 설정은 이 기기 브라우저에 자동 저장돼요(localStorage). 날짜가 바뀌면 오늘의 체크만 새로 시작하고, 지난 기록은 도감에 남아요.<br>파트너 포켓몬·공룡의 성장/진화 단계와 마을에 모은 친구들, 요일별 루틴·주말 할 일·가족 일정(달력)까지 아래 JSON 백업에 함께 들어가요.</div>
       <div class="set-actions" style="margin-top:12px">
         <button class="btn" data-act="toggleHistory">지난 기록 보관: ${S.settings.keepHistory ? '켜짐' : '꺼짐'}</button>
       </div>
@@ -2857,8 +3514,12 @@ function settingsBackup(){
     </div>`;
 }
 
-function findItem(kid, mode, id){
-  return S.kids[kid][mode].filter(it => it.id === id)[0];
+function editListFor(kid, mode, day){
+  if (day != null && day >= 0 && mode !== 'weekend') return ensureDayList(kid, mode, day);
+  return S.kids[kid][mode];
+}
+function findItem(kid, mode, id, day){
+  return editListFor(kid, mode, day).filter(it => it.id === id)[0];
 }
 function findWeekItem(kid, day, id){
   return S.kids[kid].week[day].filter(it => it.id === id)[0];
@@ -2890,6 +3551,8 @@ document.addEventListener('click', function(e){
   const kid = el.getAttribute('data-kid');
   const id = el.getAttribute('data-id');
   const mode = el.getAttribute('data-mode');
+  const dayA = el.getAttribute('data-day');
+  const listDay = (dayA == null || dayA === '') ? -1 : parseInt(dayA, 10);
 
   if (act === 'go') {
     activeMode[kid] = mode;
@@ -2904,10 +3567,67 @@ document.addEventListener('click', function(e){
   if (act === 'vvpoke') { vvPoke(el); return; }
   if (act === 'mode') { activeMode[kid] = mode; renderKid(kid); return; }
   if (act === 'toggle') { toggleTask(kid, mode, id); return; }
+  if (act === 'wkToggle') {
+    if (modeFor(kid) === 'weekend') {
+      activeMode[kid] = (new Date() >= timeOn(new Date(), S.kids[kid].home)) ? 'afternoon' : 'morning';
+    } else {
+      activeMode[kid] = 'weekend';
+    }
+    renderKid(kid); renderHome();
+    showToast(activeMode[kid] === 'weekend' ? '주말 할 일 모드로 볼게요 🎒' : '평일 루틴으로 볼게요 🏫');
+    return;
+  }
+  if (act === 'editRoutine') {
+    const m2 = el.getAttribute('data-mode') || mode || 'morning';
+    setDay = (m2 === 'weekend' || isWeekendDate()) ? -1 : weekdayIdxOf(new Date());
+    if (setDay > 4) setDay = -1;
+    openSettings(m2 === 'weekend' ? 'weekend' : m2);
+    return;
+  }
+  if (act === 'setDay') { setDay = parseInt(el.getAttribute('data-day'), 10); renderSettings(); return; }
+  if (act === 'dayReset') {
+    const d0 = parseInt(el.getAttribute('data-day'), 10);
+    const slot = daySlot(kid, d0);
+    if (slot && slot[mode]) {
+      delete slot[mode];
+      if (!Object.keys(slot).length) delete S.kids[kid].dayRoutines[String(d0)];
+    }
+    save(); refreshAfterEdit(); renderSettings();
+    showToast('공통 루틴으로 되돌렸어요');
+    return;
+  }
+  if (act === 'evAdd') { openEventModal(null, el.getAttribute('data-date')); return; }
+  if (act === 'evEdit') { openEventModal(id); return; }
+  if (act === 'evSave') { saveEventForm(); return; }
+  if (act === 'evDelete') { deleteEventNow(); return; }
+  if (act === 'evClose') { closeEventModal(); return; }
+  if (act === 'evToggle') { toggleEvDone(id, el.getAttribute('data-date') || dateKey()); return; }
+  if (act === 'calPick') {
+    const ds = el.getAttribute('data-date');
+    calSel = ds;
+    const dd = new Date(ds + 'T00:00:00');
+    if (!isNaN(dd.getTime())) calMonth = new Date(dd.getFullYear(), dd.getMonth(), 1);
+    renderCalendar();
+    return;
+  }
+  if (act === 'calPrev') { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCalendar(); return; }
+  if (act === 'calNext') { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCalendar(); return; }
+  if (act === 'calToday') {
+    const n = new Date();
+    calSel = dateKey(n); calMonth = new Date(n.getFullYear(), n.getMonth(), 1);
+    renderCalendar(); return;
+  }
+  if (act === 'calTomorrow') {
+    const n = new Date();
+    const t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+    calSel = dateKey(t); calMonth = new Date(t.getFullYear(), t.getMonth(), 1);
+    showView('calendar'); renderCalendar();
+    return;
+  }
   if (act === 'rename') { openSettings('info'); return; }
   if (act === 'openWeekEdit') { openSettings('week'); return; }
   if (act === 'cycleEmoji') {
-    const it = findItem(kid, mode, id);
+    const it = findItem(kid, mode, id, listDay);
     if (it) {
       const cur = it.emoji || autoEmoji(it.label);
       const idx = EMOJI_PALETTE.indexOf(cur);
@@ -2919,21 +3639,28 @@ document.addEventListener('click', function(e){
     return;
   }
   if (act === 'addItem') {
-    const arr = S.kids[kid][mode];
+    const arr = editListFor(kid, mode, listDay);
     arr.push({ id: uid(), label: '새 할 일', emoji: '⭐' });
-    refreshAfterEdit(); renderSettings();
+    save(); refreshAfterEdit(); renderSettings();
     const inputs = $$(`#setBody .le-input[data-kid="${kid}"][data-mode="${mode}"]`);
     const last = inputs[inputs.length - 1];
     if (last) { last.focus(); last.select(); }
     return;
   }
   if (act === 'delItem') {
-    S.kids[kid][mode] = S.kids[kid][mode].filter(it => it.id !== id);
-    refreshAfterEdit(); renderSettings();
+    const arr = editListFor(kid, mode, listDay);
+    const left = arr.filter(it => it.id !== id);
+    if (listDay >= 0 && mode !== 'weekend') {
+      const slot = ensureDaySlot(kid, listDay);
+      slot[mode] = left;
+    } else {
+      S.kids[kid][mode] = left;
+    }
+    save(); refreshAfterEdit(); renderSettings();
     return;
   }
   if (act === 'moveUp' || act === 'moveDown') {
-    const arr = S.kids[kid][mode];
+    const arr = editListFor(kid, mode, listDay);
     const i = arr.findIndex(it => it.id === id);
     const j = act === 'moveUp' ? i - 1 : i + 1;
     if (i >= 0 && j >= 0 && j < arr.length) {
@@ -3032,8 +3759,10 @@ document.addEventListener('input', function(e){
   }
   const act = t.getAttribute('data-act');
   if (act === 'editLabel') {
-    const it = findItem(t.getAttribute('data-kid'), t.getAttribute('data-mode'), t.getAttribute('data-id'));
-    if (it) { it.label = t.value; refreshAfterEdit(); }
+    const dv = t.getAttribute('data-day');
+    const dIdx = (dv == null || dv === '') ? -1 : parseInt(dv, 10);
+    const it = findItem(t.getAttribute('data-kid'), t.getAttribute('data-mode'), t.getAttribute('data-id'), dIdx);
+    if (it) { it.label = t.value; save(); refreshAfterEdit(); }
     return;
   }
   if (act === 'editWeek') {
@@ -3058,6 +3787,14 @@ document.addEventListener('change', function(e){
     reader.readAsText(file);
     return;
   }
+  if (t.id === 'evRepeat') {
+    const rep = t.value;
+    const dF = $('#evDateField'), wF = $('#evDowField');
+    if (dF) dF.style.display = rep === 'none' ? '' : 'none';
+    if (wF) wF.style.display = rep === 'weekly' ? '' : 'none';
+    evRepHintText(rep);
+    return;
+  }
   const set = t.getAttribute('data-set');
   if (set) { setPath(S, set, t.value); refreshAfterEdit(); }
 });
@@ -3065,11 +3802,17 @@ document.addEventListener('change', function(e){
 $('#settingsBtn').addEventListener('click', () => openSettings());
 $('#closeDrawer').addEventListener('click', closeSettings);
 $('#scrim').addEventListener('click', closeSettings);
+(function(){
+  const em = $('#evModal');
+  if (em) em.addEventListener('click', function(e){ if (e.target === em) closeEventModal(); });
+})();
 $('#wxRefresh').addEventListener('click', () => loadWeather(true));
 document.addEventListener('keydown', function(e){
   if (e.key !== 'Escape') return;
   const vs = $('#villageScreen');
   if (vs && vs.classList.contains('show')) { closeVillage(); return; }
+  const em = $('#evModal');
+  if (em && em.classList.contains('show')) { closeEventModal(); return; }
   closeSettings();
   if ($('#bigModal').classList.contains('show')) {
     $('#bigModal').classList.remove('show');
@@ -3142,7 +3885,7 @@ function boot(){
   window.addEventListener('online', function(){ loadWeather(true); showToast('인터넷이 다시 연결됐어요 🌐'); });
 
   const hash = (location.hash || '').replace('#', '');
-  if (['home', 'first', 'second', 'week'].indexOf(hash) >= 0) showView(hash);
+  if (['home', 'first', 'second', 'calendar', 'week'].indexOf(hash) >= 0) showView(hash);
   else showView('home');
 }
 

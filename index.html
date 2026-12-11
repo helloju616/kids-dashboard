@@ -125,7 +125,7 @@ body[data-view="week"] .tab.active,body[data-view="calendar"] .tab.active{backgr
 .kid-hero.second{background:linear-gradient(140deg,#F0FFE4 0%,#FDFFF7 45%,#FFEFE7 100%)}
 .kid-hero::before{content:"";position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.55)}
 .kh-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.kh-avatar{width:64px;height:64px;flex:0 0 auto;animation:bob 7s ease-in-out infinite;will-change:transform}
+.kh-avatar{width:64px;height:64px;flex:0 0 auto}
 /* 아이패드 Safari에서 흔들림 없이 아주 잔잔하게 숨 쉬는 느낌 (회전 없음) */
 @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
 .kh-name{font-size:24px;font-weight:900;letter-spacing:-.6px;display:flex;align-items:center;gap:8px}
@@ -183,7 +183,7 @@ body[data-view="week"] .tab.active,body[data-view="calendar"] .tab.active{backgr
 /* ---------- kid page ---------- */
 .kid-page-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#FFF9E8,#F0FCF5);border:2px solid #fff;border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px}
 .kid-page-head.second{background:linear-gradient(135deg,#F2FFE7,#FFF1EA)}
-.kph-avatar{width:84px;height:84px;flex:0 0 auto;animation:bob 7.4s ease-in-out infinite;will-change:transform}
+.kph-avatar{width:84px;height:84px;flex:0 0 auto}
 .kph-main{flex:1;min-width:170px}
 .kph-name{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kph-sub{font-size:14px;font-weight:700;color:#8B7B67;margin-top:4px}
@@ -316,7 +316,7 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 .modal.show{display:grid}
 .modal-card{position:relative;background:linear-gradient(160deg,#FFFDF7,#FFF7E4);border:3px solid #FFE3A1;border-radius:32px;padding:28px 26px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(90,70,40,.32);animation:popIn .4s cubic-bezier(.2,1.3,.4,1)}
 @keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-card .mc-svg{width:140px;height:140px;margin:0 auto 6px;animation:bob 2.6s ease-in-out infinite}
+.modal-card .mc-svg{width:140px;height:140px;margin:0 auto 6px}
 .modal-card h2{font-size:26px;font-weight:900;letter-spacing:-.8px;margin-bottom:6px}
 .modal-card p{font-size:15px;font-weight:700;color:#8B7B67;line-height:1.6}
 .modal-card .btn{margin-top:18px;min-width:140px}
@@ -338,7 +338,7 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 .gc-art{position:relative;flex:0 0 auto;width:126px;height:126px;display:grid;place-items:center;z-index:1}
 .gc-halo{position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,#FFF0BC 0%,rgba(255,240,188,0) 72%)}
 .growth-card.second .gc-halo{background:radial-gradient(circle,#E4FFC7 0%,rgba(228,255,199,0) 72%)}
-.gc-svg{position:relative;width:114px;height:114px;animation:bob 7.6s ease-in-out infinite;will-change:transform}
+.gc-svg{position:relative;width:114px;height:114px}
 .gc-svg svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.10))}
 .gc-badge{position:absolute;bottom:0;right:-2px;background:#FFCE4A;color:#5A4405;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;border:2px solid #fff;box-shadow:0 4px 10px rgba(255,198,60,.4);white-space:nowrap}
 .growth-card.second .gc-badge{background:#A8E07A;color:#2F4915;box-shadow:0 4px 10px rgba(150,210,110,.4)}
@@ -366,7 +366,7 @@ body[data-view="second"] .task .num, #view-second .task .num{background:#E9F8D8;
 .evo-line{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:15px;color:#8B7B67;margin-top:6px}
 .evo-line .to{color:#C98A0E;font-size:17px}
 .mc-next{display:flex;align-items:center;gap:10px;justify-content:center;background:#FFF6DE;border:2px dashed #FFD980;border-radius:18px;padding:8px 14px;margin-top:14px;font-weight:900;font-size:13.5px;color:#8A6A12}
-.mc-next-svg{width:54px;height:54px;flex:0 0 auto;animation:bob 2.8s ease-in-out infinite}
+.mc-next-svg{width:54px;height:54px;flex:0 0 auto}
 .mc-next b{color:#B8860B;font-size:15.5px}
 .mc-btns{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .mc-btns .btn{margin-top:0;min-width:100px}
@@ -697,7 +697,7 @@ body.vv-open{overflow:hidden}
 .vv-char.lead{z-index:10}
 .vv-body{position:relative;display:block;width:100%;padding:0;border:none;background:none;cursor:pointer}
 .vv-shadow{position:absolute;left:50%;bottom:1vmin;width:72%;height:2.6vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(58,86,42,.30),rgba(58,86,42,0) 72%);z-index:0}
-.vv-svg{position:relative;display:block;width:100%;aspect-ratio:1/1;z-index:1;animation:vvBob 7s ease-in-out infinite;animation-delay:var(--d,0s);will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.vv-svg{position:relative;display:block;width:100%;aspect-ratio:1/1;z-index:1}
 .vv-svg svg{display:block;width:100%;height:100%;overflow:visible}
 /* 캐릭터는 회전·큰 점프 없이 아주 미세하게만 숨 쉬어요 (iPad Safari 떨림 방지) */
 @keyframes vvBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-0.5vmin,0)}}
@@ -2956,6 +2956,7 @@ function settingsBackup(){
       <div class="field"><label>JSON 파일 선택</label><input type="file" id="importFile" accept=".json,application/json"></div>
       <div class="field"><label>또는 붙여넣기</label><textarea id="importArea" class="le-input" style="width:100%;height:100px;font-size:12px;font-weight:600" placeholder="여기에 설정 JSON을 붙여넣으세요"></textarea></div>
       <button class="btn solid" data-act="importApply">불러오기 적용</button>
+      <div id="importStatus" class="set-note" style="margin-top:8px;font-weight:800"></div>
     </div>
     <div class="set-block">
       <h3>🧹 초기화</h3>
@@ -3152,21 +3153,36 @@ document.addEventListener('click', function(e){
     area.select(); area.setSelectionRange(0, area.value.length);
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (err) {}
-    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(area.value).then(() => showToast('복사했어요 ✅')).catch(() => showToast('복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요.')); }
-    else showToast(ok ? '복사았어요 ✅' : '복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요.');
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(area.value).then(() => showToast('복사했어요 ✅')).catch(() => showToast('글자가 선택됐어요! 길게 눌러 복사해 주세요 📋'));
+    } else {
+      showToast(ok ? '복사했어요 ✅' : '글자가 선택됐어요! 길게 눌러 복사해 주세요 📋');
+    }
     area.setAttribute('readonly', 'readonly');
     return;
   }
   if (act === 'importApply') {
     const area = $('#importArea');
-    if (!area || !area.value.trim()) { showToast('불러올 JSON을 먼저 붙여넣어 주세요.'); return; }
+    const st = $('#importStatus');
+    const setStatus = function(msg, ok){
+      if (st) { st.textContent = msg; st.style.color = ok ? '#2F7A3E' : '#C94A38'; }
+      showToast(msg);
+    };
+    if (!area || !area.value.trim()) { setStatus('불러올 JSON을 먼저 붙여넣어 주세요.', false); return; }
     try {
-      const parsed = JSON.parse(area.value);
+      let raw = area.value.trim().replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
+      const firstBrace = raw.indexOf('{');
+      const lastBrace = raw.lastIndexOf('}');
+      if (firstBrace >= 0 && lastBrace > firstBrace) raw = raw.slice(firstBrace, lastBrace + 1);
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.kids) throw new Error('invalid_shape');
       S = normalize(parsed);
-      pruneDays(); save(); renderAll();
-      showToast('설정을 불러왔어요 ✅');
-      area.value = '';
-    } catch (err) { showToast('JSON이 올바르지 않아요. 다시 확인해 주세요.'); }
+      pruneDays(); save(); renderAll(); renderSettings();
+      setStatus('설정을 불러와서 바로 적용했어요 ✅', true);
+      setTimeout(function(){ if (typeof closeDrawer === 'function') closeDrawer(); }, 900);
+    } catch (err) {
+      setStatus('JSON 형식이 올바르지 않아요. 처음({)부터 끝(})까지 전부 복사됐는지 확인해 주세요.', false);
+    }
     return;
   }
   if (act === 'toggleHistory') {

@@ -49,6 +49,8 @@ h1,h2,h3,h4,p{margin:0}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
 input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 svg.ch{display:block;width:100%;height:100%;overflow:visible}
+img.char-img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
+.gc-svg img.char-img{filter:drop-shadow(0 8px 10px rgba(0,0,0,.10))}
 .mini{display:inline-block;width:22px;height:22px;flex:0 0 auto;vertical-align:middle}
 .tk-head .mini{width:30px;height:30px}
 .dc-kid-name .mini{width:18px;height:18px}
@@ -982,97 +984,25 @@ function fmtDate(d){
 }
 
 /* =========================================================
-   1. 캐릭터 (100% 인라인 SVG)
+   1. 캐릭터 이미지 (assets/*.png · 투명 배경 · 360x360)
    ========================================================= */
-function svgPikachu(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M36 92 L16 97 L24 86 L10 80 L26 74 L32 84 Z" fill="#FFD84D" stroke="#E0A92A" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="98" rx="26" ry="14" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
-    <ellipse cx="60" cy="99" rx="14" ry="8" fill="#FFE9A6"/>
-    <ellipse cx="47" cy="110" rx="9" ry="5" fill="#F7C948" stroke="#E0A92A" stroke-width="2.4"/>
-    <ellipse cx="73" cy="110" rx="9" ry="5" fill="#F7C948" stroke="#E0A92A" stroke-width="2.4"/>
-    <ellipse cx="38" cy="30" rx="9" ry="24" transform="rotate(-18 38 30)" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
-    <ellipse cx="34" cy="12" rx="6.5" ry="9" transform="rotate(-18 34 12)" fill="#4A3B2A"/>
-    <ellipse cx="82" cy="30" rx="9" ry="24" transform="rotate(18 82 30)" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
-    <ellipse cx="86" cy="12" rx="6.5" ry="9" transform="rotate(18 86 12)" fill="#4A3B2A"/>
-    <circle cx="60" cy="62" r="34" fill="#FFD84D" stroke="#E0A92A" stroke-width="3"/>
-    <circle cx="41" cy="73" r="7.5" fill="#FF9A9A" opacity=".85"/>
-    <circle cx="79" cy="73" r="7.5" fill="#FF9A9A" opacity=".85"/>
-    <circle cx="49" cy="58" r="5.2" fill="#3B322C"/><circle cx="50.8" cy="56.2" r="1.9" fill="#fff"/>
-    <circle cx="71" cy="58" r="5.2" fill="#3B322C"/><circle cx="72.8" cy="56.2" r="1.9" fill="#fff"/>
-    <path d="M57.6 66.5 h4.8 l-2.4 3.2 z" fill="#3B322C"/>
-    <path d="M52 74 q4 5.6 8 0 q4 5.6 8 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
+const CHAR_ROOT = 'assets/';
+function charImg(path, label){
+  return '<img class="char-img" src="' + CHAR_ROOT + path + '.png" alt="' + esc(label || '') + '" draggable="false" decoding="async">';
 }
 
-function svgBulbasaur(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="60" cy="90" rx="36" ry="24" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="60" cy="98" rx="20" ry="12" fill="#D8F7E9"/>
-    <ellipse cx="32" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <ellipse cx="88" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <circle cx="82" cy="30" r="19" fill="#8FD9B6" stroke="#54B48C" stroke-width="3"/>
-    <path d="M82 14 v30 M70 22 q12 9 24 0" stroke="#54B48C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <path d="M36 42 L26 20 L52 32 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M84 42 L94 20 L68 32 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="60" cy="60" r="30" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="43" cy="44" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
-    <ellipse cx="78" cy="47" rx="4.4" ry="3" fill="#7FCFAF" opacity=".9"/>
-    <ellipse cx="48" cy="60" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="49.7" cy="57.6" r="2" fill="#fff"/>
-    <ellipse cx="72" cy="60" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="73.7" cy="57.6" r="2" fill="#fff"/>
-    <ellipse cx="37" cy="71" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
-    <ellipse cx="83" cy="71" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
-    <path d="M53 74 q7 6 14 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
+/* =========================================================
+   1. 캐릭터 (고화질 이미지)
+   ========================================================= */
+function svgPikachu(){ return charImg('pokemon/pikachu', '피카츄'); }
 
-function svgSquirtle(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M26 96 q-16 -6 -11 8 q4 9 14 2" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.6" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="88" rx="37" ry="26" fill="#C98A54" stroke="#9A6437" stroke-width="3"/>
-    <ellipse cx="60" cy="90" rx="23" ry="15" fill="#F4D7A9" stroke="#C88E52" stroke-width="2.2"/>
-    <ellipse cx="26" cy="84" rx="10" ry="7" transform="rotate(-22 26 84)" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.4"/>
-    <ellipse cx="94" cy="84" rx="10" ry="7" transform="rotate(22 94 84)" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="2.4"/>
-    <circle cx="60" cy="52" r="31" fill="#A8DCF5" stroke="#5FAFD0" stroke-width="3"/>
-    <ellipse cx="60" cy="38" rx="16" ry="10" fill="#CBEBFA" opacity=".7"/>
-    <ellipse cx="48" cy="52" rx="5.6" ry="7" fill="#3B322C"/><circle cx="49.7" cy="49.4" r="2.1" fill="#fff"/>
-    <ellipse cx="72" cy="52" rx="5.6" ry="7" fill="#3B322C"/><circle cx="73.7" cy="49.4" r="2.1" fill="#fff"/>
-    <ellipse cx="36" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
-    <ellipse cx="84" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
-    <path d="M51 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
-  </svg>`;
-}
+function svgBulbasaur(){ return charImg('pokemon/bulbasaur', '이상해씨'); }
 
-function svgJigglypuff(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M30 42 L18 12 L48 27 Z" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M90 42 L102 12 L72 27 Z" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="60" cy="66" r="38" fill="#FFC2D6" stroke="#F094B4" stroke-width="3"/>
-    <path d="M50 30 q3 -19 15 -13 q-7 3 -5 14" fill="#FFC2D6" stroke="#F094B4" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="47" cy="64" rx="7.4" ry="9.6" fill="#2E8E8A"/><circle cx="49.6" cy="60.2" r="2.7" fill="#fff"/>
-    <ellipse cx="73" cy="64" rx="7.4" ry="9.6" fill="#2E8E8A"/><circle cx="75.6" cy="60.2" r="2.7" fill="#fff"/>
-    <ellipse cx="35" cy="80" rx="7" ry="4.5" fill="#FF97B7" opacity=".85"/>
-    <ellipse cx="85" cy="80" rx="7" ry="4.5" fill="#FF97B7" opacity=".85"/>
-    <path d="M52 80 q8 11 16 0 q-8 4 -16 0 z" fill="#B23A5A" stroke="#B23A5A" stroke-width="2" stroke-linejoin="round"/>
-  </svg>`;
-}
+function svgSquirtle(){ return charImg('pokemon/squirtle', '꼬부기'); }
 
-function svgCharmander(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M30 96 q-14 -2 -10 -16 q7 6 6 11 q6 -10 14 -2 z" fill="#FFB347" stroke="#E08A2A" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M26 82 q-6 -10 4 -16 q-1 8 6 10 q-6 2 -10 6 z" fill="#FF7B39"/>
-    <ellipse cx="60" cy="92" rx="32" ry="23" fill="#FFB86B" stroke="#E08A2A" stroke-width="3"/>
-    <ellipse cx="60" cy="98" rx="17" ry="12" fill="#FFE6BF"/>
-    <ellipse cx="40" cy="110" rx="10" ry="6" fill="#FFB86B" stroke="#E08A2A" stroke-width="2.4"/>
-    <ellipse cx="80" cy="110" rx="10" ry="6" fill="#FFB86B" stroke="#E08A2A" stroke-width="2.4"/>
-    <circle cx="60" cy="52" r="30" fill="#FFB86B" stroke="#E08A2A" stroke-width="3"/>
-    <ellipse cx="48" cy="50" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="49.7" cy="47.4" r="2" fill="#fff"/>
-    <ellipse cx="72" cy="50" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="73.7" cy="47.4" r="2" fill="#fff"/>
-    <ellipse cx="36" cy="62" rx="6" ry="4" fill="#FF9A8A" opacity=".7"/>
-    <ellipse cx="84" cy="62" rx="6" ry="4" fill="#FF9A8A" opacity=".7"/>
-    <path d="M52 66 q8 7 16 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
+function svgJigglypuff(){ return charImg('pokemon/jigglypuff', '푸린'); }
+
+function svgCharmander(){ return charImg('pokemon/charmander', '파이리'); }
 
 function svgBall(){
   return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
@@ -1086,91 +1016,15 @@ function svgBall(){
 }
 function svgBallMini(){ return svgBall(); }
 
-function svgTrex(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M34 86 q-24 6 -22 -14 q5 10 20 8" fill="#8FD46B" stroke="#5CA83F" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="58" cy="84" rx="31" ry="24" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="56" cy="90" rx="18" ry="13" fill="#DFF5C9"/>
-    <ellipse cx="45" cy="107" rx="11" ry="6.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.6"/>
-    <ellipse cx="74" cy="107" rx="11" ry="6.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.6"/>
-    <path d="M38 80 q-9 5 -7 12" stroke="#5CA83F" stroke-width="7" stroke-linecap="round" fill="none"/>
-    <path d="M84 80 q9 5 7 12" stroke="#5CA83F" stroke-width="7" stroke-linecap="round" fill="none"/>
-    <path d="M42 68 l-7 -9 l9 1 z" fill="#5CA83F"/>
-    <path d="M56 60 l-6 -11 l9 3 z" fill="#5CA83F"/>
-    <circle cx="64" cy="48" r="27" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="78" cy="56" rx="17" ry="13" fill="#9BDD78" stroke="#5CA83F" stroke-width="2.6"/>
-    <path d="M66 64 l4 7 l4 -7 l4 7 l4 -7" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="58" cy="42" r="6.4" fill="#3B322C"/><circle cx="60" cy="39.6" r="2.2" fill="#fff"/>
-    <ellipse cx="46" cy="58" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
-  </svg>`;
-}
+function svgTrex(){ return charImg('dino/baby-trex', '아기 티라노'); }
 
-function svgTri(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <circle cx="60" cy="52" r="35" fill="#BFEBA6" stroke="#6FBF47" stroke-width="3" stroke-dasharray="9 6"/>
-    <path d="M38 36 l-6 -20 l14 11 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M82 36 l6 -20 l-14 11 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M60 30 l4 -18 l7 15 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="88" rx="33" ry="23" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="32" cy="104" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <ellipse cx="88" cy="104" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <circle cx="60" cy="62" r="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="47" cy="56" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="48.7" cy="53.6" r="2" fill="#fff"/>
-    <ellipse cx="73" cy="56" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="74.7" cy="53.6" r="2" fill="#fff"/>
-    <ellipse cx="36" cy="70" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
-    <ellipse cx="84" cy="70" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
-    <path d="M50 74 q10 15 20 0 q-10 6 -20 0 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
-  </svg>`;
-}
+function svgTri(){ return charImg('dino/baby-tri', '아기 트리케라'); }
 
-function svgBrachio(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M34 96 q-22 8 -22 -10 q6 8 18 4" fill="#A8E88F" stroke="#5CA83F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <ellipse cx="58" cy="88" rx="30" ry="22" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="56" cy="94" rx="16" ry="11" fill="#DFF5C9"/>
-    <ellipse cx="44" cy="107" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <ellipse cx="72" cy="107" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <path d="M72 82 q6 -30 16 -42" stroke="#A8E88F" stroke-width="17" stroke-linecap="round" fill="none"/>
-    <path d="M72 82 q6 -30 16 -42" stroke="#5CA83F" stroke-width="17.6" stroke-linecap="round" fill="none" opacity="0"/>
-    <circle cx="93" cy="34" r="15" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="101" cy="38" rx="9" ry="7" fill="#B8EFA2" stroke="#5CA83F" stroke-width="2.2"/>
-    <circle cx="89" cy="31" r="4" fill="#3B322C"/><circle cx="90.3" cy="29.6" r="1.5" fill="#fff"/>
-    <ellipse cx="86" cy="43" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
-    <circle cx="78" cy="72" r="4" fill="#8FD46B" opacity=".55"/>
-    <circle cx="48" cy="80" r="5" fill="#8FD46B" opacity=".45"/>
-  </svg>`;
-}
+function svgBrachio(){ return charImg('dino/baby-brachio', '아기 브라키오'); }
 
-function svgPtera(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M58 66 q-40 -26 -48 6 q22 -8 46 6 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M62 66 q40 -26 48 6 q-22 -8 -46 6 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="82" rx="14" ry="22" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="60" cy="86" rx="7" ry="12" fill="#DFF5C9"/>
-    <path d="M60 34 l18 -16 l-3 20 z" fill="#F4A28C" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
-    <circle cx="60" cy="50" r="16" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <path d="M60 56 l26 7 l-26 5 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="54" cy="46" r="4.6" fill="#3B322C"/><circle cx="55.3" cy="44.4" r="1.6" fill="#fff"/>
-    <ellipse cx="45" cy="56" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
-    <path d="M52 96 l-6 10 M68 96 l6 10" stroke="#E08A2A" stroke-width="3.4" stroke-linecap="round"/>
-  </svg>`;
-}
+function svgPtera(){ return charImg('dino/baby-ptera', '아기 프테라'); }
 
-function svgStego(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M30 56 l9 -16 l9 16 l9 -18 l9 18 l9 -16 l9 16" fill="none" stroke="#F4A28C" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M30 56 l9 -16 l9 16 l9 -18 l9 18 l9 -16 l9 16" fill="none" stroke="#D97F66" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M28 92 q-20 2 -18 -14 q5 8 16 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="8" stroke-linecap="round"/>
-    <ellipse cx="62" cy="86" rx="33" ry="23" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="60" cy="92" rx="17" ry="12" fill="#DFF5C9"/>
-    <ellipse cx="46" cy="105" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <ellipse cx="76" cy="105" rx="10" ry="6" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.4"/>
-    <circle cx="91" cy="72" r="15" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <circle cx="94" cy="68" r="4.4" fill="#3B322C"/><circle cx="95.2" cy="66.6" r="1.6" fill="#fff"/>
-    <path d="M99 78 q6 3 2 7" fill="none" stroke="#5CA83F" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="84" cy="82" rx="4.6" ry="3" fill="#FFB3A7" opacity=".7"/>
-  </svg>`;
-}
+function svgStego(){ return charImg('dino/baby-stego', '아기 스테고'); }
 
 function svgEgg(){
   return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
@@ -1185,436 +1039,34 @@ function svgEggMini(){
   return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true"><ellipse cx="60" cy="66" rx="34" ry="42" fill="#FFF8E8" stroke="#D9C39A" stroke-width="6"/></svg>`;
 }
 /* ---- 2·3단계 진화 포켓몬 ---- */
-function svgPichu(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <g transform="translate(60,66) scale(0.84) translate(-60,-66)">
-    <ellipse cx="60" cy="95" rx="24" ry="16" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
-    <ellipse cx="48" cy="107" rx="8" ry="5" fill="#FFE066" stroke="#DDB225" stroke-width="2.4"/>
-    <ellipse cx="72" cy="107" rx="8" ry="5" fill="#FFE066" stroke="#DDB225" stroke-width="2.4"/>
-    <ellipse cx="37" cy="32" rx="8" ry="22" transform="rotate(-16 37 32)" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
-    <ellipse cx="33" cy="13" rx="5.6" ry="9" transform="rotate(-16 33 13)" fill="#3B322C"/>
-    <ellipse cx="83" cy="32" rx="8" ry="22" transform="rotate(16 83 32)" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
-    <ellipse cx="87" cy="13" rx="5.6" ry="9" transform="rotate(16 87 13)" fill="#3B322C"/>
-    <circle cx="60" cy="63" r="31" fill="#FFE066" stroke="#DDB225" stroke-width="3"/>
-    <circle cx="40" cy="78" r="8.4" fill="#FF9A9A" opacity=".9"/>
-    <circle cx="80" cy="78" r="8.4" fill="#FF9A9A" opacity=".9"/>
-    <circle cx="49" cy="60" r="5.8" fill="#3B322C"/><circle cx="51" cy="58" r="2.2" fill="#fff"/>
-    <circle cx="71" cy="60" r="5.8" fill="#3B322C"/><circle cx="73" cy="58" r="2.2" fill="#fff"/>
-    <path d="M56 70 h8" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M51 76 q5 7 9 0 q5 7 9 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-  </svg>`;
-}
-function svgRaichu(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M84 92 L104 80 L96 75 L113 55 L93 65 L99 70 L82 83 Z" fill="#FFC24D" stroke="#D99A22" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="58" cy="90" rx="30" ry="21" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
-    <ellipse cx="58" cy="96" rx="16" ry="11" fill="#FFE9B0"/>
-    <ellipse cx="42" cy="107" rx="10" ry="6" fill="#B98550" stroke="#8F6236" stroke-width="2.4"/>
-    <ellipse cx="74" cy="107" rx="10" ry="6" fill="#B98550" stroke="#8F6236" stroke-width="2.4"/>
-    <ellipse cx="34" cy="26" rx="6" ry="22" transform="rotate(-18 34 26)" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
-    <ellipse cx="30" cy="7" rx="5" ry="8" transform="rotate(-18 30 7)" fill="#8F6236"/>
-    <ellipse cx="86" cy="26" rx="6" ry="22" transform="rotate(18 86 26)" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
-    <ellipse cx="90" cy="7" rx="5" ry="8" transform="rotate(18 90 7)" fill="#8F6236"/>
-    <circle cx="60" cy="56" r="29" fill="#FFC24D" stroke="#D99A22" stroke-width="3"/>
-    <circle cx="43" cy="70" r="7" fill="#FFE066"/>
-    <circle cx="77" cy="70" r="7" fill="#FFE066"/>
-    <circle cx="50" cy="53" r="5.2" fill="#3B322C"/><circle cx="51.8" cy="51.2" r="1.9" fill="#fff"/>
-    <circle cx="70" cy="53" r="5.2" fill="#3B322C"/><circle cx="71.8" cy="51.2" r="1.9" fill="#fff"/>
-    <path d="M56 62 h8 l-4 4 z" fill="#3B322C"/>
-    <path d="M52 68 q4 6 8 0 q4 6 8 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgIvysaur(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="58" cy="92" rx="32" ry="22" fill="#9FE3C4" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="58" cy="98" rx="17" ry="12" fill="#D8F7E9"/>
-    <ellipse cx="34" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <ellipse cx="82" cy="108" rx="10" ry="6" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <path d="M78 76 q-4 -16 6 -24" stroke="#7FCFAF" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M72 30 q9 -11 18 -4" fill="none" stroke="#7FCFAF" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="89" cy="38" rx="14" ry="17" transform="rotate(14 89 38)" fill="#F7A8C4" stroke="#D97FA2" stroke-width="3"/>
-    <path d="M89 24 q7 13 0 26" fill="none" stroke="#D97FA2" stroke-width="2.2"/>
-    <path d="M36 44 L25 20 L53 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M80 44 L91 20 L63 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="58" cy="62" r="28" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="42" cy="48" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
-    <ellipse cx="47" cy="62" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="48.7" cy="59.6" r="2" fill="#fff"/>
-    <ellipse cx="70" cy="62" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="71.7" cy="59.6" r="2" fill="#fff"/>
-    <ellipse cx="36" cy="73" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
-    <ellipse cx="80" cy="73" rx="6" ry="4" fill="#FFB3C1" opacity=".65"/>
-    <path d="M51 76 q7 6 14 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgVenusaur(){
-  function petal(rot, fill){
-    return `<g transform="rotate(${rot})"><ellipse cx="0" cy="-14" rx="8.5" ry="14" fill="${fill}" stroke="#D97FA2" stroke-width="2.2"/></g>`;
-  }
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="54" cy="94" rx="38" ry="23" fill="#8FD9B6" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="54" cy="100" rx="19" ry="12" fill="#D8F7E9"/>
-    <ellipse cx="28" cy="110" rx="11" ry="6.5" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <ellipse cx="80" cy="110" rx="11" ry="6.5" fill="#8FD9B6" stroke="#54B48C" stroke-width="2.4"/>
-    <g transform="translate(90,34)">
-      ${petal(180, '#E97C9A')}${petal(120, '#E97C9A')}${petal(240, '#E97C9A')}
-      ${petal(0, '#F7A8C4')}${petal(60, '#F7A8C4')}${petal(300, '#F7A8C4')}
-      <circle r="9" fill="#FFD84D" stroke="#E0A92A" stroke-width="2.4"/>
-    </g>
-    <path d="M30 46 L18 20 L50 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M78 44 L90 20 L60 34 Z" fill="#A9E7CC" stroke="#54B48C" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="54" cy="64" r="27" fill="#A9E7CC" stroke="#54B48C" stroke-width="3"/>
-    <ellipse cx="40" cy="52" rx="5" ry="3.4" fill="#7FCFAF" opacity=".9"/>
-    <ellipse cx="44" cy="64" rx="5" ry="6.2" fill="#3B322C"/><circle cx="45.6" cy="61.8" r="1.9" fill="#fff"/>
-    <ellipse cx="66" cy="64" rx="5" ry="6.2" fill="#3B322C"/><circle cx="67.6" cy="61.8" r="1.9" fill="#fff"/>
-    <ellipse cx="32" cy="75" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
-    <ellipse cx="76" cy="75" rx="6" ry="4" fill="#FFB3C1" opacity=".6"/>
-    <path d="M46 78 q9 7 18 0 q-9 4 -18 0 z" fill="#7FCFAF" stroke="#54B48C" stroke-width="2"/>
-  </svg>`;
-}
-function svgCharmeleon(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M28 92 q-16 0 -12 -18 q8 8 7 14 q7 -12 16 -3 z" fill="#FF8B4A" stroke="#D06A2A" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M25 78 q-7 -12 5 -19 q-2 9 7 12 q-8 2 -12 7 z" fill="#FFC24D"/>
-    <ellipse cx="60" cy="90" rx="30" ry="22" fill="#F2704E" stroke="#C2482A" stroke-width="3"/>
-    <ellipse cx="60" cy="96" rx="16" ry="12" fill="#FFD9A8"/>
-    <ellipse cx="42" cy="107" rx="10" ry="6" fill="#F2704E" stroke="#C2482A" stroke-width="2.4"/>
-    <ellipse cx="78" cy="107" rx="10" ry="6" fill="#F2704E" stroke="#C2482A" stroke-width="2.4"/>
-    <path d="M58 28 l7 -15 l6 15 z" fill="#F2704E" stroke="#C2482A" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="60" cy="54" r="27" fill="#F2704E" stroke="#C2482A" stroke-width="3"/>
-    <path d="M79 61 q13 3 11 12 q-10 2 -14 -5" fill="#F2704E" stroke="#C2482A" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="48" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="49.7" cy="49.6" r="2" fill="#fff"/>
-    <ellipse cx="70" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="71.7" cy="49.6" r="2" fill="#fff"/>
-    <path d="M51 66 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgCharizard(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M34 74 q-26 -28 -8 -48 q9 16 24 26 z" fill="#7FD8C8" stroke="#4FA997" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M86 74 q26 -28 8 -48 q-9 16 -24 26 z" fill="#7FD8C8" stroke="#4FA997" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M28 96 q-15 -2 -11 -19 q8 8 6 13 q8 -12 17 -2 z" fill="#FFB347" stroke="#E08A2A" stroke-width="2.4"/>
-    <path d="M24 80 q-9 -13 5 -21 q-2 10 8 14 q-9 2 -13 7 z" fill="#FF7B39"/>
-    <ellipse cx="60" cy="88" rx="26" ry="22" fill="#FF9D45" stroke="#D97A28" stroke-width="3"/>
-    <ellipse cx="60" cy="94" rx="14" ry="13" fill="#FFD9A8"/>
-    <ellipse cx="44" cy="107" rx="10" ry="6" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4"/>
-    <ellipse cx="76" cy="107" rx="10" ry="6" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4"/>
-    <path d="M58 30 l7 -16 l6 16 z" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="62" cy="56" r="25" fill="#FF9D45" stroke="#D97A28" stroke-width="3"/>
-    <path d="M80 62 q14 3 11 13 q-11 2 -15 -5" fill="#FF9D45" stroke="#D97A28" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="52" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="53.6" cy="51.8" r="1.9" fill="#fff"/>
-    <ellipse cx="72" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="73.6" cy="51.8" r="1.9" fill="#fff"/>
-    <path d="M55 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgWartortle(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M26 94 q-14 -4 -12 8 q4 9 14 2" fill="#F7E9D2" stroke="#DCC7A4" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="90" rx="33" ry="23" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
-    <ellipse cx="60" cy="92" rx="22" ry="15" fill="#C98A54" stroke="#9A6437" stroke-width="2.6"/>
-    <path d="M42 88 h36 M44 98 h32" stroke="#9A6437" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="30" cy="82" rx="9" ry="13" transform="rotate(-26 30 82)" fill="#A8DCF5" stroke="#4E9CC4" stroke-width="2.4"/>
-    <ellipse cx="90" cy="82" rx="9" ry="13" transform="rotate(26 90 82)" fill="#A8DCF5" stroke="#4E9CC4" stroke-width="2.4"/>
-    <circle cx="60" cy="52" r="29" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
-    <ellipse cx="60" cy="38" rx="15" ry="9" fill="#CBEAF8" opacity=".75"/>
-    <ellipse cx="48" cy="52" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="49.7" cy="49.6" r="2" fill="#fff"/>
-    <ellipse cx="72" cy="52" rx="5.4" ry="6.8" fill="#3B322C"/><circle cx="73.7" cy="49.6" r="2" fill="#fff"/>
-    <ellipse cx="36" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".55"/>
-    <ellipse cx="84" cy="64" rx="6" ry="4" fill="#FFB3C1" opacity=".55"/>
-    <path d="M50 66 q10 9 20 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgBlastoise(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <rect x="22" y="48" width="13" height="30" rx="6.5" transform="rotate(-14 28 62)" fill="#C3CDD6" stroke="#7E8B95" stroke-width="2.6"/>
-    <rect x="85" y="48" width="13" height="30" rx="6.5" transform="rotate(14 91 62)" fill="#C3CDD6" stroke="#7E8B95" stroke-width="2.6"/>
-    <ellipse cx="60" cy="88" rx="38" ry="27" fill="#C98A54" stroke="#9A6437" stroke-width="3"/>
-    <ellipse cx="60" cy="90" rx="25" ry="18" fill="#F4D7A9" stroke="#C88E52" stroke-width="2.2"/>
-    <path d="M38 84 h44 M40 96 h40" stroke="#C88E52" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="24" cy="104" rx="11" ry="7" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.6"/>
-    <ellipse cx="96" cy="104" rx="11" ry="7" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.6"/>
-    <circle cx="60" cy="54" r="26" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="3"/>
-    <ellipse cx="60" cy="42" rx="13" ry="7.5" fill="#CBEAF8" opacity=".75"/>
-    <ellipse cx="50" cy="54" rx="5" ry="6.4" fill="#3B322C"/><circle cx="51.6" cy="51.8" r="1.9" fill="#fff"/>
-    <ellipse cx="70" cy="54" rx="5" ry="6.4" fill="#3B322C"/><circle cx="71.6" cy="51.8" r="1.9" fill="#fff"/>
-    <path d="M50 66 q10 9 20 0" fill="none" stroke="#3B322C" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M38 34 l-6 -12 l10 6 z" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.2"/>
-    <path d="M82 34 l6 -12 l-10 6 z" fill="#7FC6E8" stroke="#4E9CC4" stroke-width="2.2"/>
-  </svg>`;
-}
-function svgEevee(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M86 88 q26 -8 20 -34 q-4 -12 -15 -9 q11 8 5 19 q-8 15 -18 14 z" fill="#D9BE93" stroke="#B99B72" stroke-width="2.8" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="92" rx="28" ry="20" fill="#D9BE93" stroke="#B99B72" stroke-width="3"/>
-    <path d="M35 79 q25 15 50 0 q-9 17 -25 17 q-16 0 -25 -17 z" fill="#FFF3DC" stroke="#E3CFAE" stroke-width="2.4"/>
-    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#C9AC80" stroke="#B99B72" stroke-width="2.2"/>
-    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#C9AC80" stroke="#B99B72" stroke-width="2.2"/>
-    <path d="M38 42 L20 8 L58 30 Z" fill="#B08A5E" stroke="#8C6A43" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M41 39 L29 17 L53 32 Z" fill="#8C6A43"/>
-    <path d="M82 42 L100 8 L62 30 Z" fill="#B08A5E" stroke="#8C6A43" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M79 39 L91 17 L67 32 Z" fill="#8C6A43"/>
-    <circle cx="60" cy="58" r="27" fill="#D9BE93" stroke="#B99B72" stroke-width="3"/>
-    <circle cx="50" cy="56" r="5.6" fill="#4A3B2A"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
-    <circle cx="70" cy="56" r="5.6" fill="#4A3B2A"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
-    <ellipse cx="60" cy="66" rx="3.4" ry="2.6" fill="#4A3B2A"/>
-    <path d="M54 71 q6 6 12 0" fill="none" stroke="#4A3B2A" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="40" cy="66" rx="5.4" ry="3.4" fill="#FFB3A7" opacity=".6"/>
-    <ellipse cx="80" cy="66" rx="5.4" ry="3.4" fill="#FFB3A7" opacity=".6"/>
-  </svg>`;
-}
-function svgVaporeon(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M88 92 q28 6 22 -26 q-4 12 -16 14 q-6 1 -8 -2 z" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="92" rx="28" ry="20" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="3"/>
-    <path d="M36 80 q24 14 48 0 q-9 16 -24 16 q-15 0 -24 -16 z" fill="#F4FCFF" stroke="#CFE9F5" stroke-width="2.4"/>
-    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.2"/>
-    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="2.2"/>
-    <path d="M40 44 q-8 -22 4 -24 q6 10 10 22 z" fill="#A8E4F7" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M80 44 q8 -22 -4 -24 q-6 10 -10 22 z" fill="#A8E4F7" stroke="#4FA6CC" stroke-width="2.8" stroke-linejoin="round"/>
-    <circle cx="60" cy="58" r="27" fill="#8FD0F5" stroke="#4FA6CC" stroke-width="3"/>
-    <circle cx="50" cy="56" r="5.6" fill="#3B322C"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
-    <circle cx="70" cy="56" r="5.6" fill="#3B322C"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
-    <ellipse cx="60" cy="66" rx="3.2" ry="2.4" fill="#3B322C"/>
-    <path d="M54 71 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M44 84 q6 -4 10 0 M68 84 q6 -4 10 0" stroke="#4FA6CC" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgFlareon(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M88 86 q26 -4 24 -30 q-6 -14 -16 -10 q12 10 5 20 q-7 12 -13 12 z" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.8" stroke-linejoin="round"/>
-    <circle cx="36" cy="58" r="13" fill="#FFC08A"/>
-    <circle cx="30" cy="44" r="10" fill="#FFC08A"/>
-    <circle cx="44" cy="36" r="11" fill="#FFC08A"/>
-    <circle cx="60" cy="30" r="12" fill="#FFC08A"/>
-    <circle cx="76" cy="36" r="11" fill="#FFC08A"/>
-    <circle cx="86" cy="46" r="10" fill="#FFC08A"/>
-    <ellipse cx="60" cy="92" rx="27" ry="20" fill="#FF9C5B" stroke="#D97A38" stroke-width="3"/>
-    <ellipse cx="44" cy="108" rx="9" ry="5.5" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.2"/>
-    <ellipse cx="76" cy="108" rx="9" ry="5.5" fill="#FF9C5B" stroke="#D97A38" stroke-width="2.2"/>
-    <circle cx="60" cy="58" r="26" fill="#FFB877" stroke="#D97A38" stroke-width="3"/>
-    <circle cx="50" cy="56" r="5.6" fill="#3B322C"/><circle cx="51.9" cy="54" r="2.1" fill="#fff"/>
-    <circle cx="70" cy="56" r="5.6" fill="#3B322C"/><circle cx="71.9" cy="54" r="2.1" fill="#fff"/>
-    <ellipse cx="60" cy="66" rx="3.2" ry="2.4" fill="#3B322C"/>
-    <path d="M54 71 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="40" cy="66" rx="5.4" ry="3.4" fill="#FF7B6B" opacity=".55"/>
-    <ellipse cx="80" cy="66" rx="5.4" ry="3.4" fill="#FF7B6B" opacity=".55"/>
-  </svg>`;
-}
-function svgIgglybuff(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <circle cx="60" cy="64" r="34" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
-    <path d="M56 30 q-2 -14 8 -16 q10 4 6 16" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.8" stroke-linejoin="round"/>
-    <ellipse cx="46" cy="62" rx="7.6" ry="9.8" fill="#8A4A5E"/><circle cx="48.6" cy="58.2" r="2.8" fill="#fff"/>
-    <ellipse cx="74" cy="62" rx="7.6" ry="9.8" fill="#8A4A5E"/><circle cx="76.6" cy="58.2" r="2.8" fill="#fff"/>
-    <ellipse cx="34" cy="78" rx="6.6" ry="4.4" fill="#FF8FAE" opacity=".8"/>
-    <ellipse cx="86" cy="78" rx="6.6" ry="4.4" fill="#FF8FAE" opacity=".8"/>
-    <path d="M54 80 q6 7 12 0" fill="none" stroke="#8A4A5E" stroke-width="2.6" stroke-linecap="round"/>
-    <ellipse cx="34" cy="100" rx="8" ry="5" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.2"/>
-    <ellipse cx="86" cy="100" rx="8" ry="5" fill="#FFC7DC" stroke="#F094B4" stroke-width="2.2"/>
-  </svg>`;
-}
-function svgWigglytuff(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="34" cy="26" rx="11" ry="22" transform="rotate(-14 34 26)" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
-    <ellipse cx="86" cy="26" rx="11" ry="22" transform="rotate(14 86 26)" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
-    <circle cx="60" cy="66" r="38" fill="#FFC7DC" stroke="#F094B4" stroke-width="3"/>
-    <ellipse cx="60" cy="86" rx="20" ry="15" fill="#FFF6FA" opacity=".9"/>
-    <ellipse cx="46" cy="62" rx="7.6" ry="9.8" fill="#2E8E8A"/><circle cx="48.6" cy="58.2" r="2.8" fill="#fff"/>
-    <ellipse cx="74" cy="62" rx="7.6" ry="9.8" fill="#2E8E8A"/><circle cx="76.6" cy="58.2" r="2.8" fill="#fff"/>
-    <ellipse cx="32" cy="80" rx="7" ry="4.6" fill="#FF8FAE" opacity=".85"/>
-    <ellipse cx="88" cy="80" rx="7" ry="4.6" fill="#FF8FAE" opacity=".85"/>
-    <path d="M52 82 q8 10 16 0 q-8 4 -16 0 z" fill="#B23A5A" stroke="#B23A5A" stroke-width="2" stroke-linejoin="round"/>
-  </svg>`;
-}
-function svgDratini(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M28 98 q16 7 32 0 q18 -8 24 -22" fill="none" stroke="#9FD8F5" stroke-width="19" stroke-linecap="round"/>
-    <path d="M28 98 q16 7 32 0 q18 -8 24 -22" fill="none" stroke="#DCF3FF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-    <circle cx="82" cy="54" r="20" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="3"/>
-    <path d="M82 34 q-3 -14 7 -17 q5 9 -1 17" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="75" cy="52" r="4.6" fill="#3B322C"/><circle cx="76.4" cy="50.4" r="1.7" fill="#fff"/>
-    <circle cx="89" cy="52" r="4.6" fill="#3B322C"/><circle cx="90.4" cy="50.4" r="1.7" fill="#fff"/>
-    <path d="M78 62 q4 4 8 0" fill="none" stroke="#3B322C" stroke-width="2.2" stroke-linecap="round"/>
-    <ellipse cx="68" cy="62" rx="4.6" ry="3" fill="#FFB3A7" opacity=".6"/>
-    <circle cx="56" cy="90" r="4" fill="#DCF3FF" opacity=".9"/>
-  </svg>`;
-}
-function svgDragonair(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M18 106 q20 10 40 1 q26 -11 34 -34" fill="none" stroke="#7FC6E8" stroke-width="17" stroke-linecap="round"/>
-    <path d="M18 106 q20 10 40 1 q26 -11 34 -34" fill="none" stroke="#D6F0FB" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-    <circle cx="50" cy="99" r="5" fill="#A8E4F7"/>
-    <circle cx="68" cy="90" r="5" fill="#A8E4F7"/>
-    <circle cx="84" cy="74" r="5" fill="#A8E4F7"/>
-    <path d="M78 44 q-12 -20 2 -28 q10 10 6 22" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M96 44 q14 -16 4 -26 q-10 8 -10 20" fill="#FFFFFF" stroke="#5FAFD0" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M88 28 q2 -14 10 -16 q-2 10 -4 16" fill="#A8E4F7" stroke="#5FAFD0" stroke-width="2.2" stroke-linejoin="round"/>
-    <circle cx="88" cy="52" r="19" fill="#7FC6E8" stroke="#4FA6CC" stroke-width="3"/>
-    <circle cx="82" cy="50" r="4.6" fill="#3B322C"/><circle cx="83.4" cy="48.4" r="1.7" fill="#fff"/>
-    <circle cx="95" cy="50" r="4.6" fill="#3B322C"/><circle cx="96.4" cy="48.4" r="1.7" fill="#fff"/>
-    <path d="M85 59 q4 4 8 0" fill="none" stroke="#3B322C" stroke-width="2.2" stroke-linecap="round"/>
-    <ellipse cx="75" cy="60" rx="4.4" ry="3" fill="#FFB3A7" opacity=".6"/>
-  </svg>`;
-}
-function svgDragonite(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M40 66 q-22 -22 -8 -40 q12 12 26 22 z" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M80 66 q22 -22 8 -40 q-12 12 -26 22 z" fill="#9FD8F5" stroke="#5FAFD0" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M32 92 q-16 0 -13 -16 q8 7 7 12 q7 -11 15 -3 z" fill="#F2A65A" stroke="#C98338" stroke-width="2.6"/>
-    <ellipse cx="60" cy="90" rx="28" ry="22" fill="#F2A65A" stroke="#C98338" stroke-width="3"/>
-    <ellipse cx="60" cy="94" rx="16" ry="13" fill="#FFF1D6"/>
-    <ellipse cx="44" cy="108" rx="10" ry="6" fill="#F2A65A" stroke="#C98338" stroke-width="2.4"/>
-    <ellipse cx="76" cy="108" rx="10" ry="6" fill="#F2A65A" stroke="#C98338" stroke-width="2.4"/>
-    <path d="M58 34 l6 -16 l7 16 z" fill="#F2A65A" stroke="#C98338" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="62" cy="56" r="25" fill="#F2A65A" stroke="#C98338" stroke-width="3"/>
-    <path d="M80 62 q14 3 11 13 q-11 2 -15 -5" fill="#F2A65A" stroke="#C98338" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="52" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="53.6" cy="51.8" r="1.9" fill="#fff"/>
-    <ellipse cx="72" cy="54" rx="5.2" ry="6.4" fill="#3B322C"/><circle cx="73.6" cy="51.8" r="1.9" fill="#fff"/>
-    <path d="M55 68 q9 8 18 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`;
-}
+function svgPichu(){ return charImg('pokemon/pichu', '피츄'); }
+function svgRaichu(){ return charImg('pokemon/raichu', '라이츄'); }
+function svgIvysaur(){ return charImg('pokemon/ivysaur', '이상해풀'); }
+function svgVenusaur(){ return charImg('pokemon/venusaur', '이상해꽃'); }
+function svgCharmeleon(){ return charImg('pokemon/charmeleon', '리자드'); }
+function svgCharizard(){ return charImg('pokemon/charizard', '리자몽'); }
+function svgWartortle(){ return charImg('pokemon/wartortle', '어니부기'); }
+function svgBlastoise(){ return charImg('pokemon/blastoise', '거북왕'); }
+function svgEevee(){ return charImg('pokemon/eevee', '이브이'); }
+function svgVaporeon(){ return charImg('pokemon/vaporeon', '샤미드'); }
+function svgFlareon(){ return charImg('pokemon/flareon', '부스터'); }
+function svgIgglybuff(){ return charImg('pokemon/igglybuff', '푸푸린'); }
+function svgWigglytuff(){ return charImg('pokemon/wigglytuff', '푸크린'); }
+function svgDratini(){ return charImg('pokemon/dratini', '미뇽'); }
+function svgDragonair(){ return charImg('pokemon/dragonair', '신뇽'); }
+function svgDragonite(){ return charImg('pokemon/dragonite', '망나뇽'); }
 
 /* ---- 어른 공룡 · 안킬로 ---- */
-function svgTrexAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M30 78 q-32 14 -30 -18 q6 16 28 10" fill="#8FD46B" stroke="#5CA83F" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M4 66 l-2 -10 l9 6 z M12 62 l0 -10 l8 8 z" fill="#5CA83F"/>
-    <ellipse cx="56" cy="76" rx="38" ry="30" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="54" cy="82" rx="23" ry="19" fill="#DFF5C9"/>
-    <path d="M40 98 l-8 18" stroke="#8FD46B" stroke-width="14" stroke-linecap="round"/>
-    <path d="M72 98 l6 18" stroke="#8FD46B" stroke-width="14" stroke-linecap="round"/>
-    <ellipse cx="29" cy="117" rx="11" ry="5.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.2"/>
-    <ellipse cx="80" cy="117" rx="11" ry="5.5" fill="#8FD46B" stroke="#5CA83F" stroke-width="2.2"/>
-    <path d="M30 62 l-8 -14 l12 3 z" fill="#5CA83F"/>
-    <path d="M44 54 l-7 -15 l12 5 z" fill="#5CA83F"/>
-    <path d="M58 50 l-4 -15 l10 7 z" fill="#5CA83F"/>
-    <path d="M84 70 q12 4 10 14" stroke="#5CA83F" stroke-width="8" stroke-linecap="round" fill="none"/>
-    <circle cx="70" cy="38" r="31" fill="#8FD46B" stroke="#5CA83F" stroke-width="3"/>
-    <path d="M86 46 q24 3 21 19 q-19 6 -27 -7" fill="#9BDD78" stroke="#5CA83F" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M78 58 l4 9 l4 -9 l4 9 l4 -9 l4 9 l3 -9" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="62" cy="32" r="6.6" fill="#3B322C"/><circle cx="64" cy="29.6" r="2.3" fill="#fff"/>
-    <ellipse cx="48" cy="48" rx="6.4" ry="4.2" fill="#FFB3A7" opacity=".7"/>
-  </svg>`;
-}
-function svgTriAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <circle cx="60" cy="48" r="42" fill="#BFEBA6" stroke="#6FBF47" stroke-width="3" stroke-dasharray="10 7"/>
-    <path d="M30 30 l-8 -26 l18 14 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M90 30 l8 -26 l-18 14 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M60 20 l4 -22 l8 18 z" fill="#F5E1B0" stroke="#C99A45" stroke-width="2.6" stroke-linejoin="round"/>
-    <ellipse cx="60" cy="82" rx="39" ry="28" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="60" cy="90" rx="22" ry="17" fill="#DFF5C9"/>
-    <ellipse cx="30" cy="106" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
-    <ellipse cx="90" cy="106" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
-    <path d="M26 96 q-14 0 -12 -12 q7 6 14 4 z" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6" stroke-linejoin="round"/>
-    <circle cx="60" cy="58" r="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="47" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="48.7" cy="49.6" r="2" fill="#fff"/>
-    <ellipse cx="73" cy="52" rx="5.4" ry="6.6" fill="#3B322C"/><circle cx="74.7" cy="49.6" r="2" fill="#fff"/>
-    <ellipse cx="35" cy="66" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
-    <ellipse cx="85" cy="66" rx="6" ry="4" fill="#FFB3A7" opacity=".7"/>
-    <path d="M48 70 q12 17 24 0 q-12 7 -24 0 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
-  </svg>`;
-}
-function svgBrachioAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M32 92 q-24 10 -24 -12 q6 10 20 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <ellipse cx="58" cy="82" rx="36" ry="26" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="56" cy="90" rx="20" ry="14" fill="#DFF5C9"/>
-    <path d="M40 102 l-4 14" stroke="#A8E88F" stroke-width="13" stroke-linecap="round"/>
-    <path d="M76 102 l4 14" stroke="#A8E88F" stroke-width="13" stroke-linecap="round"/>
-    <ellipse cx="33" cy="117" rx="9" ry="5" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.2"/>
-    <ellipse cx="83" cy="117" rx="9" ry="5" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.2"/>
-    <path d="M74 74 q4 -32 14 -46" stroke="#A8E88F" stroke-width="19" stroke-linecap="round" fill="none"/>
-    <circle cx="92" cy="24" r="16" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="101" cy="28" rx="10" ry="7.5" fill="#B8EFA2" stroke="#5CA83F" stroke-width="2.2"/>
-    <circle cx="88" cy="20" r="4.2" fill="#3B322C"/><circle cx="89.4" cy="18.4" r="1.6" fill="#fff"/>
-    <circle cx="97" cy="18" r="4.2" fill="#3B322C"/><circle cx="98.4" cy="16.4" r="1.6" fill="#fff"/>
-    <ellipse cx="84" cy="33" rx="4.6" ry="3" fill="#FFB3A7" opacity=".75"/>
-    <circle cx="46" cy="72" r="6" fill="#8FD46B" opacity=".5"/>
-    <circle cx="64" cy="66" r="4" fill="#8FD46B" opacity=".45"/>
-  </svg>`;
-}
-function svgPteraAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M56 68 q-46 -34 -54 4 q26 -10 52 8 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M64 68 q46 -34 54 4 q-26 -10 -52 8 z" fill="#C6F0CF" stroke="#6BBF87" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M58 84 q-2 14 2 22" stroke="#A8E88F" stroke-width="16" stroke-linecap="round"/>
-    <ellipse cx="60" cy="86" rx="13" ry="20" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="60" cy="90" rx="7" ry="12" fill="#DFF5C9"/>
-    <path d="M60 26 l20 -20 l-3 24 z" fill="#F4A28C" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
-    <circle cx="60" cy="44" r="18" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <path d="M60 50 l30 8 l-30 6 z" fill="#F2C57C" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="53" cy="40" r="4.8" fill="#3B322C"/><circle cx="54.4" cy="38.4" r="1.7" fill="#fff"/>
-    <circle cx="68" cy="40" r="4.8" fill="#3B322C"/><circle cx="69.4" cy="38.4" r="1.7" fill="#fff"/>
-    <ellipse cx="45" cy="52" rx="4.8" ry="3.2" fill="#FFB3A7" opacity=".75"/>
-    <path d="M52 104 l-8 10 M68 104 l8 10" stroke="#E08A2A" stroke-width="3.4" stroke-linecap="round"/>
-  </svg>`;
-}
-function svgStegoAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <path d="M32 44 l10 -18 l10 18 l10 -20 l10 20 l10 -18 l10 18" fill="none" stroke="#F4A28C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M32 44 l10 -18 l10 18 l10 -20 l10 20 l10 -18 l10 18" fill="none" stroke="#D97F66" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M24 92 q-22 4 -20 -14 q6 9 18 6" fill="#A8E88F" stroke="#5CA83F" stroke-width="9" stroke-linecap="round"/>
-    <path d="M6 74 l-4 -10 l9 5 z M14 70 l-1 -10 l7 7 z" fill="#D97F66"/>
-    <ellipse cx="60" cy="84" rx="38" ry="27" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <ellipse cx="58" cy="92" rx="21" ry="15" fill="#DFF5C9"/>
-    <ellipse cx="38" cy="108" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
-    <ellipse cx="82" cy="108" rx="12" ry="7" fill="#A8E88F" stroke="#5CA83F" stroke-width="2.6"/>
-    <circle cx="92" cy="66" r="17" fill="#A8E88F" stroke="#5CA83F" stroke-width="3"/>
-    <circle cx="96" cy="62" r="4.6" fill="#3B322C"/><circle cx="97.4" cy="60.4" r="1.7" fill="#fff"/>
-    <circle cx="88" cy="60" r="4.6" fill="#3B322C"/><circle cx="89.4" cy="58.4" r="1.7" fill="#fff"/>
-    <path d="M101 74 q6 3 2 8" fill="none" stroke="#5CA83F" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="84" cy="76" rx="4.6" ry="3" fill="#FFB3A7" opacity=".7"/>
-  </svg>`;
-}
-function svgAnkyro(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="58" cy="88" rx="34" ry="22" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="3"/>
-    <ellipse cx="58" cy="92" rx="20" ry="13" fill="#E4EFF7"/>
-    <path d="M86 90 q14 4 16 14" stroke="#A9C2D6" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle cx="104" cy="104" r="11" fill="#C3D4E2" stroke="#6E8AA3" stroke-width="2.8"/>
-    <path d="M98 98 l-4 -6 M110 98 l4 -6 M104 94 l0 -6" stroke="#6E8AA3" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="36" cy="104" rx="10" ry="6" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.4"/>
-    <ellipse cx="64" cy="104" rx="10" ry="6" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.4"/>
-    <circle cx="34" cy="70" r="22" fill="#B9CFE0" stroke="#6E8AA3" stroke-width="3"/>
-    <circle cx="27" cy="66" r="4.8" fill="#3B322C"/><circle cx="28.4" cy="64.4" r="1.7" fill="#fff"/>
-    <circle cx="41" cy="66" r="4.8" fill="#3B322C"/><circle cx="42.4" cy="64.4" r="1.7" fill="#fff"/>
-    <path d="M30 78 q5 5 10 0" fill="none" stroke="#3B322C" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="22" cy="76" rx="4.6" ry="3" fill="#FFB3A7" opacity=".65"/>
-    <circle cx="56" cy="70" r="4" fill="#8EACC4" opacity=".7"/>
-    <circle cx="76" cy="78" r="4" fill="#8EACC4" opacity=".7"/>
-  </svg>`;
-}
-function svgAnkyroAdult(){
-  return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-    <ellipse cx="56" cy="84" rx="40" ry="26" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="3"/>
-    <ellipse cx="54" cy="90" rx="24" ry="16" fill="#E4EFF7"/>
-    <path d="M30 66 l-6 -14 l12 4 z M46 62 l-3 -16 l11 7 z M64 62 l2 -16 l9 9 z" fill="#8EACC4" stroke="#6E8AA3" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M88 86 q16 2 18 16" stroke="#A9C2D6" stroke-width="11" stroke-linecap="round" fill="none"/>
-    <circle cx="108" cy="104" r="13" fill="#C3D4E2" stroke="#6E8AA3" stroke-width="2.8"/>
-    <path d="M100 96 l-5 -8 M114 96 l5 -8 M107 92 l0 -9 M101 106 l-6 4 M114 106 l6 4" stroke="#6E8AA3" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M32 100 l-4 14" stroke="#A9C2D6" stroke-width="13" stroke-linecap="round"/>
-    <path d="M70 100 l4 14" stroke="#A9C2D6" stroke-width="13" stroke-linecap="round"/>
-    <ellipse cx="26" cy="116" rx="9" ry="5" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.2"/>
-    <ellipse cx="76" cy="116" rx="9" ry="5" fill="#A9C2D6" stroke="#6E8AA3" stroke-width="2.2"/>
-    <circle cx="26" cy="62" r="24" fill="#B9CFE0" stroke="#6E8AA3" stroke-width="3"/>
-    <circle cx="19" cy="58" r="5" fill="#3B322C"/><circle cx="20.5" cy="56.4" r="1.8" fill="#fff"/>
-    <circle cx="34" cy="58" r="5" fill="#3B322C"/><circle cx="35.5" cy="56.4" r="1.8" fill="#fff"/>
-    <path d="M22 72 q6 6 12 0" fill="none" stroke="#3B322C" stroke-width="2.6" stroke-linecap="round"/>
-    <ellipse cx="13" cy="70" rx="5" ry="3.2" fill="#FFB3A7" opacity=".65"/>
-  </svg>`;
-}
-/* 공룡 알 : 종류별 색 점무늬 */
-function eggOf(a, b, tint){
-  return function(){
-    return `<svg viewBox="0 0 120 120" class="ch" aria-hidden="true">
-      <ellipse cx="60" cy="68" rx="31" ry="41" fill="${tint || '#FFF8E8'}" stroke="#D9C39A" stroke-width="3"/>
-      <circle cx="46" cy="54" r="7" fill="${a}" opacity=".9"/>
-      <circle cx="73" cy="70" r="8.5" fill="${b}" opacity=".9"/>
-      <circle cx="57" cy="92" r="5.5" fill="${a}" opacity=".8"/>
-      <circle cx="70" cy="44" r="4" fill="${b}" opacity=".7"/>
-      <ellipse cx="47" cy="38" rx="7" ry="11" fill="#FFFFFF" opacity=".8"/>
-      <path d="M40 80 q11 7 22 2" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-    </svg>`;
-  };
+function svgTrexAdult(){ return charImg('dino/adult-trex', '어른 티라노'); }
+function svgTriAdult(){ return charImg('dino/adult-tri', '어른 트리케라'); }
+function svgBrachioAdult(){ return charImg('dino/adult-brachio', '어른 브라키오'); }
+function svgPteraAdult(){ return charImg('dino/adult-ptera', '어른 프테라'); }
+function svgStegoAdult(){ return charImg('dino/adult-stego', '어른 스테고'); }
+function svgAnkyro(){ return charImg('dino/baby-ankyro', '아기 안킬로'); }
+function svgAnkyroAdult(){ return charImg('dino/adult-ankyro', '어른 안킬로'); }
+/* 공룡 알 : 종류별 알 이미지 */
+function eggOf(img, label){
+  return function(){ return charImg('dino/' + img, label); };
 }
 
 /* =========================================================
@@ -1631,12 +1083,12 @@ const LINES = {
     {key:'dratini', name:'미뇽 가족', stages:[{name:'미뇽', svg:svgDratini}, {name:'신뇽', svg:svgDragonair}, {name:'망나뇽', svg:svgDragonite}]}
   ],
   dino: [
-    {key:'trex', name:'티라노 가족', stages:[{name:'티라노 알', svg:eggOf('#CDEBB2', '#8FD46B')}, {name:'아기 티라노', svg:svgTrex}, {name:'어른 티라노', svg:svgTrexAdult}]},
-    {key:'tri', name:'트리케라 가족', stages:[{name:'트리케라 알', svg:eggOf('#FFE9B0', '#E9C46A', '#FFFBEE')}, {name:'아기 트리케라', svg:svgTri}, {name:'어른 트리케라', svg:svgTriAdult}]},
-    {key:'brachio', name:'브라키오 가족', stages:[{name:'브라키오 알', svg:eggOf('#CDEFFA', '#7FD0EC', '#F6FDFF')}, {name:'아기 브라키오', svg:svgBrachio}, {name:'어른 브라키오', svg:svgBrachioAdult}]},
-    {key:'ptera', name:'프테라 가족', stages:[{name:'프테라 알', svg:eggOf('#FFD6C9', '#F4A28C', '#FFFAF7')}, {name:'아기 프테라', svg:svgPtera}, {name:'어른 프테라', svg:svgPteraAdult}]},
-    {key:'stego', name:'스테고 가족', stages:[{name:'스테고 알', svg:eggOf('#FFD9CC', '#E9A08A')}, {name:'아기 스테고', svg:svgStego}, {name:'어른 스테고', svg:svgStegoAdult}]},
-    {key:'ankyro', name:'안킬로 가족', stages:[{name:'안킬로 알', svg:eggOf('#D9E6F0', '#A9C2D6', '#F8FBFE')}, {name:'아기 안킬로', svg:svgAnkyro}, {name:'어른 안킬로', svg:svgAnkyroAdult}]}
+    {key:'trex', name:'티라노 가족', stages:[{name:'티라노 알', svg:eggOf('trex-egg', '티라노 알')}, {name:'아기 티라노', svg:svgTrex}, {name:'어른 티라노', svg:svgTrexAdult}]},
+    {key:'tri', name:'트리케라 가족', stages:[{name:'트리케라 알', svg:eggOf('tri-egg', '트리케라 알')}, {name:'아기 트리케라', svg:svgTri}, {name:'어른 트리케라', svg:svgTriAdult}]},
+    {key:'brachio', name:'브라키오 가족', stages:[{name:'브라키오 알', svg:eggOf('brachio-egg', '브라키오 알')}, {name:'아기 브라키오', svg:svgBrachio}, {name:'어른 브라키오', svg:svgBrachioAdult}]},
+    {key:'ptera', name:'프테라 가족', stages:[{name:'프테라 알', svg:eggOf('ptera-egg', '프테라 알')}, {name:'아기 프테라', svg:svgPtera}, {name:'어른 프테라', svg:svgPteraAdult}]},
+    {key:'stego', name:'스테고 가족', stages:[{name:'스테고 알', svg:eggOf('stego-egg', '스테고 알')}, {name:'아기 스테고', svg:svgStego}, {name:'어른 스테고', svg:svgStegoAdult}]},
+    {key:'ankyro', name:'안킬로 가족', stages:[{name:'안킬로 알', svg:eggOf('ankyro-egg', '안킬로 알')}, {name:'아기 안킬로', svg:svgAnkyro}, {name:'어른 안킬로', svg:svgAnkyroAdult}]}
   ]
 };
 const EVO_REQ = [3, 3, 4];              // 단계별로 필요한 성장 포인트

@@ -701,8 +701,20 @@ body.vv-open{overflow:hidden}
 .vv-svg svg{display:block;width:100%;height:100%;overflow:visible}
 /* 캐릭터는 회전·큰 점프 없이 아주 미세하게만 숨 쉬어요 (iPad Safari 떨림 방지) */
 @keyframes vvBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-0.5vmin,0)}}
+/* 마을 친구들은 제자리 근처를 아주 느리게 산책해요.
+   위아래 흔들림·회전 없이 좌우로만 ±2~3vmin, 18~24초에 한 바퀴 (눈이 아프지 않게) */
+.vv-body{animation:vvStroll var(--st,19s) ease-in-out infinite;animation-delay:var(--sd,0s);will-change:transform}
+@keyframes vvStroll{
+  0%,6%{transform:translate3d(0,0,0)}
+  26%{transform:translate3d(var(--sx,3vmin),0,0)}
+  34%{transform:translate3d(var(--sx,3vmin),0,0)}
+  56%{transform:translate3d(0,0,0)}
+  76%{transform:translate3d(calc(var(--sx,3vmin) * -1),0,0)}
+  84%{transform:translate3d(calc(var(--sx,3vmin) * -1),0,0)}
+  100%{transform:translate3d(0,0,0)}
+}
 /* 잔잔 모드 : 배경·대기 애니메이션을 완전히 멈춤 (콕 눌렀을 때 반응은 그대로) */
-.vv.calm .vv-sun,.vv.calm .vv-cloud,.vv.calm .vv-birds,.vv.calm .vv-balloon,.vv.calm .vv-prop,.vv.calm .vv-prop svg,.vv.calm .vv-fly,.vv.calm .vv-smoke,.vv.calm .vv-svg{animation:none}
+.vv.calm .vv-body,.vv.calm .vv-sun,.vv.calm .vv-cloud,.vv.calm .vv-birds,.vv.calm .vv-balloon,.vv.calm .vv-prop,.vv.calm .vv-prop svg,.vv.calm .vv-fly,.vv.calm .vv-smoke,.vv.calm .vv-svg{animation:none}
 .vv.calm .vv-char.hop .vv-svg{animation:vvHop .66s cubic-bezier(.3,1.5,.5,1)}
 .vv-char.hop .vv-svg{animation:vvHop .66s cubic-bezier(.3,1.5,.5,1)}
 @keyframes vvHop{0%{transform:translate3d(0,0,0) scale(1,1)}22%{transform:translate3d(0,-4.4vmin,0) scale(.93,1.09)}52%{transform:translate3d(0,0,0) scale(1.1,.9)}74%{transform:translate3d(0,-1.4vmin,0) scale(.98,1.02)}100%{transform:translate3d(0,0,0) scale(1,1)}}
@@ -1474,10 +1486,19 @@ function growthNeed(kid){
   const g = growthOf(kid);
   return EVO_REQ[Math.min(g.stage, 3) - 1];
 }
+/* 한 번 나온 친구는, 아직 한 번도 안 나온 친구가 남아 있는 동안은 다시 뽑지 않아요.
+   마을에 가장 적게 모인 가족부터 고르고, 같은 조건끼리만 랜덤으로 뽑아요.
+   → 모든 친구가 한 번씩 나온 뒤에야 두 번째가 나오고, 다음 바퀴도 골고루 돌아가요. */
 function pickNewLine(kid, excludeKey){
-  const arr = linesOf(kid).filter(l => l.key !== excludeKey);
-  const pool = arr.length ? arr : linesOf(kid);
-  return pool[Math.floor(Math.random() * pool.length)];
+  const all = linesOf(kid);
+  const g = growthOf(kid);
+  const v = (g && g.village) || {};
+  const cnt = function(l){ return parseInt(v[l.key], 10) || 0; };
+  let cands = all.length > 1 ? all.filter(function(l){ return l.key !== excludeKey; }) : all.slice();
+  if (!cands.length) cands = all.slice();
+  const min = Math.min.apply(null, cands.map(cnt));
+  const pool = cands.filter(function(l){ return cnt(l) === min; });
+  return pool[Math.floor(Math.random() * pool.length)] || all[0];
 }
 /* 성장 포인트 획득 → 필요하면 진화/마을 등록까지 한 번에 처리 */
 function awardGrowth(kid, pts, reason){
@@ -1803,7 +1824,11 @@ function vvScenery(kid){
 function vvCharHTML(kid, char, o){
   const cnt = (o.count || 0) > 1 ? '<b>×' + o.count + '</b>' : '';
   const lead = !!o.lead;
-  return '<div class="vv-char' + (lead ? ' lead' : '') + '" style="left:' + o.l + '%;bottom:' + o.b + '%;--w:' + o.w + ';z-index:' + o.z + '">' +
+  /* 아주 느린 산책 값 : 방향·거리(--sx), 한 바퀴 시간(--st), 시작 어긋남(--sd) */
+  const sx = (typeof o.sx === 'number') ? o.sx : 3;
+  const st = (typeof o.st === 'number') ? o.st : 19;
+  const sd = (typeof o.sd === 'number') ? o.sd : 0;
+  return '<div class="vv-char' + (lead ? ' lead' : '') + '" style="left:' + o.l + '%;bottom:' + o.b + '%;--w:' + o.w + ';z-index:' + o.z + ';--sx:' + sx + 'vmin;--st:' + st + 's;--sd:' + sd + 's">' +
     (lead ? '<span class="vv-glow"></span>' : '') +
     '<button class="vv-body" data-act="vvpoke" data-kid="' + kid + '" aria-label="' + esc(char.name) + ' 친구">' +
       '<span class="vv-shadow"></span>' +
@@ -1832,11 +1857,14 @@ function villageHTML(kid){
   });
 
   let chars = '';
+  const VV_SX = [2.6, -2.6, 2.0, -2.0, 2.8, -2.8, 2.6, -2.6];   // 친구마다 산책 방향·거리를 조금씩 다르게 (큰 친구는 적게)
+  const VV_ST = [18, 21, 24];                                    // 한 바퀴 도는 시간(초) — 아주 느리게
   reg.forEach(function(item, i){
     const s = VV_SLOTS[i % VV_SLOTS.length];
-    chars += vvCharHTML(kid, item.line.stages[2], { l: s.l, b: s.b, w: s.w, z: s.z, count: item.n, d: (i % 4) * 0.45 });
+    chars += vvCharHTML(kid, item.line.stages[2], { l: s.l, b: s.b, w: s.w, z: s.z, count: item.n, d: (i % 4) * 0.45,
+      sx: VV_SX[i % VV_SX.length], st: VV_ST[i % VV_ST.length], sd: -(i * 2.9) });
   });
-  chars += vvCharHTML(kid, lead.char, { l: 50, b: 8, w: 24, z: 10, lead: true });
+  chars += vvCharHTML(kid, lead.char, { l: 50, b: 8, w: 24, z: 10, lead: true, sx: 1.8, st: 22, sd: -6.5 });
 
   let signs = '';
   if (reg.length === 0) {

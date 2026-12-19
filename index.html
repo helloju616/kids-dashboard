@@ -1511,16 +1511,18 @@ function awardGrowth(kid, pts, reason){
     if (g.exp < req) break;
     g.exp -= req;
     const line = findLine(kid, g.line);
-    if (g.stage < 3) {
+    const isPikachuCap2 = (line.key === 'pikachu' && (parseInt(g.village.pikachu, 10) || 0) === 1);
+    if (g.stage < 3 && !(isPikachuCap2 && g.stage === 2)) {
       g.stage += 1;
       events.push({ type: 'evolve', kid: kid, line: line, stage: g.stage });
     } else {
+      const completedStage = (isPikachuCap2 && g.stage === 2) ? 2 : 3;
       g.village[line.key] = (parseInt(g.village[line.key], 10) || 0) + 1;
       g.total = villageCount(kid);
       const next = pickNewLine(kid, line.key);
       g.line = next.key;
       g.stage = 1;
-      events.push({ type: 'complete', kid: kid, line: line, stage: 3, next: next, count: g.village[line.key], total: g.total });
+      events.push({ type: 'complete', kid: kid, line: line, stage: completedStage, next: next, count: g.village[line.key], total: g.total });
     }
   }
   save();
@@ -1583,7 +1585,8 @@ function growthCardHTML(kid){
   const req = EVO_REQ[g.stage - 1];
   const pct = Math.max(0, Math.min(100, Math.round(g.exp / req * 100)));
   const stageLabel = ['1단계', '2단계', '3단계'][g.stage - 1];
-  const pills = p.line.stages.map((s, i) => `<span class="gc-pill ${i + 1 === g.stage ? 'on' : (i + 1 < g.stage ? 'past' : '')}">${esc(s.name)}</span>`).join('<span class="gc-arrow">›</span>');
+  const maxStage = (g.line === 'pikachu' && (parseInt(g.village.pikachu, 10) || 0) === 1) ? 2 : 3;
+  const pills = p.line.stages.slice(0, maxStage).map((s, i) => `<span class="gc-pill ${i + 1 === g.stage ? 'on' : (i + 1 < g.stage ? 'past' : '')}">${esc(s.name)}</span>`).join('<span class="gc-arrow">›</span>');
   return `<div class="growth-card ${kid}">
     <div class="gc-art">
       <div class="gc-halo"></div>

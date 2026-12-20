@@ -1511,7 +1511,7 @@ const SD_REST = SD_URL + '/rest/v1/dashboard_state';
 const SYNC_KEY = 'kidsDashboard.syncedAt';
 const SYNC_DIRTY_KEY = 'kidsDashboard.syncDirty';
 const SD_POLL_MS = 15 * 1000;
-let SD_READY = false, SD_DIRTY = false, SD_PUSH_TIMER = null, SD_PUSH_BUSY = false, SD_PUSH_AGAIN = false, SD_POLL_BUSY = false;
+let SD_READY = false, SD_DIRTY = false, SD_PUSH_TIMER = null, SD_PUSH_BUSY = false, SD_PUSH_AGAIN = false, SD_POLL_BUSY = false, SD_INIT_BUSY = false;
 
 function sdGetSyncedAt(){ try { return localStorage.getItem(SYNC_KEY) || ''; } catch (e) { return ''; } }
 function sdSetSyncedAt(v){ try { if (v) localStorage.setItem(SYNC_KEY, String(v)); } catch (e) {} }
@@ -1582,6 +1582,7 @@ function sdPushNow(){
 }
 function sdPoll(){
   if (!SD_READY || SD_POLL_BUSY || document.hidden) return;
+  if (!sdGetSyncedAt()) { sdInit(); return; }   /* 첫 동기화(병합)가 아직 안 끝났으면 폴링에서 다시 시도해요 */
   SD_POLL_BUSY = true;
   sdFetchRow().then(function(row){
     SD_POLL_BUSY = false;
@@ -1648,10 +1649,14 @@ function sdMergeFirstSync(localState, remoteState){
 }
 
 function sdInit(){
+  if (SD_INIT_BUSY) return;
+  SD_INIT_BUSY = true;
+  SD_READY = false;
   const hadSyncedAt = !!sdGetSyncedAt();
   const hadLocal = LOADED_SAVED;
   try { SD_DIRTY = localStorage.getItem(SYNC_DIRTY_KEY) === '1'; } catch (e) { SD_DIRTY = false; }
   sdFetchRow().then(function(row){
+    SD_INIT_BUSY = false;
     if (!hadSyncedAt) {
       if (row && hadLocal) {
         S = sdMergeFirstSync(S, row.state);
@@ -1695,6 +1700,7 @@ function sdInit(){
     }
     if (SD_DIRTY) sdSchedulePush(0);
   }).catch(function(){
+    SD_INIT_BUSY = false;
     SD_READY = true;   /* 연결 실패해도 로컬 편집은 계속 저장되게 */
     if (SD_DIRTY) sdSchedulePush(0);
   });

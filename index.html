@@ -1451,6 +1451,7 @@ function normalize(s){
   return s;
 }
 
+let LOADED_SAVED = false;
 let S = load();
 let activeMode = { first: null, second: null };
 let settingsTab = 'info';
@@ -1478,12 +1479,13 @@ function migrateV1(old){
 function load(){
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) return normalize(JSON.parse(raw));
+    if (raw) { LOADED_SAVED = true; return normalize(JSON.parse(raw)); }
     for (let i = 0; i < LEGACY_KEYS.length; i++) {
       const old = localStorage.getItem(LEGACY_KEYS[i]);
       if (!old) continue;
       const migrated = migrateV1(JSON.parse(old));
       try { localStorage.setItem(LS_KEY, JSON.stringify(migrated)); } catch (e) {}
+      LOADED_SAVED = true;
       return migrated;
     }
     return defaultState();
@@ -1491,9 +1493,213 @@ function load(){
     return defaultState();
   }
 }
-function save(){
+function writeLocalState(){
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* 저장 공간이 없어도 화면은 계속 동작 */ }
 }
+function save(){
+  writeLocalState();
+  sdSchedulePush();
+}
+
+/* =========================================================
+   Supabase 양방향 동기화 (아이패드 웹 앱은 Supabase REST에 직접 연결)
+   ========================================================= */
+const SD_URL = 'https://glxblrpuwfxeqbzhjbfm.supabase.co';
+const SD_KEY = 'sb_publishable_xurA5_bBxMyvhrG7udjKvQ_cAplzGro';
+const SD_ROW = 'kd_9f3a8c2e1b4d';
+const SD_REST = SD_URL + '/rest/v1/dashboard_state';
+const SYNC_KEY = 'kidsDashboard.syncedAt';
+const SYNC_DIRTY_KEY = 'kidsDashboard.syncDirty';
+const SD_POLL_MS = 15 * 1000;
+let SD_READY = false, SD_DIRTY = false, SD_PUSH_TIMER = null, SD_PUSH_BUSY = false, SD_PUSH_AGAIN = false, SD_POLL_BUSY = false;
+
+function sdGetSyncedAt(){ try { return localStorage.getItem(SYNC_KEY) || ''; } catch (e) { return ''; } }
+function sdSetSyncedAt(v){ try { if (v) localStorage.setItem(SYNC_KEY, String(v)); } catch (e) {} }
+function sdSetDirty(v){ SD_DIRTY = !!v; try { if (v) localStorage.setItem(SYNC_DIRTY_KEY, '1'); else localStorage.removeItem(SYNC_DIRTY_KEY); } catch (e) {} }
+function sdTs(v){ const t = v ? Date.parse(v) : NaN; return isNaN(t) ? 0 : t; }
+function sdHeaders(extra){
+  const h = { 'apikey': SD_KEY, 'Authorization': 'Bearer ' + SD_KEY, 'Accept': 'application/json' };
+  if (extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+  return h;
+}
+function sdFetchRow(){
+  return fetch(SD_REST + '?id=eq.' + SD_ROW + '&select=state,updated_at', { headers: sdHeaders(), cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(rows){
+      const row = (Array.isArray(rows) && rows[0]) ? rows[0] : null;
+      if (!row || !row.state || typeof row.state !== 'object' || !row.updated_at) return null;
+      return { state: row.state, updated_at: row.updated_at };
+    });
+}
+function sdUpsert(state){
+  const after = sdTs(sdGetSyncedAt());
+  const updatedAt = new Date(Math.max(Date.now(), after + 1)).toISOString();
+  return fetch(SD_REST + '?on_conflict=id', {
+    method: 'POST',
+    headers: sdHeaders({ 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=representation' }),
+    body: JSON.stringify({ id: SD_ROW, state: state, updated_at: updatedAt }),
+    cache: 'no-store'
+  }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(rows){
+    const row = (Array.isArray(rows) && rows[0]) ? rows[0] : null;
+    return (row && row.updated_at) ? row.updated_at : updatedAt;
+  });
+}
+function sdEditing(){
+  const em = $('#evModal'); if (em && em.classList.contains('show')) return true;
+  const bm = $('#bigModal'); if (bm && bm.classList.contains('show')) return true;
+  const vs = $('#villageScreen'); if (vs && vs.classList.contains('show')) return true;
+  if (settingsOpen) return true;
+  return false;
+}
+function sdApplyRemote(state, updatedAt){
+  S = normalize(state);
+  writeLocalState();
+  sdSetSyncedAt(updatedAt || '');
+  sdSetDirty(false);
+  renderAll();
+  if (settingsOpen) renderSettings();
+}
+function sdSchedulePush(delay){
+  if (!SD_READY) { sdSetDirty(true); return; }
+  sdSetDirty(true);
+  if (SD_PUSH_TIMER) clearTimeout(SD_PUSH_TIMER);
+  SD_PUSH_TIMER = setTimeout(function(){ SD_PUSH_TIMER = null; sdPushNow(); }, delay == null ? 300 : delay);
+}
+function sdPushNow(){
+  if (SD_PUSH_BUSY) { SD_PUSH_AGAIN = true; return; }
+  SD_PUSH_BUSY = true;
+  sdUpsert(S).then(function(ua){
+    sdSetSyncedAt(ua);
+    sdSetDirty(false);
+    SD_PUSH_BUSY = false;
+    if (SD_PUSH_AGAIN) { SD_PUSH_AGAIN = false; sdPushNow(); }
+  }).catch(function(){
+    SD_PUSH_BUSY = false;   /* 실패하면 dirty를 남겨 두고 다음 폴링·복귀 때 다시 올려요 */
+  });
+}
+function sdPoll(){
+  if (!SD_READY || SD_POLL_BUSY || document.hidden) return;
+  SD_POLL_BUSY = true;
+  sdFetchRow().then(function(row){
+    SD_POLL_BUSY = false;
+    if (!row) return;
+    if (SD_DIRTY || SD_PUSH_BUSY) {
+      if (!SD_PUSH_BUSY && !SD_PUSH_TIMER) sdPushNow();
+      return;
+    }
+    if (SD_PUSH_TIMER) return;
+    if (sdTs(row.updated_at) > sdTs(sdGetSyncedAt()) && !sdEditing()) {
+      sdApplyRemote(row.state, row.updated_at);
+      showToast('다른 기기에서 바뀐 내용을 불러왔어요 🔄');
+    }
+  }).catch(function(){ SD_POLL_BUSY = false; });
+}
+
+/* 첫 동기화 병합 : 로컬(아이패드)의 피츄 진행도·체크는 지키고, 폰에서 올린 일정·채연이 루틴을 합쳐요 */
+function sdHasChecks(rec){
+  if (!rec || typeof rec !== 'object') return false;
+  let any = false;
+  KIDS.forEach(function(kid){
+    const r = rec[kid];
+    if (!r || typeof r !== 'object') return;
+    ['morning', 'afternoon', 'weekend'].forEach(function(m){ if (Array.isArray(r[m]) && r[m].length) any = true; });
+    if (r.awarded && typeof r.awarded === 'object' && Object.keys(r.awarded).length) any = true;
+  });
+  return any;
+}
+function sdMergeEvents(localEvents, remoteEvents){
+  const out = [], pos = {};
+  function put(ev, override){
+    if (!ev || typeof ev !== 'object') return;
+    if (!ev.id) { out.push(ev); return; }
+    if (pos[ev.id] != null) { if (override) out[pos[ev.id]] = ev; return; }
+    pos[ev.id] = out.length;
+    out.push(ev);
+  }
+  (localEvents || []).forEach(function(e){ put(e, true); });
+  (remoteEvents || []).forEach(function(e){ put(e, true); });   /* 같은 id는 원격 우선 */
+  return out;
+}
+function sdMergeFirstSync(localState, remoteState){
+  const L = normalize(JSON.parse(JSON.stringify(localState)));
+  const R = normalize(JSON.parse(JSON.stringify(remoteState)));
+  const merged = JSON.parse(JSON.stringify(L));
+  merged.settings = L.settings;
+  merged.growth = L.growth;
+  merged.stickers = L.stickers;
+  const days = {};
+  Object.keys(R.days || {}).forEach(function(k){ days[k] = R.days[k]; });
+  Object.keys(L.days || {}).forEach(function(k){
+    if (!days[k] || sdHasChecks(L.days[k])) days[k] = L.days[k];   /* 로컬에 체크가 있는 날짜 우선 */
+  });
+  merged.days = days;
+  merged.events = sdMergeEvents(L.events, R.events);
+  merged.kids = merged.kids || {};
+  if (R.kids && R.kids.second && typeof R.kids.second === 'object') {
+    merged.kids.second = merged.kids.second || {};
+    ['morning', 'afternoon', 'dayRoutines', 'weekend'].forEach(function(f){
+      if (R.kids.second[f] != null) merged.kids.second[f] = R.kids.second[f];   /* 채연이 루틴(토도 한글·토도 수학 포함) */
+    });
+  }
+  return normalize(merged);
+}
+
+function sdInit(){
+  const hadSyncedAt = !!sdGetSyncedAt();
+  const hadLocal = LOADED_SAVED;
+  try { SD_DIRTY = localStorage.getItem(SYNC_DIRTY_KEY) === '1'; } catch (e) { SD_DIRTY = false; }
+  sdFetchRow().then(function(row){
+    if (!hadSyncedAt) {
+      if (row && hadLocal) {
+        S = sdMergeFirstSync(S, row.state);
+        writeLocalState();
+        pruneDays();
+        dayRec();
+        renderAll();
+        if (settingsOpen) renderSettings();
+        sdSetSyncedAt(row.updated_at);
+        sdSetDirty(true);
+        SD_READY = true;
+        return sdUpsert(S).then(function(ua){
+          sdSetSyncedAt(ua);
+          sdSetDirty(false);
+        });
+      }
+      if (row) {
+        /* 이 브라우저에 저장값이 없으면 원격 상태를 그대로 시작점으로 */
+        S = normalize(row.state);
+        writeLocalState();
+        sdSetSyncedAt(row.updated_at);
+        sdSetDirty(false);
+        SD_READY = true;
+        pruneDays();
+        dayRec();
+        renderAll();
+        if (settingsOpen) renderSettings();
+        return;
+      }
+      /* 원격도 비어 있으면 로컬을 올려서 시작해요 */
+      SD_READY = true;
+      sdSetDirty(true);
+      sdPushNow();
+      return;
+    }
+    SD_READY = true;
+    if (row && sdTs(row.updated_at) > sdTs(sdGetSyncedAt()) && !sdEditing()) {
+      sdApplyRemote(row.state, row.updated_at);
+    } else if (!row) {
+      sdSetDirty(true);
+    }
+    if (SD_DIRTY) sdSchedulePush(0);
+  }).catch(function(){
+    SD_READY = true;   /* 연결 실패해도 로컬 편집은 계속 저장되게 */
+    if (SD_DIRTY) sdSchedulePush(0);
+  });
+}
+
 function pruneDays(){
   const keys = Object.keys(S.days);
   const keep = S.settings.keepHistory ? 120 : 1;
@@ -3633,7 +3839,7 @@ document.addEventListener('webkitfullscreenchange', function(){
 function boot(){
   pruneDays();
   dayRec();               // 오늘 기록 틀 만들기
-  save();
+  writeLocalState();      // 로컬 저장만 (Supabase 동기화는 sdInit이 해요)
 
   const badge = $('#brandBadge');
   if (badge) badge.innerHTML = svgBall();
@@ -3645,15 +3851,18 @@ function boot(){
   setInterval(() => { paintTime(); checkDayRollover(); }, 1000);
   setInterval(() => loadWeather(), 15 * 60 * 1000);
   setInterval(() => { renderHome(); renderWeek(); }, 60 * 1000);
+  setInterval(() => { sdPoll(); }, SD_POLL_MS);
 
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden) { paintTime(); loadWeather(); }
+    if (!document.hidden) { paintTime(); loadWeather(); sdPoll(); }
   });
-  window.addEventListener('online', function(){ loadWeather(true); showToast('인터넷이 다시 연결됐어요 🌐'); });
+  window.addEventListener('online', function(){ loadWeather(true); showToast('인터넷이 다시 연결됐어요 🌐'); sdPoll(); });
 
   const hash = (location.hash || '').replace('#', '');
   if (['home', 'first', 'second', 'calendar', 'week'].indexOf(hash) >= 0) showView(hash);
   else showView('home');
+
+  sdInit();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
